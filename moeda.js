@@ -41,23 +41,23 @@
   var T = {
     pt: { loc: "pt-PT", CHF: "Preços em francos suíços", EUR: "Preços aproximados em euros", BRL: "Preços aproximados em reais",
       aprox: "Preços aproximados em {m}", com: "IVA incluído", sem: "sem IVA (o Gumroad soma-o no pagamento)", zero: "sem impostos no pagamento",
-      talvez: "sem impostos (o Gumroad soma-os no pagamento, se houver)", cambio: "câmbio do BCE de {d}",
+      talvez: "sem impostos (o Gumroad acrescenta-os no pagamento, se houver)", cambio: "câmbio do BCE de {d}",
       p: { CH: "Suíça", PT: "Portugal", DE: "Alemanha", AT: "Áustria", FR: "França", IT: "Itália", ES: "Espanha", BR: "Brasil" } },
     br: { loc: "pt-BR", CHF: "Preços em francos suíços", EUR: "Preços aproximados em euros", BRL: "Preços aproximados em reais",
       aprox: "Preços aproximados em {m}", com: "imposto (IVA) incluído", sem: "sem impostos (o Gumroad soma no pagamento, se houver)", zero: "sem impostos no pagamento",
-      talvez: "sem impostos (o Gumroad soma no pagamento, se houver)", cambio: "câmbio do BCE de {d}", iof: "o banco do cartão pode cobrar IOF",
+      talvez: "sem impostos (o Gumroad adiciona no pagamento, se houver)", cambio: "câmbio do BCE de {d}", iof: "o banco do cartão pode cobrar IOF",
       p: { CH: "Suíça", PT: "Portugal", DE: "Alemanha", AT: "Áustria", FR: "França", IT: "Itália", ES: "Espanha", BR: "Brasil" } },
     de: { loc: "de-CH", locE: "de-DE", CHF: "Preise in Schweizer Franken", EUR: "Ungefähre Preise in Euro", BRL: "Ungefähre Preise in Real",
       aprox: "Ungefähre Preise in {m}", com: "inkl. MWST", sem: "ohne MWST (Gumroad rechnet sie beim Bezahlen dazu)", zero: "ohne Steuern beim Bezahlen",
-      talvez: "ohne Steuern (Gumroad rechnet sie beim Bezahlen dazu, falls fällig)", cambio: "EZB-Kurs vom {d}",
+      talvez: "ohne Steuern (Gumroad rechnet sie beim Bezahlen dazu, falls welche anfallen)", cambio: "EZB-Kurs vom {d}",
       p: { CH: "Schweiz", PT: "Portugal", DE: "Deutschland", AT: "Österreich", FR: "Frankreich", IT: "Italien", ES: "Spanien", BR: "Brasilien" } },
     fr: { loc: "fr-CH", locE: "fr-FR", CHF: "Prix en francs suisses", EUR: "Prix approximatifs en euros", BRL: "Prix approximatifs en reais",
       aprox: "Prix approximatifs en {m}", com: "TVA incluse", sem: "hors TVA (Gumroad l’ajoute au paiement)", zero: "sans taxe ajoutée au paiement",
-      talvez: "hors taxes (Gumroad les ajoute au paiement, le cas échéant)", cambio: "cours de la BCE du {d}",
+      talvez: "hors taxes (Gumroad les ajoute lors du paiement, le cas échéant)", cambio: "cours de la BCE du {d}",
       p: { CH: "Suisse", PT: "Portugal", DE: "Allemagne", AT: "Autriche", FR: "France", IT: "Italie", ES: "Espagne", BR: "Brésil" } },
     en: { loc: "en-GB", CHF: "Prices in Swiss francs", EUR: "Approximate prices in euros", BRL: "Approximate prices in reais",
       aprox: "Approximate prices in {m}", com: "VAT included", sem: "excluding VAT/sales tax (Gumroad adds it at checkout)", zero: "no tax added at checkout",
-      talvez: "excluding taxes (Gumroad adds them at checkout, if any)", cambio: "ECB rate of {d}",
+      talvez: "excluding taxes (Gumroad adds any that apply at checkout)", cambio: "ECB rate as of {d}",
       p: { CH: "Switzerland", PT: "Portugal", DE: "Germany", AT: "Austria", FR: "France", IT: "Italy", ES: "Spain", BR: "Brazil" } },
     it: { loc: "it-CH", locE: "it-IT", CHF: "Prezzi in franchi svizzeri", EUR: "Prezzi indicativi in euro", BRL: "Prezzi indicativi in real",
       aprox: "Prezzi indicativi in {m}", com: "IVA inclusa", sem: "IVA esclusa (Gumroad la aggiunge al pagamento)", zero: "nessuna imposta aggiunta al pagamento",
@@ -65,7 +65,7 @@
       p: { CH: "Svizzera", PT: "Portogallo", DE: "Germania", AT: "Austria", FR: "Francia", IT: "Italia", ES: "Spagna", BR: "Brasile" } },
     es: { loc: "es-ES", CHF: "Precios en francos suizos", EUR: "Precios aproximados en euros", BRL: "Precios aproximados en reales",
       aprox: "Precios aproximados en {m}", com: "IVA incluido", sem: "sin IVA (Gumroad lo suma al pagar)", zero: "sin impuestos al pagar",
-      talvez: "sin impuestos (Gumroad los suma al pagar, si corresponde)", cambio: "cambio del BCE del {d}",
+      talvez: "sin impuestos (Gumroad los suma al pagar, si corresponde)", cambio: "tipo de cambio del BCE del {d}",
       p: { CH: "Suiza", PT: "Portugal", DE: "Alemania", AT: "Austria", FR: "Francia", IT: "Italia", ES: "España", BR: "Brasil" } }
   };
   /* o imposto chama-se GST na Índia e na Austrália e «consumption tax» no Japão: nesses países
@@ -154,7 +154,7 @@
     if (linha) {
       var imp;
       if (!pais) imp = t.sem;
-      else if (!P) imp = nomePais(pais) + ": " + t.talvez;
+      else if (!P) imp = nomePais(pais) + (chave === "fr" ? " : " : ": ") + t.talvez;
       else imp = (P[0] ? (IMPOSTO[pais] && /^(IN|AU|JP)$/.test(pais) ? COM_GEN[chave] : t.com) : t.zero) + " (" + nomePais(pais) + ")";
       var txt = (t[moeda] || t.aprox.replace("{m}", moeda)) + " · " + imp;
       if (moeda !== "CHF" && D) {
