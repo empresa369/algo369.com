@@ -209,6 +209,43 @@ footer .linhas + .linhas{margin-top:-8px}
   .produto[id]{scroll-margin-top:196px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* loja por categorias */
+.categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:14px;margin:0 0 8px}
+.cat{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--tx);transition:transform .18s,border-color .18s,box-shadow .18s}
+.cat:hover{transform:translateY(-3px);border-color:#3a4a75;box-shadow:0 16px 36px rgba(0,0,0,.38)}
+.cat:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+.cat img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1c1d21}
+.cat-txt{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;flex:1}
+.cat-txt strong{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:21px;line-height:1.25}
+.cat-desc{font-size:14px;color:var(--mut);line-height:1.55}
+.cat-info{margin-top:auto;padding-top:8px;font-size:13.5px;color:#e8c67a;font-weight:500}
+.cat.gratis .cat-info{color:var(--g)}
+.cat-info .nw{white-space:nowrap}
+.categoria{scroll-margin-top:72px;padding-top:52px}
+.cat-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.cat-cab h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(25px,3.2vw,32px);margin:0;letter-spacing:-.01em}
+.cat-cab p{margin:0;color:var(--mut);font-size:15px;max-width:60ch}
+.produto h4{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:22px;margin:0;line-height:1.25}
+.produto.largo h4{font-size:26px}
+.produto h4 a{color:inherit;text-decoration:none}.produto h4 a:hover{text-decoration:underline}
+.confianca li.moeda-li{display:block;position:relative;padding-left:15px}
+.confianca li.moeda-li::before{position:absolute;left:0;top:.62em}
+.moedas{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px}
+.moedas[hidden]{display:none}
+.moedas button{background:none;border:1px solid var(--border);color:var(--mut);border-radius:99px;padding:1px 9px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
+.moedas button[aria-pressed="true"]{color:var(--tx);border-color:var(--p2)}
+.moedas button:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+@media (max-width:640px){
+  /* no telemóvel, as categorias ficam numa fila que se desliza para o lado */
+  .categorias{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * clamp(20px,5vw,40px)) 8px;padding:4px clamp(20px,5vw,40px) 10px;scroll-padding:0 clamp(20px,5vw,40px);scrollbar-width:none}
+  .categorias::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 74%;scroll-snap-align:start}
+  .cat:hover{transform:none}
+  .cat-txt{padding:14px 16px 16px}
+  .cat-txt strong{font-size:19px}
+  .categoria{scroll-margin-top:196px}
+}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -265,129 +302,150 @@ footer .linhas + .linhas{margin-top:-8px}
     <li>PDF em português, entregue na hora</li>
     <li>Pagamento seguro pelo Gumroad</li>
     <li>Se não te servir, devolvemos o dinheiro</li>
-    <li>Preços em francos suíços</li>
+    <li class="moeda-li"><span data-moeda-txt>Preços em francos suíços · sem IVA (o Gumroad soma-o no pagamento)</span><span class="moedas" role="group" aria-label="Moeda" hidden><button type="button" data-m="CHF">CHF</button><button type="button" data-m="EUR">EUR</button><button type="button" data-m="BRL">BRL</button></span></li>
   </ul>
 
-  <div class="produtos">
+  <nav class="categorias" aria-label="Categorias da loja">
+    <a class="cat" href="#metodo"><img src="img/capas/pacote.webp" alt="" width="800" height="450" loading="lazy"><span class="cat-txt"><strong>Método 3·6·9</strong><span class="cat-desc">Rotina, foco e movimento, em guias e folhas para imprimir.</span><span class="cat-info">8 produtos · <span class="nw">desde <span class="m" data-chf="6" data-desde="metodo">CHF 6</span></span></span></span></a>
+    <a class="cat" href="#familia"><img src="img/capas/memorias.webp" alt="" width="800" height="450" loading="lazy"><span class="cat-txt"><strong>Família e presentes</strong><span class="cat-desc">Para fazer com os filhos e os avós, ou para oferecer.</span><span class="cat-info">4 produtos · <span class="nw">desde <span class="m" data-chf="5" data-desde="familia">CHF 5</span></span></span></span></a>
+    <a class="cat" href="#servicos"><img src="img/capas/segunda-opiniao.webp" alt="" width="800" height="450" loading="lazy"><span class="cat-txt"><strong>Serviços</strong><span class="cat-desc">Uma segunda opinião sobre um robot de trading.</span><span class="cat-info">1 produto · <span class="nw">desde <span class="m" data-chf="80" data-desde="servicos">CHF 80</span></span></span></span></a>
+    <a class="cat" href="escolhas/"><img src="img/og_algo369.jpg" alt="" width="1200" height="630" loading="lazy"><span class="cat-txt"><strong>Escolhas 3·6·9</strong><span class="cat-desc">Coisas da Amazon que encaixam nos nossos guias e ideias para oferecer.</span><span class="cat-info">Ligações de afiliado (Amazon.de)</span></span></a>
+    <a class="cat gratis" href="regras/"><img src="img/og_regras.jpg" alt="" width="1200" height="630" loading="lazy"><span class="cat-txt"><strong>Grátis</strong><span class="cat-desc">5 regras antes do Natal: uma folha para combinar com os filhos.</span><span class="cat-info">PDF grátis</span></span></a>
+  </nav>
+  <div class="categoria" id="metodo">
+    <div class="cat-cab"><h3>Método 3·6·9</h3><p>O método em três ritmos e as ferramentas para o pôr em prática: começa pelo guia ou leva tudo no pacote.</p></div>
+    <div class="produtos">
+    <article id="pacote" class="produto largo">
+      <div class="capa"><img src="img/capas/pacote.webp" alt="Capa do Pacote 3·6·9" width="800" height="450" loading="lazy"><span class="etiqueta ouro">3 por <span class="m" data-chf="15" data-ch="16.21">CHF 15</span></span></div>
+      <div class="corpo">
+        <h4>Pacote 3·6·9</h4>
+        <p>O Guia, o Arranque 9 Dias e o Rastreador num só ficheiro, com um guia de leitura.</p>
+        <span class="formato">PDF · 24 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="15" data-ch="16.21">CHF 15</span><small>em separado, <span class="m" data-chf="22">CHF 22</span></small></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/pacote369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
     <article id="mentalidade" class="produto">
       <div class="capa"><img src="img/capas/mentalidade.webp" alt="Capa do Guia Mentalidade 369" width="800" height="450" loading="lazy"><span class="etiqueta">Começa por aqui</span></div>
       <div class="corpo">
-        <h3>Guia «Mentalidade 369»</h3>
+        <h4>Guia «Mentalidade 369»</h4>
         <p>O método em três ritmos (o dia, a semana, o ciclo), as quatro armadilhas e uma página para a parede.</p>
         <span class="formato">PDF · 6 páginas</span>
-        <div class="rodape"><span class="preco">CHF 9</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/mentalidade369" rel="noopener">Comprar</a></div>
-      </div>
-    </article>
-    <article id="pacote" class="produto">
-      <div class="capa"><img src="img/capas/pacote.webp" alt="Capa do Pacote 3·6·9" width="800" height="450" loading="lazy"><span class="etiqueta ouro">3 por CHF 15</span></div>
-      <div class="corpo">
-        <h3>Pacote 3·6·9</h3>
-        <p>O Guia, o Arranque 9 Dias e o Rastreador num só ficheiro, com um guia de leitura.</p>
-        <span class="formato">PDF · 24 páginas</span>
-        <div class="rodape"><span class="preco">CHF 15<small>em separado, CHF 22</small></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/pacote369" rel="noopener">Comprar</a></div>
-      </div>
-    </article>
-    <article id="rastreador" class="produto">
-      <div class="capa"><img src="img/capas/rastreador.webp" alt="Capa do Rastreador de Consistência" width="800" height="450" loading="lazy"></div>
-      <div class="corpo">
-        <h3>Rastreador de Consistência</h3>
-        <p>Três métricas, 90 dias, uma cruz por dia. Celebra a linha que não quebra, não o dia heroico.</p>
-        <span class="formato">PDF · 8 páginas (A4 e A5)</span>
-        <div class="rodape"><span class="preco">CHF 6</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/rastreador369" rel="noopener">Comprar</a></div>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/mentalidade369" rel="noopener">Comprar</a></div>
       </div>
     </article>
     <article id="arranque" class="produto">
       <div class="capa"><img src="img/capas/arranque.webp" alt="Capa do Arranque 9 Dias" width="800" height="450" loading="lazy"></div>
       <div class="corpo">
-        <h3>Arranque 9 Dias</h3>
+        <h4>Arranque 9 Dias</h4>
         <p>Um desafio imprimível: uma área, um número, nove dias. No fim, uma pergunta só: o número mexeu?</p>
         <span class="formato">PDF · 8 páginas</span>
-        <div class="rodape"><span class="preco">CHF 7</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/arranque9dias" rel="noopener">Comprar</a></div>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="7" data-ch="7.57">CHF 7</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/arranque9dias" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="rastreador" class="produto">
+      <div class="capa"><img src="img/capas/rastreador.webp" alt="Capa do Rastreador de Consistência" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Rastreador de Consistência</h4>
+        <p>Três métricas, 90 dias, uma cruz por dia. Celebra a linha que não quebra, não o dia heroico.</p>
+        <span class="formato">PDF · 8 páginas (A4 e A5)</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="6" data-ch="6.48">CHF 6</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/rastreador369" rel="noopener">Comprar</a></div>
       </div>
     </article>
     <article id="kitfoco" class="produto">
       <div class="capa"><img src="img/capas/kitfoco.webp" alt="Capa do Kit Foco 90" width="800" height="450" loading="lazy"></div>
       <div class="corpo">
-        <h3>Kit Foco 90</h3>
+        <h4>Kit Foco 90</h4>
         <p>O bloco de 90 minutos pronto a imprimir: cartões para a porta, checklist, ritual de fecho do dia e folha de registo.</p>
         <span class="formato">PDF · 7 páginas</span>
-        <div class="rodape"><span class="preco">CHF 9</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/kitfoco90" rel="noopener">Comprar</a></div>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/kitfoco90" rel="noopener">Comprar</a></div>
       </div>
     </article>
     <article id="diario" class="produto">
       <div class="capa"><img src="img/capas/diario.webp" alt="Capa do Diário 369" width="800" height="450" loading="lazy"></div>
       <div class="corpo">
-        <h3>Diário 369</h3>
+        <h4>Diário 369</h4>
         <p>Um planeador para escrever à mão, com páginas para o dia, a semana e o ciclo de nove semanas.</p>
         <span class="formato">PDF · 7 páginas</span>
-        <div class="rodape"><span class="preco">CHF 12</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/diario369" rel="noopener">Comprar</a></div>
-      </div>
-    </article>
-    <article id="memorias" class="produto">
-      <div class="capa"><img src="img/capas/memorias.webp" alt="Capa do diário Memórias a Quatro Mãos" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
-      <div class="corpo">
-        <h3>Memórias a Quatro Mãos</h3>
-        <p>Um diário para avós e netos preencherem juntos: 87 perguntas em 12 capítulos e caixas «Na tua época…» com dados verdadeiros do mundo, de antes e de agora, sempre com a fonte, e espaço para escreverem os da vossa terra.</p>
-        <span class="formato">PDF · 53 páginas · letra grande</span>
-        <div class="rodape"><span class="preco">CHF 12</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/memorias369" rel="noopener">Comprar</a></div>
-      </div>
-    </article>
-    <article id="combinado" class="produto">
-      <div class="capa"><img src="img/capas/combinado.webp" alt="Capa do acordo O Combinado Cá de Casa" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
-      <div class="corpo">
-        <h3>O Combinado Cá de Casa</h3>
-        <p>Um acordo de jogos e ecrãs para pais e filhos fazerem juntos: quando, onde e o que se joga, 2 semanas para experimentar e uma revisão no fim. Com os sistemas de idades do mundo lado a lado (PEGI, USK, ESRB, ClassInd, CERO e outros), sempre com a fonte.</p>
-        <span class="formato">PDF · 12 páginas A4 · filhos dos 8 aos 16 anos · <a href="combinado/">Ver o acordo</a></span>
-        <div class="rodape"><span class="preco">CHF 5</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/combinado369" rel="noopener">Comprar</a></div>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="12" data-ch="12.97">CHF 12</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/diario369" rel="noopener">Comprar</a></div>
       </div>
     </article>
     <article id="corpo" class="produto">
       <div class="capa"><img src="img/capas/corpo.webp" alt="Capa do Corpo 369" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
       <div class="corpo">
-        <h3>Corpo 369</h3>
+        <h4>Corpo 369</h4>
         <p>Para quem não pratica desporto ou parou. 10 minutos por dia, sem ginásio: um arranque de 9 dias e um plano de 9 semanas, com folhas para imprimir.</p>
         <span class="formato">PDF · 15 páginas</span>
-        <div class="rodape"><span class="preco">CHF 9</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/corpo369" rel="noopener">Comprar</a></div>
-      </div>
-    </article>
-    <article id="colorir" class="produto">
-      <div class="capa"><img src="img/capas/colorir.webp" alt="Capa do Livro de Colorir 3·6·9" width="800" height="450" loading="lazy"></div>
-      <div class="corpo">
-        <h3>Livro de Colorir 3·6·9</h3>
-        <p>22 desenhos originais para imprimir: 14 mandalas com simetria de 3, 6 ou 9 e 8 símbolos simples. Pinta devagar.</p>
-        <span class="formato">PDF · 24 páginas</span>
-        <div class="rodape"><span class="preco">CHF 5</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/colorir369" rel="noopener">Comprar</a></div>
-      </div>
-    </article>
-    <article id="cartazes" class="produto">
-      <div class="capa"><img src="img/capas/cartazes.webp" alt="Capa dos Cartazes 369" width="800" height="450" loading="lazy"></div>
-      <div class="corpo">
-        <h3>Cartazes 369</h3>
-        <p>8 cartazes, cada um com um símbolo e uma frase curta, em alta resolução para imprimir e emoldurar (20 × 25 cm ou A4).</p>
-        <span class="formato">PDF · 8 páginas</span>
-        <div class="rodape"><span class="preco">CHF 7</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/cartazes369" rel="noopener">Comprar</a></div>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/corpo369" rel="noopener">Comprar</a></div>
       </div>
     </article>
     <article id="academia" class="produto largo">
       <div class="capa"><img src="img/capas/academia.webp" alt="Capa da Academia 369" width="800" height="450" loading="lazy"><span class="etiqueta">O método completo</span></div>
       <div class="corpo">
-        <h3>Academia 369</h3>
+        <h4>Academia 369</h4>
         <p>Sete aulas escritas, cada uma com uma tarefa que deixa algo feito. Não são vídeos.</p>
         <span class="formato">PDF · 14 páginas</span>
-        <div class="rodape"><span class="preco">CHF 19</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/academia369" rel="noopener">Comprar</a></div>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="19" data-ch="20.54">CHF 19</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/academia369" rel="noopener">Comprar</a></div>
       </div>
     </article>
+    </div>
+  </div>
+  <div class="categoria" id="familia">
+    <div class="cat-cab"><h3>Família e presentes</h3><p>Coisas para fazer juntos e presentes que se imprimem em casa.</p></div>
+    <div class="produtos">
+    <article id="memorias" class="produto largo">
+      <div class="capa"><img src="img/capas/memorias.webp" alt="Capa do diário Memórias a Quatro Mãos" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
+      <div class="corpo">
+        <h4>Memórias a Quatro Mãos</h4>
+        <p>Um diário para avós e netos preencherem juntos: 87 perguntas em 12 capítulos e caixas «Na tua época…» com dados verdadeiros do mundo, de antes e de agora, sempre com a fonte, e espaço para escreverem os da vossa terra.</p>
+        <span class="formato">PDF · 53 páginas · letra grande</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="12" data-ch="12.97">CHF 12</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/memorias369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="combinado" class="produto">
+      <div class="capa"><img src="img/capas/combinado.webp" alt="Capa do acordo O Combinado Cá de Casa" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
+      <div class="corpo">
+        <h4>O Combinado Cá de Casa</h4>
+        <p>Um acordo de jogos e ecrãs para pais e filhos fazerem juntos: quando, onde e o que se joga, 2 semanas para experimentar e uma revisão no fim. Com os sistemas de idades do mundo lado a lado (PEGI, USK, ESRB, ClassInd, CERO e outros), sempre com a fonte.</p>
+        <span class="formato">PDF · 12 páginas A4 · filhos dos 8 aos 16 anos · <a href="combinado/">Ver o acordo</a></span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="5" data-ch="5.41">CHF 5</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/combinado369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="colorir" class="produto">
+      <div class="capa"><img src="img/capas/colorir.webp" alt="Capa do Livro de Colorir 3·6·9" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Livro de Colorir 3·6·9</h4>
+        <p>22 desenhos originais para imprimir: 14 mandalas com simetria de 3, 6 ou 9 e 8 símbolos simples. Pinta devagar.</p>
+        <span class="formato">PDF · 24 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="5" data-iva="r" data-ch="5.13">CHF 5</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/colorir369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="cartazes" class="produto">
+      <div class="capa"><img src="img/capas/cartazes.webp" alt="Capa dos Cartazes 369" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Cartazes 369</h4>
+        <p>8 cartazes, cada um com um símbolo e uma frase curta, em alta resolução para imprimir e emoldurar (20 × 25 cm ou A4).</p>
+        <span class="formato">PDF · 8 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="7" data-ch="7.57">CHF 7</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/cartazes369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+  <div class="categoria" id="servicos">
+    <div class="cat-cab"><h3>Serviços</h3><p>Trabalho feito por nós, por encomenda.</p></div>
+    <div class="produtos">
     <article id="segunda-opiniao" class="produto largo">
       <div class="capa"><img src="img/capas/segunda-opiniao.webp" alt="Capa da Segunda Opinião" width="800" height="450" loading="lazy"><span class="etiqueta">Serviço</span></div>
       <div class="corpo">
-        <h3>Segunda opinião sobre um robot de trading</h3>
+        <h4>Segunda opinião sobre um robot de trading</h4>
         <p>Tens um EA (MetaTrader) e queres saber se é real ou se só parece bom no backtest? Testamo-lo a sério e dizemos-te o que encontrámos, sem prometer lucros nem vender sinais.</p>
         <span class="formato">Relatório escrito</span>
-        <div class="rodape"><span class="preco">a partir de CHF 80</span><a class="botao pequeno" href="https://algo369.gumroad.com/l/sbmgyd" rel="noopener">Pedir</a></div>
+        <div class="rodape"><span class="preco">a partir de <span class="m" data-chf="80" data-ch="86.48">CHF 80</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/sbmgyd" rel="noopener">Pedir</a></div>
       </div>
     </article>
+    </div>
   </div>
   <p class="loja-nota">O pagamento é feito na página segura do Gumroad, que abre numa nova janela. Produtos digitais: recebes o ficheiro logo depois da compra.</p>
+  <p class="loja-nota">Os preços em francos são os do Gumroad. No pagamento, o Gumroad soma o IVA do país de quem compra e, em muitos países, cobra na moeda local, ao câmbio do dia; por isso, os valores noutras moedas são aproximados. O total exato aparece antes de pagares.</p>
 </div>
 </section>
 
@@ -593,11 +651,12 @@ document.querySelectorAll(".lingua a[hreflang]").forEach(function(a){a.addEventL
 // 22/11: clicar na capa ou no título abre a página do produto (Gumroad, por cima do site) com «adicionar ao carrinho».
 document.querySelectorAll("article.produto").forEach(function(p){
   var b=p.querySelector('a[href*="gumroad.com/l/"]'); if(!b) return;
-  var img=p.querySelector(".capa img"), h=p.querySelector("h3");
+  var img=p.querySelector(".capa img"), h=p.querySelector("h4");
   if(img && img.parentNode.tagName!=="A"){var a=document.createElement("a");a.href=b.href;a.rel="noopener";img.parentNode.insertBefore(a,img);a.appendChild(img);}
   if(h && !h.querySelector("a")){var t=document.createElement("a");t.href=b.href;t.rel="noopener";while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);}
 });
 </script>
+<script src="moeda.js" defer></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "972980df131245919653605cc031fd6a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
