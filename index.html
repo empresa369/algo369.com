@@ -44,6 +44,7 @@
   for(var i=0;i<ls.length;i++){var c=String(ls[i]||"").toLowerCase().slice(0,2);if(c==="gs")c="de";
     if(String(ls[i]||"").toLowerCase().indexOf("pt-br")===0){ir("br");return;}
     if(c==="pt")return; if(L.indexOf(c)>-1){ir(c);return;}}
+  ir("en");
 }catch(e){}})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -377,7 +378,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <nav class="portas" aria-label="O que há na loja">
     <a class="cat porta" href="#digitais"><span class="porta-img"><img src="img/capas/pacote.webp" alt="" width="800" height="450" loading="lazy"></span><span class="cat-txt"><strong>Produtos digitais</strong><span class="cat-desc">Guias, folhas para imprimir e presentes em PDF. Recebes logo depois da compra, pelo Gumroad.</span><span class="cat-info">13 produtos · <span class="nw">desde <span class="m" data-chf="5" data-desde="digitais">CHF 5</span></span></span></span></a>
     <a class="cat porta" href="#roupa"><span class="porta-img claro"><img src="img/roupa/hoodie-curto-branco-costas.webp" alt="" width="367" height="367" loading="lazy"><span class="etiqueta">Em breve</span></span><span class="cat-txt"><strong>Roupa 3·6·9</strong><span class="cat-desc">T-shirts, hoodies e sacos com o desenho 3·6·9, impressos e enviados pela Spreadshop.</span><span class="cat-info breve">Em preparação</span></span></a>
-    <a class="cat porta" href="#escolhas-amazon"><span class="porta-img tipo" aria-hidden="true"><span class="tipo-t">Escolhas<br><em>3·6·9</em></span><span class="tipo-s">Amazon.de</span></span><span class="cat-txt"><strong>Escolhas 3·6·9</strong><span class="cat-desc">Coisas de outras marcas que encaixam nos nossos guias, na Amazon.de.</span><span class="cat-info">Ligações de afiliado</span></span></a>
+    <a class="cat porta" href="#escolhas-amazon"><span class="porta-img tipo" aria-hidden="true"><span class="tipo-t">Escolhas<br><em>3·6·9</em></span><span class="tipo-s">Amazon.de</span></span><span class="cat-txt"><strong>Escolhas 3·6·9</strong><span class="cat-desc">Produtos de outras marcas que encaixam nos nossos guias, na Amazon.de.</span><span class="cat-info">Ligações de afiliado</span></span></a>
   </nav>
   <div class="mundo" id="digitais">
     <div class="mundo-cab"><h3>Produtos digitais</h3><p>PDF entregue na hora pelo Gumroad, para ler no ecrã ou imprimir em casa.</p></div>
@@ -517,7 +518,7 @@ footer .linhas + .linhas{margin-top:-8px}
   </div>
   <div class="mundo" id="roupa">
     <div class="mundo-cab"><h3>Roupa 3·6·9 <span class="selo-breve">Em breve</span></h3><p>Peças físicas com o desenho 3·6·9. A Spreadshop imprime e envia cada peça por encomenda. Ainda não estão à venda: a loja de roupa abre em breve.</p></div>
-    <ul class="roupa-grelha"><li><img src="img/roupa/tshirt-preta.webp" alt="T-shirt preta (imagem de simulação)" width="367" height="367" loading="lazy"><span>T-shirt preta</span></li><li><img src="img/roupa/hoodie-preto.webp" alt="Hoodie preto (imagem de simulação)" width="367" height="367" loading="lazy"><span>Hoodie preto</span></li><li><img src="img/roupa/hoodie-curto-branco-costas.webp" alt="Hoodie curto branco (costas) (imagem de simulação)" width="367" height="367" loading="lazy"><span>Hoodie curto branco (costas)</span></li><li><img src="img/roupa/raglan-preta-branca.webp" alt="Camisola raglan (imagem de simulação)" width="367" height="367" loading="lazy"><span>Camisola raglan</span></li><li><img src="img/roupa/saco-preto.webp" alt="Saco de pano (imagem de simulação)" width="367" height="367" loading="lazy"><span>Saco de pano</span></li><li><img src="img/roupa/autocolante.webp" alt="Autocolante (imagem de simulação)" width="367" height="367" loading="lazy"><span>Autocolante</span></li></ul>
+    <ul class="roupa-grelha"><li><img src="img/roupa/tshirt-preta.webp" alt="T-shirt preta (Imagem de simulação)" width="367" height="367" loading="lazy"><span>T-shirt preta</span></li><li><img src="img/roupa/hoodie-preto.webp" alt="Hoodie preto (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Hoodie preto</span></li><li><img src="img/roupa/hoodie-curto-branco-costas.webp" alt="Hoodie curto branco (costas) (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Hoodie curto branco (costas)</span></li><li><img src="img/roupa/raglan-preta-branca.webp" alt="T-shirt raglan (Imagem de simulação)" width="367" height="367" loading="lazy"><span>T-shirt raglan</span></li><li><img src="img/roupa/saco-preto.webp" alt="Saco de pano (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Saco de pano</span></li><li><img src="img/roupa/autocolante.webp" alt="Autocolante (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Autocolante</span></li></ul>
     <p class="roupa-nota">Imagens de simulação geradas pela Spreadshop.</p>
   </div>
   <div class="mundo" id="escolhas-amazon">
@@ -697,7 +698,7 @@ footer .linhas + .linhas{margin-top:-8px}
     O conteúdo destas páginas é informativo e não substitui aconselhamento profissional,
     médico ou financeiro. Não vendemos sinais de investimento nem prometemos retornos.
   </p>
-  <p class="fino">&copy; 2026 Algo369</p>
+  <p class="fino">&copy; 2026 Algo369 · Criado na Suíça</p>
 </div>
 </footer>
 
@@ -735,6 +736,7 @@ document.querySelectorAll("article.produto").forEach(function(p){
   if(h && !h.querySelector("a")){var t=document.createElement("a");t.href=b.href;t.rel="noopener";while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);}
 });
 </script>
+<script src="moeda-dados.js" defer></script>
 <script src="moeda.js" defer></script>
 <script src="https://gumroad.com/js/gumroad.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "972980df131245919653605cc031fd6a"}'></script><!-- End Cloudflare Web Analytics -->
