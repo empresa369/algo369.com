@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empfehlungen 3·6·9 – Algo369</title>
+<meta name="description" content="Produkte, die zu unseren Ratgebern und Geschenkideen passen, mit gekennzeichneten Affiliate-Links zu Amazon.de. Ohne Preise und ohne Sterne: nur der Name, ein Satz von uns und der Link.">
+<link rel="canonical" href="https://algo369.com/de/empfehlungen/">
+<link rel="alternate" hreflang="pt-PT" href="https://algo369.com/escolhas/">
+<link rel="alternate" hreflang="de" href="https://algo369.com/de/empfehlungen/">
+<meta property="og:title" content="Empfehlungen 3·6·9">
+<meta property="og:description" content="Produkte, die zu unseren Ratgebern und Geschenkideen passen, mit gekennzeichneten Affiliate-Links zu Amazon.de. Ohne Preise und ohne Sterne: nur der Name, ein Satz von uns und der Link.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://algo369.com/de/empfehlungen/">
+<meta property="og:image" content="https://algo369.com/img/og_de.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#06101e; --bg2:#101a30; --bg3:#16203a; --border:#25304f;
+  --tx:#e8eefc; --mut:#93a0bd; --p:#7c4dff; --p2:#2dd4ff; --g:#34d399;
+  --maxw:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--p2)}
+.env{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+
+/* topo (igual às páginas de afiliados) */
+header.topo{
+  position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+}
+.topo .env{display:flex;align-items:center;gap:28px;padding-top:16px;padding-bottom:16px}
+.marca{
+  font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;
+  letter-spacing:-.01em;text-decoration:none;color:var(--tx);margin-right:auto;
+}
+.marca b{color:var(--p2);font-weight:600}
+.topo nav{display:flex;gap:22px}
+.topo nav a{font-size:14px;color:var(--mut);text-decoration:none;transition:color .16s}
+.topo nav a:hover{color:var(--tx)}
+.topo nav a:focus-visible,.marca:focus-visible{outline:2px solid var(--p2);outline-offset:4px;border-radius:3px}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,88px) 0 clamp(36px,6vw,56px);border-bottom:1px solid var(--border)}
+.hero h1{
+  font-family:"Playfair Display",Georgia,serif;font-weight:400;
+  font-size:clamp(34px,5.4vw,56px);line-height:1.08;margin:0 0 22px;
+  letter-spacing:-.02em;max-width:22ch;text-wrap:balance;
+}
+.hero p{font-size:clamp(18px,2.2vw,21px);color:var(--mut);max-width:56ch;margin:0 0 14px}
+.selo{
+  display:inline-flex;align-items:center;gap:9px;margin-bottom:26px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);
+}
+.selo i{width:6px;height:6px;border-radius:50%;background:var(--g);display:block}
+
+/* aviso de afiliado no topo */
+.aviso{
+  background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--p);
+  border-radius:10px;padding:clamp(20px,3vw,28px);margin:clamp(28px,5vw,44px) 0 0;max-width:780px;
+}
+.aviso p{margin:0 0 10px;font-size:15.5px;color:var(--mut)}
+.aviso p:last-child{margin-bottom:0}
+.aviso strong{color:var(--tx);font-weight:600}
+
+/* secções */
+section{padding:clamp(44px,7vw,72px) 0;border-bottom:1px solid var(--border);scroll-margin-top:72px}
+h2{
+  font-family:"Playfair Display",Georgia,serif;font-weight:400;
+  font-size:clamp(26px,3.6vw,36px);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance;
+}
+.olho{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--p);margin-bottom:12px;font-weight:500}
+.intro{color:var(--mut);max-width:62ch;margin:0 0 28px}
+
+/* produtos: só nome, uma frase e a ligação */
+.itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.item{
+  background:var(--bg2);border:1px solid var(--border);border-radius:10px;
+  padding:24px;display:flex;flex-direction:column;
+}
+.item h3{font-size:17px;font-weight:600;margin:0 0 8px;line-height:1.4;color:var(--tx)}
+.item p{margin:0 0 18px;font-size:15.5px;color:var(--mut);flex:1}
+.acao{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.botao{
+  display:inline-block;background:var(--p);color:#fff;text-decoration:none;
+  padding:11px 20px;border-radius:8px;font-weight:500;font-size:14.5px;transition:opacity .16s;
+}
+.botao:hover{opacity:.9}
+.botao:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+.rotulo{
+  display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--border);border-radius:4px;padding:2px 8px;color:var(--mut);
+}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.nota{font-size:14px;color:var(--mut);max-width:70ch}
+
+/* seletor de lingua PT · DE */
+.lingua{display:flex;align-items:center;gap:2px;font-size:12.5px;letter-spacing:.06em;color:var(--mut)}
+.lingua a{color:var(--mut);text-decoration:none;padding:2px 5px;border-radius:3px;transition:color .16s}
+.lingua a:hover{color:var(--tx)}
+.lingua a[aria-current]{color:var(--tx);font-weight:600}
+.lingua a:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+
+footer{padding:44px 0 60px;color:var(--mut);font-size:14px}
+footer .linhas{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:18px}
+footer a{color:var(--mut)}
+footer .fino{font-size:12.5px;opacity:.8;max-width:70ch;line-height:1.7}
+footer .linhas + .linhas{margin-top:-8px}
+
+@media (max-width:640px){
+  .topo nav{gap:16px}
+  .topo nav a{font-size:13px}
+  .topo .env{flex-wrap:wrap;row-gap:8px}
+  .lingua{order:2}
+  .topo nav{order:3;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+
+<header class="topo">
+  <div class="env">
+    <a class="marca" href="../index.html">Algo<b>369</b></a>
+    <nav>
+      <a href="../index.html#ratgeber">Ratgeber</a>
+      <a href="../index.html#shop">Shop</a>
+      <a href="../index.html#grundsaetze">So arbeiten wir</a>
+      <a href="../index.html#kontakt">Kontakt</a>
+    </nav>
+    <div class="lingua" role="group" aria-label="Sprache / Idioma">
+      <a href="../../escolhas/" lang="pt" hreflang="pt">PT</a>
+      <span aria-hidden="true">·</span>
+      <a href="../empfehlungen/" lang="de" hreflang="de" aria-current="page">DE</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="env" id="topo">
+  <div class="hero">
+    <div class="selo"><i></i> Affiliate-Links · Amazon.de</div>
+    <h1>Empfehlungen 3·6·9</h1>
+    <p>Dinge, die zu dem passen, worüber wir schreiben: zu den Ratgebern über Pflanzen und Wohnen, zu den Fokusblöcken und zu Geschenkideen. Bei jedem nur der Name, ein Satz von uns und der Link.</p>
+    <aside class="aviso" role="note">
+      <p><span class="rotulo">Affiliate-Link</span></p>
+      <p><strong>Alle Links auf dieser Seite sind Affiliate-Links zu Amazon.de.</strong> Wenn du über diese Links kaufst, erhalten wir eine kleine Provision, ohne Mehrkosten für dich.</p>
+      <p><strong>Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.</strong></p>
+      <p>Wir zeigen keine Preise und keine Sterne, denn sie ändern sich ständig. Die aktuellen siehst du bei Amazon. Amazon.de liefert viele, aber nicht alle Produkte in die Schweiz: Das siehst du im Warenkorb. Mehr dazu unter <a href="../affiliate-links.html">Affiliate-Links</a>.</p>
+    </aside>
+  </div>
+</div>
+
+<section id="cindy">
+<div class="env">
+  <div class="olho">Aus dem Team</div>
+  <h2>Von Cindy ausgewählt</h2>
+  <p class="intro">Zwei Empfehlungen von Cindy aus dem Team von Algo369.</p>
+  <div class="itens">
+    <article class="item">
+      <h3>Oura Ring 5</h3>
+      <p>Ein unauffälliger Ring, der Schlaf und Tagesablauf aufzeichnet, ohne Bildschirm am Handgelenk (Farbe und Grösse wählst du auf der Seite).</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0GRK1N94H?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Philips Lumea 9000 BRI938/00</h3>
+      <p>Für die Haarentfernung zu Hause mit Lichtimpulsen (IPL), in deinem Tempo (auf der Seite steht, für welche Hauttöne und Haarfarben das Gerät geeignet ist).</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0H2F4JCGF?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="plantas">
+<div class="env">
+  <div class="olho">Passend zu den Ratgebern</div>
+  <h2>Für die Pflanzen</h2>
+  <p class="intro">Passend zu unseren <a href="../index.html#ratgeber">Ratgebern</a> über Monstera, Aloe vera, Lavendel und die Fingerprobe.</p>
+  <div class="itens">
+    <article class="item">
+      <h3>Sustee Aquameter Giessanzeiger</h3>
+      <p>Die Fingerprobe als Stäbchen: Es bleibt im Topf und wechselt die Farbe, wenn die Erde trocken ist.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0764N9LXZ?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>COMPO SANA Kakteen- und Sukkulentenerde, 5 L</h3>
+      <p>Durchlässige Erde mit Quarzsand, so wie die Aloe vera sie braucht.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B01KZX0AFQ?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Emsa Zimmergiesskanne, 1,5 L</h3>
+      <p>Mit feinem Ausguss giesst du gründlich, bis unten Wasser herauskommt, ohne die Wohnung nass zu machen.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B01N6RJ3T0?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="casa">
+<div class="env">
+  <div class="olho">Passend zu den Ratgebern</div>
+  <h2>Für die Wohnung</h2>
+  <p class="intro">Passend zum <a href="../index.html#ratgeber">Ratgeber</a> «Was ein HEPA-Filter wirklich kann – und was nicht».</p>
+  <div class="itens">
+    <article class="item">
+      <h3>LEVOIT Core Mini Luftreiniger</h3>
+      <p>Klein, fürs Schlafzimmer: Ein gutes Gerät am richtigen Ort bringt mehr als ein riesiges im Wohnzimmer.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0CCJFDLMP?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>LEVOIT Original-Ersatzfilter für Core 300 und 300S</h3>
+      <p>Für alle, die schon einen Core 300 oder 300S haben: Ein sauberer oder neuer Filter bringt mehr als ein neues Gerät.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B08CDN2TZ1?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="foco">
+<div class="env">
+  <div class="olho">Passend zu den Ratgebern</div>
+  <h2>Fokus und Organisation</h2>
+  <p class="intro">Für die Blöcke aus dem <a href="../index.html#fokuskit90">Fokus-Kit 90</a> und für alle, die das <a href="../index.html#tagebuch369">Tagebuch 369</a> von Hand führen.</p>
+  <div class="itens">
+    <article class="item">
+      <h3>TIME TIMER Original, 19 × 19 cm</h3>
+      <p>Visuell und lautlos, mit einer roten Scheibe, die immer kleiner wird: Einen 90-Minuten-Block stellst du in zwei Runden ein: 60 + 30.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B08FBJCRMD?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>LEUCHTTURM1917 Notizbuch A5, dotted</h3>
+      <p>Für Tages- und Wochennotizen, für alle, die lieber von Hand schreiben.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B096WK45W7?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>LAMY safari Füller</h3>
+      <p>Ein einfacher Klassiker für alle, die von Hand schreiben, zum Beispiel im Tagebuch 369.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B000GPI75O?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>OHROPAX Classic Wachs-Ohrstöpsel</h3>
+      <p>Ruhe für den Fokusblock, ohne Akku und ohne App.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B001BWJEXK?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Post-it Würfel, 450 Blatt</h3>
+      <p>Für die Liste mit den 3 Aufgaben des Tages und für Gedanken, die dir während des Fokusblocks einfallen.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B000I5ZIOA?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="cinema">
+<div class="env">
+  <div class="olho">Passend zu den Ratgebern</div>
+  <h2>Filmabend</h2>
+  <p class="intro">Für einen Abend auf dem Sofa, zu zweit oder mit der Familie.</p>
+  <div class="itens">
+    <article class="item">
+      <h3>BEDSURE Fleecedecke, 150 × 200 cm</h3>
+      <p>Gross genug für zwei Personen auf dem Sofa.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B077D36MPP?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Rosenstein &amp; Söhne Heissluft-Popcornmaschine XL</h3>
+      <p>Frisches Popcorn mit heisser Luft, ohne Öl.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0769DKYJ2?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Bodum PAVINA, 2 doppelwandige Gläser, 0,35 L</h3>
+      <p>Für die heisse Schokolade: Die doppelte Wand hält die Wärme drinnen, und das Glas wird aussen weniger heiss.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B00076ZD36?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="jogos">
+<div class="env">
+  <div class="olho">Passend zu den Ratgebern</div>
+  <h2>Familie und Spiele</h2>
+  <p class="intro">Schnelle Spiele für jedes Alter, für lange Abende.</p>
+  <div class="itens">
+    <article class="item">
+      <h3>Dobble Classic</h3>
+      <p>Schnell, für 2 bis 8 Personen ab 6 Jahren, und die Kinder gewinnen oft gegen die Erwachsenen.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0CDK1XXV1?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>UNO</h3>
+      <p>Das Kartenspiel, das die ganze Familie schon kennt.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B005I5M2F8?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Qwirkle</h3>
+      <p>Spiel des Jahres 2011, mit Holzsteinen und fast ohne Text, deshalb in jeder Sprache spielbar.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B07CLCDJKC?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Ligretto rot</h3>
+      <p>Alle spielen gleichzeitig, etwa 15 Minuten lang, und kombiniert mit Schachteln in anderen Farben spielen bis zu 12 Personen.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0018ZL6KO?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="cozinha">
+<div class="env">
+  <div class="olho">Passend zu den Ratgebern</div>
+  <h2>Küche</h2>
+  <p class="intro">Dinge, die jahrelang in der Küche bleiben, für alle, die gern für andere kochen.</p>
+  <div class="itens">
+    <article class="item">
+      <h3>Linen &amp; Cotton Leinenschürze «Kami»</h3>
+      <p>Eine Leinenschürze mit zwei Taschen, zum Kochen und zum Servieren.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B073R19BZX?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>SOLTAKO Schneidebrett aus Olivenholz, mit Griff</h3>
+      <p>Zum Schneiden und zum Anrichten von Käse oder Brot am Tisch.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B08LW4LKWF?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+    <article class="item">
+      <h3>Cole &amp; Mason Derwent Pfeffermühle</h3>
+      <p>Mit einstellbarem Mahlgrad, für frisch gemahlenen Pfeffer am Tisch.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B003I86NWK?tag=algo369-21" rel="sponsored noopener" target="_blank">Bei Amazon ansehen<span class="sr"> (öffnet in einem neuen Fenster)</span></a><span class="rotulo">Affiliate-Link</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<section id="como-escolhemos" style="border-bottom:none">
+<div class="env">
+  <div class="olho">Wie wir auswählen</div>
+  <h2>Wie wir auswählen</h2>
+  <p class="intro" style="margin-bottom:14px">Diese Liste ist kein Produkttest. Wir haben die Produkte ausgewählt, weil sie zu dem passen, was unsere Ratgeber erklären, und wir haben die Seite jedes Produkts am 29.11.2026 auf Amazon.de geöffnet.</p>
+  <p class="intro" style="margin-bottom:14px">Wenn sich ein Produkt ändert oder nicht mehr passt, nehmen wir es von der Liste. Wenn du einen Fehler findest, schreib uns an <a href="mailto:hello@algo369.com">hello@algo369.com</a>.</p>
+  <p class="nota">Algo369 · Entworfen in der Schweiz · Letzte Aktualisierung: 29. November 2026.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="env">
+  <div class="linhas">
+    <a href="../index.html#ratgeber">Ratgeber</a>
+    <a href="../index.html#shop">Shop</a>
+    <a href="../index.html#grundsaetze">So arbeiten wir</a>
+    <a href="mailto:hello@algo369.com">Kontakt</a>
+  </div>
+  <div class="linhas">
+    <a href="../impressum.html">Impressum</a>
+    <a href="../datenschutz.html">Datenschutz</a>
+    <a href="../affiliate-links.html">Affiliate-Links</a>
+  </div>
+  <p class="fino">
+    Algo369 – unabhängige Publikation mit Sitz in der Schweiz. Wir schreiben auf Portugiesisch und Deutsch.
+    Der Inhalt dieser Seiten dient der Information und ersetzt keine fachliche, medizinische oder
+    finanzielle Beratung. Wir verkaufen keine Anlagesignale und versprechen keine Renditen.
+  </p>
+  <p class="fino">&copy; 2026 Algo369</p>
+</div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "972980df131245919653605cc031fd6a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
