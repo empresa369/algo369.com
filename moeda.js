@@ -43,7 +43,7 @@
       com: "TVA incluse", sem: "hors TVA (Gumroad l’ajoute au paiement)", zero: "sans taxe ajoutée au paiement",
       p: { CH: "Suisse", PT: "Portugal", DE: "Allemagne", AT: "Autriche", FR: "France", IT: "Italie", ES: "Espagne", BR: "Brésil" } },
     en: { loc: "en-GB", CHF: "Prices in Swiss francs", EUR: "Approximate prices in euros", BRL: "Approximate prices in reais",
-      com: "VAT included", sem: "excluding VAT (Gumroad adds it at checkout)", zero: "no tax added at checkout",
+      com: "VAT included", sem: "excluding VAT/sales tax (Gumroad adds it at checkout)", zero: "no tax added at checkout",
       p: { CH: "Switzerland", PT: "Portugal", DE: "Germany", AT: "Austria", FR: "France", IT: "Italy", ES: "Spain", BR: "Brazil" } },
     it: { loc: "it-CH", locE: "it-IT", CHF: "Prezzi in franchi svizzeri", EUR: "Prezzi indicativi in euro", BRL: "Prezzi indicativi in real",
       com: "IVA inclusa", sem: "IVA esclusa (Gumroad la aggiunge al pagamento)", zero: "nessuna imposta aggiunta al pagamento",
@@ -88,11 +88,27 @@
     }
     return "≈ " + new Intl.NumberFormat(t.locE || t.loc, { style: "currency", currency: moeda, minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(v);
   }
+  /* parte = [preço CHF, total medido na Suíça, "r" (IVA reduzido) ou "s"] */
+  function valor(parte, moeda) {
+    var chf = parseFloat(parte[0]), P = pais ? PAISES[pais] : null;
+    var taxa = P ? (parte[2] === "r" ? P.ivr : P.iva) : 0;
+    var total = (pais === "CH") ? parseFloat(parte[1]) : chf + Math.round(chf * taxa * 100) / 100;
+    if (moeda === "CHF") return Math.round(total * 100) / 100;
+    return Math.round(total * (moeda === "EUR" ? EUR_POR_CHF : BRL_POR_CHF));
+  }
   function mostrar(moeda) {
     var P = pais ? PAISES[pais] : null;
     for (var i = 0; i < precos.length; i++) {
       var el = precos[i], chf = parseFloat(el.getAttribute("data-chf"));
       var taxa = P ? (el.getAttribute("data-iva") === "r" ? P.ivr : P.iva) : 0;
+      /* «em separado»: soma das peças, cada uma calculada e arredondada como aparece no site */
+      if (el.hasAttribute("data-partes")) {
+        var ps = el.getAttribute("data-partes").split(","), soma = 0;
+        for (var q = 0; q < ps.length; q++) soma += valor(ps[q].split(":"), moeda);
+        el.setAttribute("data-v", soma);
+        if (moeda === "CHF" && !P) el.innerHTML = el.getAttribute("data-o"); else el.textContent = fmt(soma, moeda);
+        continue;
+      }
       /* Na Suíça usa-se o total medido no checkout (data-ch), porque o Gumroad arredonda o IVA de forma
          irregular (CHF 5 → 0,41; CHF 15 → 1,21). Nos outros casos, preço + IVA arredondado ao cêntimo. */
       var total = (pais === "CH" && el.hasAttribute("data-ch")) ? parseFloat(el.getAttribute("data-ch"))

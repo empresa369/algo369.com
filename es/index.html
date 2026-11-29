@@ -188,41 +188,107 @@ footer .linhas + .linhas{margin-top:-8px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* loja por categorias */
-.categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:14px;margin:0 0 8px}
+/* ===== página inicial: hero com montra ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,58px)}
+.hero-txt p{max-width:46ch}
+.montra{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 0 30px}
+.montra::before{content:"";position:absolute;inset:-14% -10% -6%;z-index:0;pointer-events:none;
+  background:radial-gradient(closest-side at 35% 45%,rgba(124,77,255,.30),transparent 72%),radial-gradient(closest-side at 78% 28%,rgba(45,212,255,.18),transparent 70%)}
+.m-item{position:relative;z-index:1;display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;
+  text-decoration:none;color:var(--tx);box-shadow:0 18px 40px rgba(0,0,0,.38);transition:transform .2s,border-color .2s}
+.m-item:nth-child(even){transform:translateY(26px)}
+.m-item:hover{border-color:#3a4a75;transform:translateY(-3px)}
+.m-item:nth-child(even):hover{transform:translateY(23px)}
+.m-item:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+.m-item img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#1c1d21}
+.m-foto{position:relative;display:block}
+.m-foto .etiqueta{top:auto;bottom:10px}
+.m-item.roupa img{object-fit:contain;background:#f2f2f2}
+.m-cap{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 13px 12px;font-size:13.5px;line-height:1.35;margin-top:auto}
+.m-nome{font-weight:600}
+.m-preco{color:#e8c67a;font-weight:600;white-space:nowrap}
+.m-simul{font-size:11px;color:var(--mut);text-align:right}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .montra{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * clamp(20px,5vw,40px));
+    padding:6px clamp(20px,5vw,40px) 12px;scroll-padding:0 clamp(20px,5vw,40px);scrollbar-width:none}
+  .montra::-webkit-scrollbar{display:none}
+  .montra::before{display:none}
+  .m-item{flex:0 0 min(66%,300px);scroll-snap-align:start}
+  .m-item:nth-child(even),.m-item:nth-child(even):hover,.m-item:hover{transform:none}
+}
+
+/* ===== loja: três portas (digitais, roupa, escolhas) ===== */
+.portas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:0 0 8px}
 .cat{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--tx);transition:transform .18s,border-color .18s,box-shadow .18s}
 .cat:hover{transform:translateY(-3px);border-color:#3a4a75;box-shadow:0 16px 36px rgba(0,0,0,.38)}
 .cat:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
-.cat img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#1c1d21}
+.porta-img{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#1c1d21}
+.porta-img img{display:block;width:100%;height:100%;object-fit:cover}
+.porta-img.claro{background:#f2f2f2}
+.porta-img.claro img{object-fit:contain}
+.porta-img.tipo{display:flex;flex-direction:column;justify-content:center;padding:22px 26px;background:linear-gradient(135deg,#1b2142,#0c1328 58%,#251a48)}
+.tipo-t{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,3vw,36px);line-height:1.05;color:var(--tx)}
+.tipo-t em{color:var(--p2)}
+.tipo-s{margin-top:12px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .cat-txt{display:flex;flex-direction:column;gap:4px;padding:16px 18px 18px;flex:1}
-.cat-txt strong{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:21px;line-height:1.25}
+.cat-txt strong{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:22px;line-height:1.25}
 .cat-desc{font-size:14px;color:var(--mut);line-height:1.55}
 .cat-info{margin-top:auto;padding-top:8px;font-size:13.5px;color:#e8c67a;font-weight:500}
-.cat.gratis .cat-info{color:var(--g)}
+.cat-info.breve{color:var(--p2)}
 .cat-info .nw{white-space:nowrap}
-.categoria{scroll-margin-top:72px;padding-top:52px}
+
+.mundo{scroll-margin-top:72px;margin-top:60px;padding-top:44px;border-top:1px solid var(--border)}
+.mundo-cab h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,42px);margin:0 0 8px;letter-spacing:-.01em}
+.mundo-cab p{margin:0 0 22px;color:var(--mut);max-width:64ch}
+.selo-breve{font-family:"Inter",system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--p2);border:1px solid #1d5f73;border-radius:99px;padding:4px 11px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--border);border-radius:99px;background:var(--bg2);color:var(--tx);text-decoration:none;font-size:14px;transition:border-color .16s}
+.chip span{color:var(--mut);font-size:12.5px}
+.chip:hover{border-color:var(--p2)}
+.chip:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.chip.gratis{color:var(--g);border-color:#1f5a46}
+
+.categoria{scroll-margin-top:72px;padding-top:44px}
 .cat-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-.cat-cab h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(25px,3.2vw,32px);margin:0;letter-spacing:-.01em}
+.cat-cab h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(24px,3vw,30px);margin:0;letter-spacing:-.01em}
 .cat-cab p{margin:0;color:var(--mut);font-size:15px;max-width:60ch}
 .produto h4{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:22px;margin:0;line-height:1.25}
 .produto.largo h4{font-size:26px}
 .produto h4 a{color:inherit;text-decoration:none}.produto h4 a:hover{text-decoration:underline}
+
+.roupa-grelha{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.roupa-grelha li{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.roupa-grelha img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#f2f2f2}
+.roupa-grelha span{display:block;padding:9px 12px 11px;font-size:13.5px;line-height:1.35}
+.roupa-nota{margin:12px 0 0;font-size:12.5px;color:var(--mut)}
+
+.esc-painel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding:clamp(24px,4vw,40px);border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,#151c38,#0b1226 55%,#1f1742)}
+.esc-painel h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(28px,3.6vw,38px);margin:0 0 8px}
+.esc-painel p{margin:0;color:var(--mut);max-width:62ch}
+
 .confianca li.moeda-li{display:block;position:relative;padding-left:15px}
 .confianca li.moeda-li::before{position:absolute;left:0;top:.62em}
 .moedas{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px}
 .moedas[hidden]{display:none}
-.moedas button{background:none;border:1px solid var(--border);color:var(--mut);border-radius:99px;padding:1px 9px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
+.moedas button{background:none;border:1px solid var(--border);color:var(--mut);border-radius:99px;padding:3px 11px;min-height:26px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
 .moedas button[aria-pressed="true"]{color:var(--tx);border-color:var(--p2)}
 .moedas button:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+
 @media (max-width:640px){
-  /* no telemóvel, as categorias ficam numa fila que se desliza para o lado */
-  .categorias{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * clamp(20px,5vw,40px)) 8px;padding:4px clamp(20px,5vw,40px) 10px;scroll-padding:0 clamp(20px,5vw,40px);scrollbar-width:none}
-  .categorias::-webkit-scrollbar{display:none}
-  .cat{flex:0 0 74%;scroll-snap-align:start}
+  .portas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1 * clamp(20px,5vw,40px)) 8px;
+    padding:4px clamp(20px,5vw,40px) 10px;scroll-padding:0 clamp(20px,5vw,40px);scrollbar-width:none}
+  .portas::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 78%;scroll-snap-align:start}
   .cat:hover{transform:none}
-  .cat-txt{padding:14px 16px 16px}
-  .cat-txt strong{font-size:19px}
-  .categoria{scroll-margin-top:196px}
+  .cat-txt strong{font-size:20px}
+  .mundo,.categoria{scroll-margin-top:196px}
+  .hero{padding-top:30px;padding-bottom:40px}
+  .hero .selo{margin-bottom:16px}
+  .hero-txt p{font-size:16.5px;margin-bottom:10px}
+  .acoes{margin-top:20px}
+  .roupa-grelha{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -261,11 +327,14 @@ footer .linhas + .linhas{margin-top:-8px}
 
 <div class="env" id="topo">
   <div class="hero">
+  <div class="hero-txt">
     <div class="selo"><i></i> Publicación independiente · Suiza</div>
-    <h1>Guías honestas para <em>el día a día</em>.</h1>
-    <p>Escribimos sobre el hogar, el bienestar y las pequeñas decisiones que se toman cada día.</p>
+    <h1>Guías y fichas imprimibles para <em>el día a día</em>.</h1>
+    <p>Hechas por nosotros, en PDF para imprimir en casa. Las recibes justo después de comprar.</p>
     <p>Solo recomendamos lo que hemos usado nosotros mismos o lo que podemos justificar. Cuando no sabemos algo, lo decimos.</p>
     <div class="acoes"><a class="botao" href="#tienda">Ver la tienda</a><a class="botao claro" href="#guias">Leer las guías</a></div>
+  </div>
+  <aside class="montra" aria-label="Destacados"><a class="m-item" href="#paquete369"><img src="../img/capas/paquete-es.webp" alt="" width="800" height="450"><span class="m-cap"><span class="m-nome">Paquete 3·6·9</span><span class="m-preco"><span class="m" data-chf="15" data-ch="16.21">CHF 15</span></span></span></a><a class="m-item" href="#tratohechoencasa"><img src="../img/capas/combinado_es.webp" alt="" width="800" height="450"><span class="m-cap"><span class="m-nome">Trato hecho en casa</span><span class="m-preco"><span class="m" data-chf="5" data-ch="5.41">CHF 5</span></span></span></a><a class="m-item" href="#cuerpo369"><img src="../img/capas/cuerpo-es.webp" alt="" width="800" height="450"><span class="m-cap"><span class="m-nome">Cuerpo 369</span><span class="m-preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span></span></a><a class="m-item roupa" href="#ropa"><span class="m-foto"><img src="../img/roupa/hoodie-curto-branco-costas.webp" alt="" width="367" height="367"><span class="etiqueta">Próximamente</span></span><span class="m-cap"><span class="m-nome">Ropa 3·6·9</span><span class="m-simul">Imagen de simulación</span></span></a></aside>
   </div>
 </div>
 
@@ -273,8 +342,8 @@ footer .linhas + .linhas{margin-top:-8px}
 <section id="tienda">
 <div class="env">
   <div class="olho">Tienda</div>
-  <h2>Lo que vendemos hoy</h2>
-  <p class="intro">Aquí solo está lo que existe y se puede comprar ahora. Cuando haya más, aparecerá aquí, no antes.</p>
+  <h2>¿Por dónde quieres empezar?</h2>
+  <p class="intro">Todo lo que tiene botón de compra está disponible ahora. La ropa 3·6·9 todavía está en preparación y aparece señalada como tal.</p>
 
   <p class="intro">En español, de momento hay cinco PDF: la guía Mentalidad 369, el Paquete 3·6·9, la Academia 369, Cuerpo 369 y Trato hecho en casa. Se entregan al instante a través de Gumroad. Si no te sirven, escríbenos y te devolvemos el dinero.</p>
 
@@ -284,14 +353,17 @@ footer .linhas + .linhas{margin-top:-8px}
     <li class="moeda-li"><span data-moeda-txt>Precios en francos suizos · sin IVA (Gumroad lo suma al pagar)</span><span class="moedas" role="group" aria-label="Moneda" hidden><button type="button" data-m="CHF">CHF</button><button type="button" data-m="EUR">EUR</button><button type="button" data-m="BRL">BRL</button></span></li>
   </ul>
 
-  <nav class="categorias" aria-label="Categorías de la tienda">
-    <a class="cat" href="#metodo"><img src="../img/capas/paquete-es.webp" alt="" width="800" height="450" loading="lazy"><span class="cat-txt"><strong>Método 3·6·9</strong><span class="cat-desc">Rutina, concentración y movimiento: guías y hojas para imprimir.</span><span class="cat-info">4 productos · <span class="nw">desde <span class="m" data-chf="9" data-desde="metodo">CHF 9</span></span></span></span></a>
-    <a class="cat" href="#familia"><img src="../img/capas/combinado_es.webp" alt="" width="800" height="450" loading="lazy"><span class="cat-txt"><strong>Familia</strong><span class="cat-desc">Un acuerdo sobre videojuegos y pantallas, para padres e hijos.</span><span class="cat-info">1 producto · <span class="nw">desde <span class="m" data-chf="5" data-desde="familia">CHF 5</span></span></span></span></a>
+  <nav class="portas" aria-label="Qué hay en la tienda">
+    <a class="cat porta" href="#digitales"><span class="porta-img"><img src="../img/capas/paquete-es.webp" alt="" width="800" height="450" loading="lazy"></span><span class="cat-txt"><strong>Productos digitales</strong><span class="cat-desc">Guías y fichas para imprimir en PDF. Los recibes justo después de comprar, a través de Gumroad.</span><span class="cat-info">5 productos · <span class="nw">desde <span class="m" data-chf="5" data-desde="digitales">CHF 5</span></span></span></span></a>
+    <a class="cat porta" href="#ropa"><span class="porta-img claro"><img src="../img/roupa/hoodie-curto-branco-costas.webp" alt="" width="367" height="367" loading="lazy"><span class="etiqueta">Próximamente</span></span><span class="cat-txt"><strong>Ropa 3·6·9</strong><span class="cat-desc">Camisetas, sudaderas y bolsas con el diseño 3·6·9, impresas y enviadas por Spreadshop.</span><span class="cat-info breve">En preparación</span></span></a>
   </nav>
+  <div class="mundo" id="digitales">
+    <div class="mundo-cab"><h3>Productos digitales</h3><p>PDF que se entregan al instante a través de Gumroad, para leer en pantalla o imprimir en casa.</p></div>
+    <nav class="chips" aria-label="Categorías de la tienda"><a class="chip" href="#metodo">Método 3·6·9 <span>4</span></a><a class="chip" href="#familia">Familia <span>1</span></a></nav>
   <div class="categoria" id="metodo">
     <div class="cat-cab"><h3>Método 3·6·9</h3><p>El método en tres ritmos y las herramientas para ponerlo en práctica: empieza por la guía o llévatelo todo en el paquete.</p></div>
     <div class="produtos">
-    <article class="produto">
+    <article id="mentalidad369" class="produto">
       <div class="capa"><img src="../img/capas/guia-es.webp" alt="Portada de la guía Mentalidad 369" width="800" height="450" loading="lazy"><span class="etiqueta">Empieza aquí</span></div>
       <div class="corpo">
         <h4>Guía «Mentalidad 369»</h4>
@@ -300,7 +372,7 @@ footer .linhas + .linhas{margin-top:-8px}
         <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/mentalidad369" rel="noopener">Comprar</a></div>
       </div>
     </article>
-    <article class="produto">
+    <article id="paquete369" class="produto">
       <div class="capa"><img src="../img/capas/paquete-es.webp" alt="Portada del Paquete 3·6·9" width="800" height="450" loading="lazy"><span class="etiqueta">Nuevo</span></div>
       <div class="corpo">
         <h4>Paquete 3·6·9</h4>
@@ -309,7 +381,7 @@ footer .linhas + .linhas{margin-top:-8px}
         <div class="rodape"><span class="preco"><span class="m" data-chf="15" data-ch="16.21">CHF 15</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/paquete369" rel="noopener">Comprar</a></div>
       </div>
     </article>
-    <article class="produto">
+    <article id="cuerpo369" class="produto">
       <div class="capa"><img src="../img/capas/cuerpo-es.webp" alt="Portada de Cuerpo 369" width="800" height="450" loading="lazy"><span class="etiqueta">Nuevo</span></div>
       <div class="corpo">
         <h4>Cuerpo 369</h4>
@@ -318,7 +390,7 @@ footer .linhas + .linhas{margin-top:-8px}
         <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/cuerpo369" rel="noopener">Comprar</a></div>
       </div>
     </article>
-    <article class="produto largo">
+    <article id="academia369-es" class="produto largo">
       <div class="capa"><img src="../img/capas/academia-es.webp" alt="Portada de la Academia 369" width="800" height="450" loading="lazy"><span class="etiqueta">Nuevo</span></div>
       <div class="corpo">
         <h4>Academia 369</h4>
@@ -342,6 +414,12 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     </div>
+  </div>
+  </div>
+  <div class="mundo" id="ropa">
+    <div class="mundo-cab"><h3>Ropa 3·6·9 <span class="selo-breve">Próximamente</span></h3><p>Artículos físicos con el diseño 3·6·9. Spreadshop imprime y envía cada prenda bajo pedido. Todavía no están a la venta: la tienda de ropa abre pronto.</p></div>
+    <ul class="roupa-grelha"><li><img src="../img/roupa/tshirt-preta.webp" alt="Camiseta negra (imagen de simulación)" width="367" height="367" loading="lazy"><span>Camiseta negra</span></li><li><img src="../img/roupa/hoodie-preto.webp" alt="Sudadera negra con capucha (imagen de simulación)" width="367" height="367" loading="lazy"><span>Sudadera negra con capucha</span></li><li><img src="../img/roupa/hoodie-curto-branco-costas.webp" alt="Sudadera corta blanca (espalda) (imagen de simulación)" width="367" height="367" loading="lazy"><span>Sudadera corta blanca (espalda)</span></li><li><img src="../img/roupa/raglan-preta-branca.webp" alt="Camiseta raglán (imagen de simulación)" width="367" height="367" loading="lazy"><span>Camiseta raglán</span></li><li><img src="../img/roupa/saco-preto.webp" alt="Bolsa de tela (imagen de simulación)" width="367" height="367" loading="lazy"><span>Bolsa de tela</span></li><li><img src="../img/roupa/autocolante.webp" alt="Pegatina (imagen de simulación)" width="367" height="367" loading="lazy"><span>Pegatina</span></li></ul>
+    <p class="roupa-nota">Imágenes de simulación generadas por Spreadshop.</p>
   </div>
   <p class="loja-nota">Los demás productos, como el Diario 369, el Kit Foco 90, <span lang="pt">Memórias a Quatro Mãos</span>, las láminas o el libro para colorear, existen por ahora en portugués, y algunos también en alemán. Los encontrarás en la <a href="/?l=pt#loja" hreflang="pt">tienda en portugués</a> y en la <a href="/de/#shop" hreflang="de">tienda en alemán</a>.</p>
   <p class="loja-nota">Los precios en francos son los de Gumroad. Al pagar, Gumroad suma el IVA del país de quien compra y, en muchos países, cobra en la moneda local al cambio del día, así que los importes en otras monedas son aproximados. Verás el total exacto antes de pagar.</p>
