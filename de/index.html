@@ -285,11 +285,15 @@ footer .linhas + .linhas{margin-top:-8px}
   .cat-txt strong{font-size:20px}
   .mundo,.categoria{scroll-margin-top:196px}
   .hero{padding-top:30px;padding-bottom:40px}
+  .hero-txt p + p{display:none}
   .hero .selo{margin-bottom:16px}
   .hero-txt p{font-size:16.5px;margin-bottom:10px}
   .acoes{margin-top:20px}
   .roupa-grelha{grid-template-columns:repeat(2,1fr)}
 }
+
+/* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
+article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -330,7 +334,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="hero-txt">
     <div class="selo"><i></i> Unabhängige Publikation · Schweiz</div>
     <h1>Ratgeber und Blätter zum Ausdrucken für <em>den Alltag</em>.</h1>
-    <p>Von uns gemacht, als PDF zum Ausdrucken zu Hause. Du bekommst sie gleich nach dem Kauf.</p>
+    <p>Als PDF: zu Hause ausdrucken und noch heute loslegen. Du bekommst sie gleich nach dem Kauf.</p>
     <p>Wir empfehlen nur, was wir selbst benutzt haben oder begründen können. Wenn wir etwas nicht wissen, sagen wir das.</p>
     <div class="acoes"><a class="botao" href="#shop">Zum Shop</a><a class="botao claro" href="#ratgeber">Ratgeber lesen</a></div>
   </div>
@@ -343,6 +347,14 @@ footer .linhas + .linhas{margin-top:-8px}
 <div class="env">
   <div class="olho">Shop</div>
   <h2>Womit möchtest du anfangen?</h2>
+
+  <p class="intro">Alles mit dem Knopf «Kaufen» ist jetzt erhältlich. Die Kleidung 3·6·9 ist noch in Vorbereitung und entsprechend gekennzeichnet.</p>
+
+  <ul class="confianca">
+    <li>PDF auf Deutsch, sofort geliefert</li>
+    <li>Sichere Zahlung über Gumroad</li>
+    <li class="moeda-li"><span data-moeda-txt>Preise in Schweizer Franken · ohne MWST (Gumroad rechnet sie beim Bezahlen dazu)</span><span class="moedas" role="group" aria-label="Währung" hidden><button type="button" data-m="CHF">CHF</button><button type="button" data-m="EUR">EUR</button><button type="button" data-m="BRL">BRL</button></span></li>
+  </ul>
 
   <nav class="portas" aria-label="Was es im Shop gibt">
     <a class="cat porta" href="#digital"><span class="porta-img"><img src="../img/capas/paket-de.webp" alt="" width="800" height="450" loading="lazy"></span><span class="cat-txt"><strong>Digitale Produkte</strong><span class="cat-desc">Ratgeber und Blätter zum Ausdrucken als PDF. Du bekommst sie gleich nach dem Kauf über Gumroad.</span><span class="cat-info">9 Produkte · <span class="nw">ab <span class="m" data-chf="5" data-desde="digital">CHF 5.–</span></span></span></span></a>
@@ -447,18 +459,13 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="mundo" id="kleidung">
     <div class="mundo-cab"><h3>Kleidung 3·6·9 <span class="selo-breve">Bald erhältlich</span></h3><p>Physische Produkte mit dem 3·6·9-Motiv. Spreadshop druckt und verschickt jedes Stück auf Bestellung. Noch nicht erhältlich: Der Kleidershop öffnet bald.</p></div>
     <ul class="roupa-grelha"><li><img src="../img/roupa/tshirt-preta.webp" alt="T-Shirt schwarz (Vorschaubild)" width="367" height="367" loading="lazy"><span>T-Shirt schwarz</span></li><li><img src="../img/roupa/hoodie-preto.webp" alt="Hoodie schwarz (Vorschaubild)" width="367" height="367" loading="lazy"><span>Hoodie schwarz</span></li><li><img src="../img/roupa/hoodie-curto-branco-costas.webp" alt="Cropped Hoodie weiss (Rücken) (Vorschaubild)" width="367" height="367" loading="lazy"><span>Cropped Hoodie weiss (Rücken)</span></li><li><img src="../img/roupa/raglan-preta-branca.webp" alt="Raglan-Shirt (Vorschaubild)" width="367" height="367" loading="lazy"><span>Raglan-Shirt</span></li><li><img src="../img/roupa/saco-preto.webp" alt="Stofftasche (Vorschaubild)" width="367" height="367" loading="lazy"><span>Stofftasche</span></li><li><img src="../img/roupa/autocolante.webp" alt="Aufkleber (Vorschaubild)" width="367" height="367" loading="lazy"><span>Aufkleber</span></li></ul>
-    <p class="roupa-nota">Computergenerierte Vorschaubilder von Spreadshop.</p>
+    <p class="roupa-nota">Beispielartikel auf computergenerierten Vorschaubildern von Spreadshop. Die endgültige Auswahl steht noch nicht fest.</p>
   </div>
   <div class="mundo" id="empfehlungen-amazon">
     <div class="esc-painel"><div><h3>Empfehlungen 3·6·9</h3><p>Produkte anderer Marken, die zu unseren Ratgebern und Geschenkideen passen, mit gekennzeichneten Affiliate-Links zu Amazon.de. Ohne Preise und ohne Sterne: nur der Name, ein Satz von uns und der Link.</p></div><a class="botao" href="empfehlungen/">Zu den Empfehlungen</a></div>
   </div>
 
-  <ul class="confianca" style="margin-top:26px">
-    <li>PDF auf Deutsch, sofort geliefert</li>
-    <li>Sichere Zahlung über Gumroad</li>
-    <li class="moeda-li"><span data-moeda-txt>Preise in Schweizer Franken · ohne MWST (Gumroad rechnet sie beim Bezahlen dazu)</span><span class="moedas" role="group" aria-label="Währung" hidden><button type="button" data-m="CHF">CHF</button><button type="button" data-m="EUR">EUR</button><button type="button" data-m="BRL">BRL</button></span></li>
-  </ul>
-  <p class="loja-nota">Alles mit dem Knopf «Kaufen» ist jetzt erhältlich. Die Kleidung 3·6·9 ist noch in Vorbereitung und entsprechend gekennzeichnet. Die Zahlung läuft über die sichere Seite von Gumroad, die sich in einem neuen Fenster öffnet. Wenn dir ein Produkt nichts nützt, schreib uns, und wir erstatten dir das Geld.</p>
+  <p class="loja-nota">Die Zahlung läuft über die sichere Seite von Gumroad, die sich in einem neuen Fenster öffnet. Wenn dir ein Produkt nichts nützt, schreib uns, und wir erstatten dir das Geld.</p>
   <p class="loja-nota">Die Preise in Franken entsprechen denen auf Gumroad. Beim Bezahlen rechnet Gumroad die Mehrwertsteuer deines Landes dazu und verrechnet in vielen Ländern in der Landeswährung zum Tageskurs. Beträge in anderen Währungen sind deshalb ungefähr. Den genauen Betrag siehst du, bevor du bezahlst.</p>
 </div>
 </section>

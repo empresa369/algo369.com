@@ -303,11 +303,15 @@ footer .linhas + .linhas{margin-top:-8px}
   .cat-txt strong{font-size:20px}
   .mundo,.categoria{scroll-margin-top:196px}
   .hero{padding-top:30px;padding-bottom:40px}
+  .hero-txt p + p{display:none}
   .hero .selo{margin-bottom:16px}
   .hero-txt p{font-size:16.5px;margin-bottom:10px}
   .acoes{margin-top:20px}
   .roupa-grelha{grid-template-columns:repeat(2,1fr)}
 }
+
+/* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
+article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -348,7 +352,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="hero-txt">
     <div class="selo"><i></i> Publicação independente · Suíça</div>
     <h1>Guias, folhas e presentes para <em>o dia a dia</em>.</h1>
-    <p>Feitos por nós, em PDF para imprimir em casa. Você recebe logo depois da compra.</p>
+    <p>Em PDF, para imprimir em casa e usar hoje mesmo. Você recebe logo depois da compra.</p>
     <p>Só recomendamos o que já usamos ou o que conseguimos justificar. Quando não sabemos, dizemos que não sabemos.</p>
     <div class="acoes"><a class="botao" href="#loja">Ver a loja</a><a class="botao claro" href="#guias">Ler os guias</a></div>
   </div>
@@ -511,9 +515,9 @@ footer .linhas + .linhas{margin-top:-8px}
   </div>
   </div>
   <div class="mundo" id="roupa">
-    <div class="mundo-cab"><h3>Roupas 3·6·9 <span class="selo-breve">Em breve</span></h3><p>Peças físicas com a estampa 3·6·9. A Spreadshop imprime e envia cada peça sob encomenda. Ainda não estão à venda: a loja de roupas abre em breve.</p></div>
+    <div class="mundo-cab"><h3>Roupas 3·6·9 <span class="selo-breve">Em breve</span></h3><p>Peças físicas com a estampa 3·6·9. A Spreadshop imprime e envia cada peça sob encomenda. Ainda não estão à venda: a loja de roupas abre em breve. Envio para o Brasil: ainda a confirmar.</p></div>
     <ul class="roupa-grelha"><li><img src="../img/roupa/tshirt-preta.webp" alt="Camiseta preta (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Camiseta preta</span></li><li><img src="../img/roupa/hoodie-preto.webp" alt="Moletom preto (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Moletom preto</span></li><li><img src="../img/roupa/hoodie-curto-branco-costas.webp" alt="Moletom cropped branco (costas) (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Moletom cropped branco (costas)</span></li><li><img src="../img/roupa/raglan-preta-branca.webp" alt="Camiseta raglan (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Camiseta raglan</span></li><li><img src="../img/roupa/saco-preto.webp" alt="Sacola de pano (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Sacola de pano</span></li><li><img src="../img/roupa/autocolante.webp" alt="Adesivo (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Adesivo</span></li></ul>
-    <p class="roupa-nota">Imagens de simulação geradas pela Spreadshop.</p>
+    <p class="roupa-nota">Exemplos de peças (imagens de simulação da Spreadshop). A seleção final ainda não foi definida.</p>
   </div>
   <p class="loja-nota">O pagamento é feito na página segura do Gumroad, que abre em uma nova janela. Produtos digitais: você recebe o arquivo logo depois da compra.</p>
   <p class="loja-nota">Os preços em francos são os do Gumroad. No pagamento, o Gumroad soma os impostos do país de quem compra, se houver, e em muitos países cobra na moeda local, pela cotação do dia; por isso, os valores em outras moedas são aproximados. O total exato aparece antes de você pagar. Como é uma compra internacional, o banco do seu cartão pode cobrar IOF.</p>

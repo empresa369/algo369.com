@@ -285,11 +285,15 @@ footer .linhas + .linhas{margin-top:-8px}
   .cat-txt strong{font-size:20px}
   .mundo,.categoria{scroll-margin-top:196px}
   .hero{padding-top:30px;padding-bottom:40px}
+  .hero-txt p + p{display:none}
   .hero .selo{margin-bottom:16px}
   .hero-txt p{font-size:16.5px;margin-bottom:10px}
   .acoes{margin-top:20px}
   .roupa-grelha{grid-template-columns:repeat(2,1fr)}
 }
+
+/* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
+article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -330,7 +334,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="hero-txt">
     <div class="selo"><i></i> Pubblicazione indipendente · Svizzera</div>
     <h1>Guide e schede da stampare per <em>la vita di tutti i giorni</em>.</h1>
-    <p>Fatte da noi, in PDF da stampare a casa. Le ricevi subito dopo l’acquisto.</p>
+    <p>In PDF, da stampare a casa e usare oggi stesso. Le ricevi subito dopo l’acquisto.</p>
     <p>Consigliamo solo ciò che abbiamo usato noi stessi o che possiamo motivare. Quando non sappiamo qualcosa, lo diciamo.</p>
     <div class="acoes"><a class="botao" href="#negozio">Vai al negozio</a><a class="botao claro" href="#guide">Leggi le guide</a></div>
   </div>
@@ -419,7 +423,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="mundo" id="abbigliamento">
     <div class="mundo-cab"><h3>Abbigliamento 3·6·9 <span class="selo-breve">Presto disponibile</span></h3><p>Capi e accessori con il motivo 3·6·9. Spreadshop stampa e spedisce ogni articolo su ordinazione. Non sono ancora in vendita: il negozio di abbigliamento aprirà presto.</p></div>
     <ul class="roupa-grelha"><li><img src="../img/roupa/tshirt-preta.webp" alt="T-shirt nera (Immagine simulata)" width="367" height="367" loading="lazy"><span>T-shirt nera</span></li><li><img src="../img/roupa/hoodie-preto.webp" alt="Felpa nera con cappuccio (Immagine simulata)" width="367" height="367" loading="lazy"><span>Felpa nera con cappuccio</span></li><li><img src="../img/roupa/hoodie-curto-branco-costas.webp" alt="Felpa corta bianca con cappuccio (retro) (Immagine simulata)" width="367" height="367" loading="lazy"><span>Felpa corta bianca con cappuccio (retro)</span></li><li><img src="../img/roupa/raglan-preta-branca.webp" alt="Maglia raglan (Immagine simulata)" width="367" height="367" loading="lazy"><span>Maglia raglan</span></li><li><img src="../img/roupa/saco-preto.webp" alt="Borsa di stoffa (Immagine simulata)" width="367" height="367" loading="lazy"><span>Borsa di stoffa</span></li><li><img src="../img/roupa/autocolante.webp" alt="Adesivo (Immagine simulata)" width="367" height="367" loading="lazy"><span>Adesivo</span></li></ul>
-    <p class="roupa-nota">Immagini simulate, generate da Spreadshop.</p>
+    <p class="roupa-nota">Esempi di articoli: immagini di simulazione generate da Spreadshop. La selezione finale non è ancora definita.</p>
   </div>
   <p class="loja-nota">Gli altri prodotti, come il Diario 369, il Kit Focus 90 o il libro da colorare, per ora esistono in portoghese, e alcuni anche in tedesco. Li trovi nel <a href="/?l=pt#loja" hreflang="pt">negozio in portoghese</a> o in quello <a href="/de/#shop" hreflang="de">in tedesco</a>.</p>
   <p class="loja-nota">I prezzi in franchi sono quelli di Gumroad. Al pagamento, Gumroad aggiunge l’IVA del paese di chi compra e, in molti paesi, addebita nella valuta locale al cambio del giorno: gli importi in altre valute sono quindi indicativi. Il totale esatto compare prima di pagare.</p>

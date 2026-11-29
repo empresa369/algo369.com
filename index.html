@@ -308,11 +308,15 @@ footer .linhas + .linhas{margin-top:-8px}
   .cat-txt strong{font-size:20px}
   .mundo,.categoria{scroll-margin-top:196px}
   .hero{padding-top:30px;padding-bottom:40px}
+  .hero-txt p + p{display:none}
   .hero .selo{margin-bottom:16px}
   .hero-txt p{font-size:16.5px;margin-bottom:10px}
   .acoes{margin-top:20px}
   .roupa-grelha{grid-template-columns:repeat(2,1fr)}
 }
+
+/* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
+article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -353,7 +357,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="hero-txt">
     <div class="selo"><i></i> Publicação independente · Suíça</div>
     <h1>Guias, folhas e presentes para <em>o dia a dia</em>.</h1>
-    <p>Feitos por nós, em PDF para imprimir em casa. Recebes logo depois da compra.</p>
+    <p>Em PDF, para imprimir em casa e usar hoje mesmo. Recebes logo depois da compra.</p>
     <p>Só recomendamos o que usámos ou o que conseguimos justificar. Quando não sabemos, dizemos que não sabemos.</p>
     <div class="acoes"><a class="botao" href="#loja">Ver a loja</a><a class="botao claro" href="#guias">Ler os guias</a></div>
   </div>
@@ -519,7 +523,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="mundo" id="roupa">
     <div class="mundo-cab"><h3>Roupa 3·6·9 <span class="selo-breve">Em breve</span></h3><p>Peças físicas com o desenho 3·6·9. A Spreadshop imprime e envia cada peça por encomenda. Ainda não estão à venda: a loja de roupa abre em breve.</p></div>
     <ul class="roupa-grelha"><li><img src="img/roupa/tshirt-preta.webp" alt="T-shirt preta (Imagem de simulação)" width="367" height="367" loading="lazy"><span>T-shirt preta</span></li><li><img src="img/roupa/hoodie-preto.webp" alt="Hoodie preto (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Hoodie preto</span></li><li><img src="img/roupa/hoodie-curto-branco-costas.webp" alt="Hoodie curto branco (costas) (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Hoodie curto branco (costas)</span></li><li><img src="img/roupa/raglan-preta-branca.webp" alt="T-shirt raglan (Imagem de simulação)" width="367" height="367" loading="lazy"><span>T-shirt raglan</span></li><li><img src="img/roupa/saco-preto.webp" alt="Saco de pano (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Saco de pano</span></li><li><img src="img/roupa/autocolante.webp" alt="Autocolante (Imagem de simulação)" width="367" height="367" loading="lazy"><span>Autocolante</span></li></ul>
-    <p class="roupa-nota">Imagens de simulação geradas pela Spreadshop.</p>
+    <p class="roupa-nota">Exemplos de peças (imagens de simulação da Spreadshop). A escolha final ainda não está feita.</p>
   </div>
   <div class="mundo" id="escolhas-amazon">
     <div class="esc-painel"><div><h3>Escolhas 3·6·9</h3><p>Produtos de outras marcas que encaixam nos nossos guias e em ideias para oferecer, com ligações de afiliado da Amazon.de identificadas. Sem preços nem estrelas: só o nome, uma frase nossa e a ligação.</p></div><a class="botao" href="escolhas/">Ver as Escolhas</a></div>

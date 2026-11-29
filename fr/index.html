@@ -285,11 +285,15 @@ footer .linhas + .linhas{margin-top:-8px}
   .cat-txt strong{font-size:20px}
   .mundo,.categoria{scroll-margin-top:196px}
   .hero{padding-top:30px;padding-bottom:40px}
+  .hero-txt p + p{display:none}
   .hero .selo{margin-bottom:16px}
   .hero-txt p{font-size:16.5px;margin-bottom:10px}
   .acoes{margin-top:20px}
   .roupa-grelha{grid-template-columns:repeat(2,1fr)}
 }
+
+/* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
+article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -330,7 +334,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="hero-txt">
     <div class="selo"><i></i> Publication indépendante · Suisse</div>
     <h1>Des guides et des fiches à imprimer pour <em>le quotidien</em>.</h1>
-    <p>Conçus par nous, en PDF à imprimer chez vous. Vous les recevez juste après l’achat.</p>
+    <p>En PDF, à imprimer chez vous et à utiliser dès aujourd’hui. Vous les recevez juste après l’achat.</p>
     <p>Nous ne recommandons que ce que nous avons utilisé nous-mêmes ou ce que nous pouvons justifier. Quand nous ne savons pas quelque chose, nous le disons.</p>
     <div class="acoes"><a class="botao" href="#boutique">Voir la boutique</a><a class="botao claro" href="#guides">Lire les guides</a></div>
   </div>
@@ -428,7 +432,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="mundo" id="vetements">
     <div class="mundo-cab"><h3>Vêtements 3·6·9 <span class="selo-breve">Bientôt</span></h3><p>Des articles physiques avec le motif 3·6·9. Spreadshop imprime et expédie chaque pièce à la commande. Pas encore en vente : la boutique de vêtements ouvrira bientôt.</p></div>
     <ul class="roupa-grelha"><li><img src="../img/roupa/tshirt-preta.webp" alt="T-shirt noir (Image de simulation)" width="367" height="367" loading="lazy"><span>T-shirt noir</span></li><li><img src="../img/roupa/hoodie-preto.webp" alt="Sweat à capuche noir (Image de simulation)" width="367" height="367" loading="lazy"><span>Sweat à capuche noir</span></li><li><img src="../img/roupa/hoodie-curto-branco-costas.webp" alt="Sweat court blanc (dos) (Image de simulation)" width="367" height="367" loading="lazy"><span>Sweat court blanc (dos)</span></li><li><img src="../img/roupa/raglan-preta-branca.webp" alt="T-shirt raglan (Image de simulation)" width="367" height="367" loading="lazy"><span>T-shirt raglan</span></li><li><img src="../img/roupa/saco-preto.webp" alt="Sac en tissu (Image de simulation)" width="367" height="367" loading="lazy"><span>Sac en tissu</span></li><li><img src="../img/roupa/autocolante.webp" alt="Autocollant (Image de simulation)" width="367" height="367" loading="lazy"><span>Autocollant</span></li></ul>
-    <p class="roupa-nota">Images de simulation générées par Spreadshop.</p>
+    <p class="roupa-nota">Exemples d’articles : visuels de simulation générés par Spreadshop. La sélection finale n’est pas encore arrêtée.</p>
   </div>
   <p class="loja-nota">Nos autres produits (Journal 369, Kit Focus 90, affiches, livre de coloriage, carnet de souvenirs pour grands-parents et petits-enfants…) n’existent pour l’instant qu’en portugais, et certains aussi en allemand. Vous les trouverez dans la <a href="/?l=pt#loja" hreflang="pt">boutique en portugais</a> ou dans la <a href="/de/#shop" hreflang="de">boutique en allemand</a>.</p>
   <p class="loja-nota">Les prix en francs sont ceux de Gumroad. Au paiement, Gumroad ajoute la TVA du pays de l’acheteur et, dans de nombreux pays, facture en monnaie locale au cours du jour. Les montants dans d’autres monnaies sont donc approximatifs. Le total exact s’affiche avant le paiement.</p>
