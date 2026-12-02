@@ -1153,7 +1153,7 @@ footer .linhas + .linhas{margin-top:-8px}
   btn.addEventListener("click",function(){if(!pedido)return;var p=pedido;pedido=null;p.prompt();
     Promise.resolve(p.userChoice).then(function(r){btn.hidden=true;if(!r||r.outcome!=="accepted")menu.hidden=false;})
       .catch(function(){btn.hidden=true;menu.hidden=false;});});
-  window.addEventListener("appinstalled",function(){try{localStorage.setItem("loja369_app","1")}catch(e){}pedido=null;btn.hidden=true;menu.hidden=true;sem.hidden=true;feito.hidden=false;});
+  window.addEventListener("appinstalled",function(){try{localStorage.setItem("loja369_app","1")}catch(e){}try{var f=document.createElement("iframe");f.src="/loja/instalou/";f.title="";f.setAttribute("aria-hidden","true");f.tabIndex=-1;f.style.cssText="position:absolute;width:1px;height:1px;border:0;left:-9999px";document.body.appendChild(f)}catch(e){}pedido=null;btn.hidden=true;menu.hidden=true;sem.hidden=true;feito.hidden=false;});
   /* «App» na barra, ou a página aberta com #instalar (ex.: botão da página inicial): rola até à zona e destaca-a */
   /* a margem fica igual à altura da barra fixa: assim o salto do próprio browser para #instalar e o nosso param no mesmo sítio */
   function mostrar(suave){

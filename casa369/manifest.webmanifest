@@ -3,7 +3,7 @@
  "short_name": "Casa369",
  "lang": "pt-BR",
  "description": "Desenhe a casa em 3D, no seu terreno, escolha acabamentos, mobilie e veja o orçamento de material.",
- "start_url": "/casa369/",
+ "start_url": "/casa369/index.html",
  "scope": "/casa369/",
  "display": "standalone",
  "orientation": "any",

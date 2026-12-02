@@ -5,7 +5,7 @@
   "description": "A loja da Algo369: guias e folhas em PDF, as nossas apps e escolhas de outras marcas, com as ligações de afiliado identificadas.",
   "lang": "pt-PT",
   "dir": "ltr",
-  "start_url": "/loja/",
+  "start_url": "/loja/index.html",
   "scope": "/loja/",
   "display": "standalone",
   "background_color": "#06101e",
