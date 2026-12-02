@@ -193,8 +193,8 @@ h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(
 #demo-dlg video{display:block;width:100%;max-height:86vh;background:#000}
 #demo-dlg button{position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:99px;width:34px;height:34px;font-size:18px;cursor:pointer}
 .loja-nota{margin:22px 0 0;font-size:13.5px;color:var(--mut);max-width:70ch}
-/* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
-article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
+/* Mentalidade: com a imagem ao lado, a capa fica estreita e a etiqueta tapava o texto; vai para cima do título */
+.corpo .etiqueta{position:static;align-self:flex-start;margin-bottom:2px}
 
 /* cartões das escolhas de outras marcas (iguais às Escolhas) */
 .itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
@@ -450,8 +450,10 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="mentalidade" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/mentalidade-sem-preco.webp" alt="Capa do Guia Mentalidade 369" width="800" height="450" loading="lazy"><span class="etiqueta">Começa por aqui</span></div>
+      <div class="capa duo"><img src="../img/capas/mentalidade-sem-preco.webp" alt="Capa do Guia Mentalidade 369" width="800" height="450" loading="lazy">
+        <figure class="ia vida"><img src="../img/loja/produto-mentalidade.webp" alt="A capa do Guia Mentalidade 369 no ecrã de um telemóvel, na mão de alguém num café" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Montagem: capa real, fundo IA</figcaption></figure></div>
       <div class="corpo">
+        <span class="etiqueta">Começa por aqui</span>
         <h4>Guia «Mentalidade 369»</h4>
         <p>O método em três ritmos (o dia, a semana, o ciclo), as quatro armadilhas e uma página para a parede.</p>
         <span class="formato">PDF · 6 páginas</span>
@@ -459,7 +461,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="arranque" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/arranque.webp" alt="Capa do Arranque 9 Dias" width="800" height="450" loading="lazy"></div>
+      <div class="capa duo"><img src="../img/capas/arranque.webp" alt="Capa do Arranque 9 Dias" width="800" height="450" loading="lazy">
+        <figure class="ia vida"><img src="../img/loja/produto-arranque.webp" alt="O Arranque 9 Dias impresso numa folha, em cima de um caderno aberto numa secretária" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Montagem: capa real, fundo IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Arranque 9 Dias</h4>
         <p>Um desafio imprimível: uma área, um número, nove dias. No fim, uma pergunta só: o número mexeu?</p>
@@ -468,7 +471,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="rastreador" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/rastreador.webp" alt="Capa do Rastreador de Consistência" width="800" height="450" loading="lazy"></div>
+      <div class="capa duo"><img src="../img/capas/rastreador.webp" alt="Capa do Rastreador de Consistência" width="800" height="450" loading="lazy">
+        <figure class="ia vida"><img src="../img/loja/produto-rastreador.webp" alt="A capa do Rastreador de Consistência no telemóvel de uma mulher, numa pastelaria" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Montagem: capa real, fundo IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Rastreador de Consistência</h4>
         <p>Três métricas, 90 dias, uma cruz por dia. Celebra a linha que não quebra, não o dia heroico.</p>
@@ -477,7 +481,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="kitfoco" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/kitfoco.webp" alt="Capa do Kit Foco 90" width="800" height="450" loading="lazy"></div>
+      <div class="capa duo"><img src="../img/capas/kitfoco.webp" alt="Capa do Kit Foco 90" width="800" height="450" loading="lazy">
+        <figure class="ia vida"><img src="../img/loja/produto-kitfoco.webp" alt="O Kit Foco 90 impresso numa secretária, com um cartão de porta com o número 90, uma checklist, uma ampulheta e chá" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Kit Foco 90</h4>
         <p>O bloco de 90 minutos pronto a imprimir: cartões para a porta, checklist, ritual de fecho do dia e folha de registo.</p>
@@ -486,7 +491,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="diario" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/diario.webp" alt="Capa do Diário 369" width="800" height="450" loading="lazy"></div>
+      <div class="capa duo"><img src="../img/capas/diario.webp" alt="Capa do Diário 369" width="800" height="450" loading="lazy">
+        <figure class="ia vida"><img src="../img/loja/produto-diario.webp" alt="O Diário 369 impresso numa mesa de madeira, com folhas de planeamento, uma caneta de tinta e café" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Diário 369</h4>
         <p>Um planeador para escrever à mão, com páginas para o dia, a semana e o ciclo de nove semanas.</p>
@@ -495,7 +501,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="corpo" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/corpo.webp" alt="Capa do Corpo 369" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
+      <div class="capa duo"><img src="../img/capas/corpo.webp" alt="Capa do Corpo 369" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span>
+        <figure class="ia vida"><img src="../img/loja/produto-corpo.webp" alt="O Corpo 369 impresso numa mesa de sala; ao fundo, uma mulher faz um alongamento em casa" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Corpo 369</h4>
         <p>Para quem não pratica desporto ou parou. 10 minutos por dia, sem ginásio: um arranque de 9 dias e um plano de 9 semanas, com folhas para imprimir.</p>
@@ -504,7 +511,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="academia" class="produto largo" data-card>
-      <div class="capa"><img src="../img/capas/academia.webp" alt="Capa da Academia 369" width="800" height="450" loading="lazy"><span class="etiqueta">O método completo</span></div>
+      <div class="capa duo"><img src="../img/capas/academia.webp" alt="Capa da Academia 369" width="800" height="450" loading="lazy"><span class="etiqueta">O método completo</span>
+        <figure class="ia vida"><img src="../img/loja/produto-academia.webp" alt="As aulas da Academia 369 impressas e presas com uma mola, num canto de estudo ao fim do dia" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Academia 369</h4>
         <p>Sete aulas escritas, cada uma com uma tarefa que deixa algo feito. Não são vídeos.</p>
@@ -532,7 +540,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="combinado" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/combinado.webp" alt="Capa do acordo O Combinado Cá de Casa" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
+      <div class="capa duo"><img src="../img/capas/combinado.webp" alt="Capa do acordo O Combinado Cá de Casa" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span>
+        <figure class="ia vida"><img src="../img/loja/produto-combinado.webp" alt="O Combinado Cá de Casa impresso numa mesa de sala, com a folha «O nosso combinado», dados e lápis" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure></div>
       <div class="corpo">
         <h4>O Combinado Cá de Casa</h4>
         <p>Um acordo de jogos e ecrãs para pais e filhos fazerem juntos: quando, onde e o que se joga, 2 semanas para experimentar e uma revisão no fim. Com os sistemas de idades do mundo lado a lado (PEGI, USK, ESRB, ClassInd, CERO e outros), sempre com a fonte.</p>
@@ -551,7 +560,8 @@ footer .linhas + .linhas{margin-top:-8px}
       </div>
     </article>
     <article id="cartazes" class="produto" data-card>
-      <div class="capa"><img src="../img/capas/cartazes.webp" alt="Capa dos Cartazes 369" width="800" height="450" loading="lazy"></div>
+      <div class="capa duo"><img src="../img/capas/cartazes.webp" alt="Capa dos Cartazes 369" width="800" height="450" loading="lazy">
+        <figure class="ia vida"><img src="../img/loja/produto-cartazes.webp" alt="Três dos Cartazes 369 emoldurados numa parede, por cima de um móvel de madeira" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Cartazes 369</h4>
         <p>8 cartazes, cada um com um símbolo e uma frase curta, em alta resolução para imprimir e emoldurar (20 × 25 cm ou A4).</p>
@@ -566,7 +576,8 @@ footer .linhas + .linhas{margin-top:-8px}
     <div class="grupo-cab"><h3>Por encomenda</h3><p>Um relatório escrito, feito por nós para o teu caso.</p></div>
     <div class="produtos">
     <article id="segunda-opiniao" class="produto largo" data-card>
-      <div class="capa"><img src="../img/capas/segunda-opiniao.webp" alt="Capa da Segunda Opinião" width="800" height="450" loading="lazy"><span class="etiqueta">Relatório</span></div>
+      <div class="capa duo"><img src="../img/capas/segunda-opiniao.webp" alt="Capa da Segunda Opinião" width="800" height="450" loading="lazy"><span class="etiqueta">Relatório</span>
+        <figure class="ia vida"><img src="../img/loja/produto-segunda-opiniao.webp" alt="Um relatório impresso da Segunda Opinião numa secretária, ao lado de um portátil fechado, óculos e café" width="600" height="750" loading="lazy"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure></div>
       <div class="corpo">
         <h4>Segunda opinião sobre um robot de trading</h4>
         <p>Tens um EA (MetaTrader) e queres saber se é real ou se só parece bom no backtest? Testamo-lo a sério e dizemos-te o que encontrámos, sem prometer lucros nem vender sinais.</p>
