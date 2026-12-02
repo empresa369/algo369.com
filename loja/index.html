@@ -51,7 +51,7 @@ header.topo{border-bottom:1px solid var(--border);padding-top:env(safe-area-inse
 .topo nav a:hover,.topo nav a[aria-current]{color:var(--tx)}
 .topo nav a:focus-visible,.marca:focus-visible{outline:2px solid var(--p2);outline-offset:4px;border-radius:3px}
 
-/* hero: texto à esquerda, montra dos nossos produtos na vida real à direita */
+/* hero: texto à esquerda, montra dos nossos produtos em imagens ilustrativas à direita */
 .hero-fundo{background:radial-gradient(55% 75% at 88% 35%,rgba(124,77,255,.17),transparent 70%),radial-gradient(40% 60% at 0% 0%,rgba(45,212,255,.07),transparent 70%);overflow:hidden}
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,4.5vw,64px);align-items:center}
 .hero-txt{min-width:0}
@@ -80,6 +80,7 @@ header.topo{border-bottom:1px solid var(--border);padding-top:env(safe-area-inse
 figure.ia{margin:0}
 .nota-ia{display:block;font-size:11px;line-height:1.35;letter-spacing:.02em;color:var(--mut)}
 .mtile .nota-ia,.duo .nota-ia{color:#c9d2e6}
+.hero .so-movel{display:none}
 .instalar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 18px}
 .btn-inst{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--border);color:var(--tx);border-radius:99px;padding:7px 16px;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer}
 .btn-inst:hover{border-color:var(--p2)}
@@ -154,7 +155,7 @@ h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(
 .produto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .produto .capa img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .produto:hover .capa img{transform:scale(1.03)}
-/* capa + o produto na vida real, lado a lado */
+/* capa + imagem ilustrativa do produto, lado a lado */
 .produto .capa.duo{display:grid;grid-template-columns:minmax(0,1fr) 30%;aspect-ratio:auto;align-items:stretch}
 .duo .vida{position:relative;margin:0;border-left:1px solid var(--border);min-height:0}
 .duo .vida img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
@@ -250,6 +251,7 @@ article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;rig
 .serv-linha{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:stretch}
 .plano-nota{margin:0;font-size:13.5px;color:var(--mut);line-height:1.55}
 .pedido{margin-top:clamp(32px,5vw,48px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 40px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:22px;border:1px solid var(--border);background:radial-gradient(80% 120% at 100% 0%,rgba(124,77,255,.2),transparent 60%),var(--bg2)}
+.serv-linha .pedido{margin-top:0;grid-template-columns:1fr;align-content:center}
 .pedido h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,34px);margin:0 0 8px;line-height:1.15}
 .pedido p{margin:0;color:var(--mut);font-size:15.5px}
 .pedido-acao{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
@@ -277,18 +279,20 @@ footer .linhas + .linhas{margin-top:-8px}
   .topo .env{padding-top:12px;padding-bottom:12px}
   .hero{padding:16px 0;display:flex;flex-direction:column;gap:0}
   .hero-txt{display:contents}
-  .selo,.hero-acoes,.hero-sub,.mtile-info{display:none}
+  .selo,.hero-acoes,.hero-sub{display:none}
   .hero h1{font-size:28px;margin-bottom:12px;max-width:none}
   .hero p{font-size:15px;line-height:1.55;margin-bottom:0}
   .hero h1{order:1}.montra{order:2}.hero .aviso-curto{order:3}
   .montra{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:8px}
   .mtile{border-radius:12px;box-shadow:none}
   .mtile.grande{grid-row:auto}
-  .mtile figure{aspect-ratio:1/1;height:auto}
-  .mtile img,.mtile.grande img{aspect-ratio:auto;height:100%}
+  .mtile figure{aspect-ratio:6/5;height:auto}
+  .mtile img,.mtile.grande img{aspect-ratio:auto;height:100%;object-position:50% 15%}
   .mtile::after{background:linear-gradient(180deg,transparent 40%,rgba(6,16,30,.9))}
   .mtile-txt{left:7px;right:7px;bottom:6px}
-  .mtile .nota-ia{font-size:9.5px;line-height:1.25}
+  .mtile-info,.mtile.grande .mtile-info,.mtile-info .m{font-size:12px;line-height:1.25}
+  .mtile .nota-ia{display:none}
+  .hero .so-movel{display:block;order:2;margin:5px 0 0;font-size:11px;line-height:1.35}
   .hero .aviso-curto{margin-top:12px;font-size:13px;line-height:1.5;padding:9px 12px}
   .sec-cab,.faixa{grid-template-columns:1fr;gap:18px}
   .sec-cab .sec-img,.sec-cab.inv .sec-img{order:-1}
@@ -301,7 +305,7 @@ footer .linhas + .linhas{margin-top:-8px}
   .grupo-cab h3{line-height:1.2}
   .grupo-cab p{font-size:14px;line-height:1.45}
   /* telemóvel: o 1.º produto (Pacote) entra no 1.º ecrã; a introdução e a confiança passam para logo a seguir a ele */
-  #produtos{padding-top:22px}
+  #produtos{padding-top:16px}
   #produtos .env{display:flex;flex-direction:column}
   #metodo,#metodo .produtos{display:contents}
   #metodo .grupo-cab{margin-top:12px}
@@ -320,6 +324,13 @@ footer .linhas + .linhas{margin-top:-8px}
   .produto.largo .capa{display:block;aspect-ratio:16/9}
   .produto.largo .capa.duo{display:grid;aspect-ratio:auto;align-items:stretch}
   .produto:hover{transform:none}
+  /* telemóvel: a capa do Pacote inteira no 1.º ecrã (a frase da Amazon continua no aviso completo, antes da 1.ª ligação da Amazon) */
+  #produtos .env > .olho{display:none}
+  #metodo .grupo-cab{display:none}
+  .hero .aviso-curto .amz{display:none}
+  #pacote .etiqueta{top:auto;bottom:8px;left:8px;font-size:10px;padding:3px 9px}
+  #pacote .preco small{white-space:nowrap}
+  .produto .botao.pequeno{white-space:nowrap;padding:11px 16px}
 }
 @media (display-mode:standalone){.so-browser{display:none!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
@@ -370,9 +381,9 @@ footer .linhas + .linhas{margin-top:-8px}
       <h1>Prendas que se imprimem em casa <em>e coisas que ajudam no dia a dia</em>.</h1>
       <p class="hero-sub">Guias e prendas em PDF que recebes na hora, serviços por medida para pequenos negócios e escolhas de outras marcas para a casa, a viagem e a família.</p>
       <div class="hero-acoes"><a class="botao" href="#produtos">Ver os nossos produtos</a><a class="botao fantasma" href="#servicos">Serviços por medida</a></div>
-      <p class="aviso-curto" role="note"><span class="rotulo">Ligação de afiliado</span> Os produtos de outras marcas têm ligações de afiliado: se comprares por aqui, recebemos uma pequena comissão, sem custo extra para ti. <strong>Como parceiro da Amazon, a Algo369 ganha com compras qualificadas.</strong> <a href="#aviso-afiliados">Mais detalhes</a></p>
+      <p class="aviso-curto" role="note"><span class="rotulo">Ligação de afiliado</span> Os produtos de outras marcas têm ligações de afiliado: se comprares por aqui, recebemos uma pequena comissão, sem custo extra para ti. <strong class="amz">Como parceiro da Amazon, a Algo369 ganha com compras qualificadas.</strong> <a href="#aviso-afiliados">Mais detalhes</a></p>
     </div>
-    <div class="montra" role="group" aria-label="Os nossos produtos na vida real">
+    <div class="montra" role="group" aria-label="Os nossos produtos, em imagens ilustrativas geradas por IA">
       <a class="mtile grande" href="#pacote" aria-label="Pacote 3·6·9, ver o produto">
         <figure class="ia"><img src="../img/loja/produto-pacote.webp" alt="O Pacote 3·6·9 aberto num tablet, numa secretária ao fim do dia, com café, caneta de tinta e um caderno com uma lista de nove caixas" width="600" height="750" fetchpriority="high"><figcaption class="mtile-txt"><span class="mtile-info">Pacote 3·6·9 <span class="m" data-chf="15" data-ch="16.21">CHF 15</span></span><span class="nota-ia">Imagem ilustrativa gerada por IA</span></figcaption></figure>
       </a>
@@ -383,6 +394,7 @@ footer .linhas + .linhas{margin-top:-8px}
         <figure class="ia"><img src="../img/loja/produto-colorir.webp" alt="O Livro de Colorir 3·6·9 impresso, com duas mandalas, uma meio pintada, e lápis de cor numa toalha de linho" width="600" height="750"><figcaption class="mtile-txt"><span class="mtile-info">Livro de Colorir</span><span class="nota-ia">Imagem ilustrativa gerada por IA</span></figcaption></figure>
       </a>
     </div>
+    <p class="nota-ia so-movel">Imagens ilustrativas geradas por IA</p>
   </div>
 </div>
 </div>
@@ -390,7 +402,7 @@ footer .linhas + .linhas{margin-top:-8px}
 <div class="ferramentas" role="search">
   <div class="env">
     <div class="linha-busca">
-      <div class="campo"><svg aria-hidden="true"><use href="#i-lupa"/></svg><label class="sr" for="busca">Pesquisar na loja</label><input id="busca" type="search" placeholder="Pesquisar pelo nome…" autocomplete="off" enterkeyhint="search"></div>
+      <div class="campo"><svg aria-hidden="true"><use href="#i-lupa"/></svg><label class="sr" for="busca">Pesquisar na loja</label><input id="busca" type="search" placeholder="Pesquisar (ex.: prenda)…" autocomplete="off" enterkeyhint="search"></div>
       <a class="carrinho" href="https://gumroad.com/checkout" rel="noopener"><span aria-hidden="true">🛒</span><span class="txt">Carrinho</span><span class="sr"> (Gumroad)</span></a>
     </div>
     <nav class="chips" id="filtros" aria-label="Secções da loja">
@@ -503,7 +515,7 @@ footer .linhas + .linhas{margin-top:-8px}
     </div>
   </div>
 
-  <div class="grupo" id="presentes">
+  <div class="grupo" id="presentes" data-busca="prendas">
     <div class="faixa">
       <figure class="ia"><img src="../img/loja/secao-memorias.webp" alt="Mãos de uma avó e de uma neta a segurar juntas uma fotografia antiga por cima de um álbum de família" width="752" height="501" loading="lazy" decoding="async"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA</figcaption></figure>
       <div><div class="olho">Série Gerações e mais</div><h3>Família e presentes</h3><p>Coisas para fazer juntos e presentes que se imprimem em casa: um diário para avós e netos, um acordo de ecrãs para pais e filhos, desenhos para pintar devagar.</p></div>
@@ -551,10 +563,10 @@ footer .linhas + .linhas{margin-top:-8px}
   </div>
 
   <div class="grupo" id="encomenda">
-    <div class="grupo-cab"><h3>Por encomenda</h3><p>Trabalho feito por nós, por encomenda.</p></div>
+    <div class="grupo-cab"><h3>Por encomenda</h3><p>Um relatório escrito, feito por nós para o teu caso.</p></div>
     <div class="produtos">
     <article id="segunda-opiniao" class="produto largo" data-card>
-      <div class="capa"><img src="../img/capas/segunda-opiniao.webp" alt="Capa da Segunda Opinião" width="800" height="450" loading="lazy"><span class="etiqueta">Serviço</span></div>
+      <div class="capa"><img src="../img/capas/segunda-opiniao.webp" alt="Capa da Segunda Opinião" width="800" height="450" loading="lazy"><span class="etiqueta">Relatório</span></div>
       <div class="corpo">
         <h4>Segunda opinião sobre um robot de trading</h4>
         <p>Tens um EA (MetaTrader) e queres saber se é real ou se só parece bom no backtest? Testamo-lo a sério e dizemos-te o que encontrámos, sem prometer lucros nem vender sinais.</p>
@@ -564,7 +576,7 @@ footer .linhas + .linhas{margin-top:-8px}
     </article>
     </div>
   </div>
-  <p class="loja-nota">O pagamento é feito na página segura do Gumroad, que abre por cima da loja. Produtos digitais: recebes o ficheiro logo depois da compra.</p>
+  <p class="loja-nota">O pagamento é feito na página segura do Gumroad, que abre por cima da loja.</p>
   <p class="loja-nota">Os preços em francos são os do Gumroad. No pagamento, o Gumroad soma o IVA do país de quem compra e, em muitos países, cobra na moeda local, ao câmbio do dia; por isso, os valores noutras moedas são aproximados. O total exato aparece antes de pagares.</p>
 </div>
 </section>
@@ -618,10 +630,10 @@ footer .linhas + .linhas{margin-top:-8px}
         <ul class="lista">
           <li>Site de uma página, em duas línguas à tua escolha</li>
           <li>Botão de WhatsApp, mapa e horário</li>
-          <li>Ajuda para reclamar a ficha do teu negócio no Google</li>
+          <li>Ajuda para reivindicar a ficha do teu negócio no Google</li>
           <li>1 atualização por mês</li>
         </ul>
-        <a class="botao fantasma" href="mailto:hello@algo369.com?subject=Sites369%20%C2%B7%20plano%20Essencial&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta%20para%20o%20plano%20Essencial.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20vendo%20ou%20fa%C3%A7o%3A%0A">Pedir proposta<span class="sr"> para o plano Essencial</span></a>
+        <a class="botao fantasma" href="mailto:hello@algo369.com?subject=Sites369%20%C2%B7%20op%C3%A7%C3%A3o%20Essencial&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta%20para%20a%20op%C3%A7%C3%A3o%20Essencial.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20vendo%20ou%20fa%C3%A7o%3A%0A">Pedir proposta<span class="sr"> para a opção Essencial</span></a>
       </article>
       <article class="plano destaque" id="sites-montra" data-card>
         <span class="etiqueta-plano">A nossa recomendação</span>
@@ -635,7 +647,7 @@ footer .linhas + .linhas{margin-top:-8px}
           <li>Sessão de fotos do espaço e dos produtos (só na zona de Biel; noutros sítios, usamos as tuas fotos)</li>
           <li>Até 4 atualizações por mês de preços e promoções</li>
         </ul>
-        <a class="botao" href="mailto:hello@algo369.com?subject=Sites369%20%C2%B7%20plano%20Montra&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta%20para%20o%20plano%20Montra.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20vendo%20ou%20fa%C3%A7o%3A%0A">Pedir proposta<span class="sr"> para o plano Montra</span></a>
+        <a class="botao" href="mailto:hello@algo369.com?subject=Sites369%20%C2%B7%20op%C3%A7%C3%A3o%20Montra&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta%20para%20a%20op%C3%A7%C3%A3o%20Montra.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20vendo%20ou%20fa%C3%A7o%3A%0A">Pedir proposta<span class="sr"> para a opção Montra</span></a>
       </article>
       <article class="plano" id="sites-completa" data-card>
         <h4>Completa</h4>
@@ -648,12 +660,12 @@ footer .linhas + .linhas{margin-top:-8px}
           <li>Resumo mensal das visitas ao site</li>
           <li>Atualizações sempre que precisares, dentro do razoável</li>
         </ul>
-        <a class="botao fantasma" href="mailto:hello@algo369.com?subject=Sites369%20%C2%B7%20plano%20Completa&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta%20para%20o%20plano%20Completa.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20vendo%20ou%20fa%C3%A7o%3A%0A">Pedir proposta<span class="sr"> para o plano Completa</span></a>
+        <a class="botao fantasma" href="mailto:hello@algo369.com?subject=Sites369%20%C2%B7%20op%C3%A7%C3%A3o%20Completa&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta%20para%20a%20op%C3%A7%C3%A3o%20Completa.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20vendo%20ou%20fa%C3%A7o%3A%0A">Pedir proposta<span class="sr"> para a opção Completa</span></a>
       </article>
     </div>
     <ul class="garantias">
       <li>Sem fidelização: cancelas com um mês de aviso</li>
-      <li>O domínio, as fotos e o site são teus: se saíres, levas tudo</li>
+      <li>O domínio fica em teu nome; as fotos e o site são teus: se saíres, levas tudo</li>
       <li>Pedes as atualizações por mensagem e ficam online em 2 dias úteis</li>
     </ul>
     <p class="loja-nota">Preços em francos suíços (CHF). Não se paga pelo Gumroad: a proposta diz o preço final e como pagar.</p>
@@ -672,21 +684,20 @@ footer .linhas + .linhas{margin-top:-8px}
           <li>Um resumo por mês com os números reais da conta</li>
         </ul>
         <p class="plano-nota">Não prometemos números de seguidores nem de vendas. Dizemos-te o que fizemos e o que mudou, com os números verdadeiros.</p>
-        <p class="plano-preco"><b><small>Pede uma proposta</small></b>o preço depende do que precisas</p>
+        <p class="plano-preco"><b><small>Preço por proposta</small></b>o preço depende do que precisas</p>
         <a class="botao" href="mailto:hello@algo369.com?subject=Redes369%20%C2%B7%20pedido%20de%20proposta&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta%20para%20a%20gest%C3%A3o%20das%20redes%20sociais.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0ARedes%20que%20usamos%3A%0A">Pedir proposta<span class="sr"> para a gestão de redes sociais</span></a>
       </article>
+      <div class="pedido">
+        <div>
+          <h3>Pede uma proposta</h3>
+          <p>Escreve-nos com o nome do negócio, onde fica e o que precisas. Respondemos por escrito com uma proposta e o preço final. Não há formulário: a mensagem sai do teu <span style="white-space:nowrap">e-mail</span>.</p>
+        </div>
+        <div class="pedido-acao">
+          <a class="botao" href="mailto:hello@algo369.com?subject=Pedido%20de%20proposta%20%C2%B7%20Servi%C3%A7os%20por%20medida&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20preciso%3A%0A">Escrever um e-mail</a>
+          <p class="email">Endereço: <strong>hello@algo369.com</strong></p>
+        </div>
     </div>
   </div>
-
-  <div class="pedido">
-    <div>
-      <h3>Pede uma proposta</h3>
-      <p>Escreve-nos com o nome do negócio, onde fica e o que precisas. Respondemos por escrito com uma proposta e o preço final. Não há formulário: a mensagem sai do teu e-mail.</p>
-    </div>
-    <div class="pedido-acao">
-      <a class="botao" href="mailto:hello@algo369.com?subject=Pedido%20de%20proposta%20%C2%B7%20Servi%C3%A7os%20por%20medida&amp;body=Ol%C3%A1!%20Gostava%20de%20uma%20proposta.%0A%0ANome%20do%20neg%C3%B3cio%3A%0APa%C3%ADs%20e%20cidade%3A%0AO%20que%20preciso%3A%0A">Escrever um e-mail</a>
-      <p class="email">Endereço: <strong>hello@algo369.com</strong></p>
-    </div>
   </div>
 </div>
 </section>
@@ -778,7 +789,7 @@ footer .linhas + .linhas{margin-top:-8px}
     <div class="marca-cab"><h3>PEARL</h3><p>Produtos da PEARL, com as fotos oficiais usadas com autorização da marca.</p></div>
     <div class="itens">
       <article class="item" data-card>
-        <img class="foto" src="../img/produtos/rosenstein-pipoqueira.webp" alt="Pipoqueira retro vermelha cheia de pipocas" width="640" height="640" loading="lazy" decoding="async"><span class="credito">Foto: PEARL, com autorização</span>
+        <img class="foto" src="../img/produtos/rosenstein-pipoqueira.webp" alt="Pipoqueira retro vermelha cheia de pipocas" width="640" height="640" loading="lazy" decoding="async"><span class="credito">Foto: PEARL / Rosenstein &amp; Söhne, com autorização</span>
         <h4>Pipoqueira de ar quente Rosenstein &amp; Söhne XL</h4>
         <p>Pipocas feitas na hora com ar quente, sem óleo.</p>
         <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0769DKYJ2?tag=algo369-21&amp;m=A3TVDIAOCYO59D" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
@@ -977,10 +988,10 @@ footer .linhas + .linhas{margin-top:-8px}
   var secs=[].slice.call(document.querySelectorAll("section[data-sec]")), vazio=document.getElementById("vazio");
   var res=document.getElementById("resultado"), aviso=document.getElementById("aviso-afiliados"), ativo="tudo";
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();}
-  /* procura no nome do produto e no nome da secção e da sub-rubrica (ex.: «jogos», «PEARL», «método») */
+  /* procura no nome e na frase do produto e no nome da secção e da sub-rubrica (ex.: «jogos», «PEARL», «método», «prenda») */
   secs.forEach(function(s){var h2=s.querySelector("h2");s.querySelectorAll("[data-card]").forEach(function(c){
-    var h=c.querySelector("h3,h4"), g=c.closest(".grupo"), gh=g?g.querySelector("h3"):null;
-    c.setAttribute("data-nome",norm((h?h.textContent:"")+" | "+(gh?gh.textContent:"")+" | "+(h2?h2.textContent:"")));});});
+    var h=c.querySelector("h3,h4"), f=c.querySelector("p"), g=c.closest(".grupo"), gh=g?g.querySelector("h3"):null;
+    c.setAttribute("data-nome",norm((h?h.textContent:"")+" | "+(f?f.textContent:"")+" | "+(gh?gh.textContent:"")+" | "+(g?g.getAttribute("data-busca")||"":"")+" | "+(h2?h2.textContent:"")));});});
   function aplicar(){
     var t=norm(busca.value), total=0;
     secs.forEach(function(s){
