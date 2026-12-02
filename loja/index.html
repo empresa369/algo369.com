@@ -445,7 +445,7 @@ footer .linhas + .linhas{margin-top:-8px}
 <div class="ferramentas" role="search">
   <div class="env">
     <div class="linha-busca">
-      <div class="campo"><svg aria-hidden="true"><use href="#i-lupa"/></svg><label class="sr" for="busca">Pesquisar na loja</label><input id="busca" type="search" placeholder="Pesquisar (ex.: prenda)…" autocomplete="off" enterkeyhint="search"></div>
+      <div class="campo"><svg aria-hidden="true"><use href="#i-lupa"/></svg><label class="sr" for="busca">Pesquisar na loja</label><input id="busca" type="search" placeholder="Pesquisar…" autocomplete="off" enterkeyhint="search"></div>
       <a class="carrinho" href="https://gumroad.com/checkout" rel="noopener"><span aria-hidden="true">🛒</span><span class="txt">Carrinho</span><span class="sr"> (Gumroad)</span></a>
       <a class="carrinho app-link so-browser" id="app-link" href="#instalar"><svg aria-hidden="true"><use href="#i-instalar"/></svg>App<span class="sr">: instalar a loja no telemóvel</span></a>
     </div>
@@ -1028,11 +1028,11 @@ footer .linhas + .linhas{margin-top:-8px}
       <button type="button" class="botao btn-app" id="btn-instalar" hidden><svg aria-hidden="true"><use href="#i-instalar"/></svg>Instalar a app</button>
       <ol class="passos" id="dica-ios" aria-label="Instalar no iPhone" hidden>
         <li><span>Abre esta página no <strong>Safari</strong>.</span></li>
-        <li><span>Toca em <strong>Partilhar</strong> <svg aria-hidden="true"><use href="#i-partilhar"/></svg>.</span></li>
-        <li><span>Escolhe <strong>«Adicionar ao ecrã principal»</strong>.</span></li>
+        <li><span>Toca em <strong>Partilhar</strong> <svg aria-hidden="true"><use href="#i-partilhar"/></svg> (no iOS 26, primeiro em <strong>···</strong> ao lado do endereço).</span></li>
+        <li><span>Desliza para baixo, escolhe <strong>«Adicionar ao ecrã principal»</strong> e toca em <strong>Adicionar</strong>.</span></li>
       </ol>
       <p class="app-nota" id="app-menu" hidden>Se o botão não aparecer, abre o menu do browser e escolhe «Instalar app» ou «Adicionar ao ecrã principal».</p>
-      <p class="app-nota" id="app-sem" hidden>Este browser não instala apps. Abre algo369.com/loja no telemóvel, ou no Chrome ou no Edge do computador.</p>
+      <p class="app-nota" id="app-sem" hidden>Neste browser não há botão de instalar. Abre algo369.com/loja no telemóvel; no computador, funciona no Chrome, no Edge e no Safari do Mac (menu Ficheiro).</p>
       <p class="app-nota" id="app-feito" hidden>Pronto: a Loja 369 já está no teu ecrã principal.</p>
     </div>
   </div>
@@ -1143,7 +1143,7 @@ footer .linhas + .linhas{margin-top:-8px}
   var zona=document.getElementById("instalar"), link=document.getElementById("app-link"), btn=document.getElementById("btn-instalar");
   var passos=document.getElementById("dica-ios"), menu=document.getElementById("app-menu"), sem=document.getElementById("app-sem"), feito=document.getElementById("app-feito"), pedido=null;
   var instalada=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-  if(instalada){zona.hidden=true;link.hidden=true;return;}
+  if(instalada){try{localStorage.setItem("loja369_app","1")}catch(e){}zona.hidden=true;link.hidden=true;return;}
   var ua=navigator.userAgent||"", ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   if(ios) passos.hidden=false;
   else if("onbeforeinstallprompt" in window||/android/i.test(ua)) menu.hidden=false;
@@ -1153,7 +1153,7 @@ footer .linhas + .linhas{margin-top:-8px}
   btn.addEventListener("click",function(){if(!pedido)return;var p=pedido;pedido=null;p.prompt();
     Promise.resolve(p.userChoice).then(function(r){btn.hidden=true;if(!r||r.outcome!=="accepted")menu.hidden=false;})
       .catch(function(){btn.hidden=true;menu.hidden=false;});});
-  window.addEventListener("appinstalled",function(){pedido=null;btn.hidden=true;menu.hidden=true;sem.hidden=true;feito.hidden=false;});
+  window.addEventListener("appinstalled",function(){try{localStorage.setItem("loja369_app","1")}catch(e){}pedido=null;btn.hidden=true;menu.hidden=true;sem.hidden=true;feito.hidden=false;});
   /* «App» na barra, ou a página aberta com #instalar (ex.: botão da página inicial): rola até à zona e destaca-a */
   /* a margem fica igual à altura da barra fixa: assim o salto do próprio browser para #instalar e o nosso param no mesmo sítio */
   function mostrar(suave){

@@ -318,7 +318,8 @@ footer .linhas + .linhas{margin-top:-8px}
 /* faixa «instala a app da Loja 369» (logo depois do hero; o botão leva a /loja/#instalar) */
 .app-faixa{display:flex;align-items:center;gap:16px 22px;margin:clamp(28px,4vw,40px) 0 0;padding:clamp(18px,3vw,24px) clamp(18px,3vw,28px);border:1px solid var(--border);border-radius:18px;
   background:radial-gradient(70% 140% at 100% 0%,rgba(124,77,255,.22),transparent 62%),radial-gradient(50% 120% at 0% 100%,rgba(45,212,255,.08),transparent 70%),var(--bg2)}
-.app-faixa img{flex:0 0 auto;display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+.app-faixa[hidden]{display:none}
+.app-faixa img{flex:0 0 auto;display:block;width:56px;height:56px;border-radius:14px;border:1px solid var(--border);box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
 .app-faixa-txt{flex:1;min-width:0}
 .app-faixa-t{margin:0 0 2px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,2.4vw,25px);line-height:1.25;color:var(--tx)}
 .app-faixa-txt p:last-child{margin:0;font-size:15px;line-height:1.55;color:var(--mut)}
@@ -385,8 +386,9 @@ article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;rig
       <p class="app-faixa-t" id="t-app-faixa">Leva a Loja 369 no bolso</p>
       <p>Instala a app no telemóvel: é grátis e não precisa da App Store.</p>
     </div>
-    <a class="botao" href="/loja/#instalar">Instalar a app</a>
+    <a class="botao claro" href="/loja/#instalar">Instalar a app</a>
   </aside>
+<script>try{if(localStorage.getItem("loja369_app")==="1")document.querySelector(".app-faixa").hidden=true}catch(e){}</script>
 </div>
 
 <!-- ================= LOJA ================= -->
