@@ -177,6 +177,14 @@ h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(
 /* o recorte 4:3 não pode cortar o título da capa que aparece na foto */
 #memorias .vida img{object-position:50% 0}
 #colorir .vida img{object-position:50% 37%}
+/* Pacote: nada por cima da foto além de um «IA» pequeno; no computador a nota completa fica em texto por baixo da foto */
+#pacote .duo .vida::after{content:none}
+#pacote .duo .vida .nota-ia::before{content:"IA";position:absolute;right:6px;top:6px;z-index:1;display:inline-block;font-size:10px;line-height:1;font-weight:600;letter-spacing:.06em;padding:3px 6px;border-radius:99px;background:rgba(6,16,30,.85);border:1px solid var(--border);color:#e6ebf5}
+@media (min-width:641px){
+  #pacote .duo .vida{display:flex;flex-direction:column}
+  #pacote .duo .vida img{position:static;flex:1 1 0;min-height:0;height:auto}
+  #pacote .duo .vida .nota-ia{position:static;padding:6px 8px 7px;font-size:12px;line-height:16px;color:var(--mut)}
+}
 .produto .capa a,.produto h4 a{color:inherit;text-decoration:none;display:block}
 .produto h4 a:hover{text-decoration:underline}
 .etiqueta{position:absolute;top:12px;left:12px;background:rgba(6,16,30,.88);border:1px solid var(--border);color:var(--tx);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
@@ -345,9 +353,9 @@ footer .linhas + .linhas{margin-top:-8px}
   #metodo .grupo-cab{display:none}
   .hero .aviso-curto .amz{display:none}
   .produto.largo:not(#pacote) .capa.duo{align-self:stretch}  /* no telemóvel o cartão largo é uma coluna: a foto ocupa a largura toda */
-  /* a nota do Pacote fica um «IA» pequeno (a frase completa está no aviso do topo e continua no figcaption para leitores de ecrã) */
+  /* telemóvel: a nota do Pacote é só o «IA» pequeno (a frase completa não cabe sem tirar a capa do 1.º ecrã a 360×780; está no aviso do topo e o leitor de ecrã lê-a no figcaption) */
   #pacote .duo .vida .nota-ia{left:auto;right:6px;bottom:6px;font-size:0;line-height:0}
-  #pacote .duo .vida .nota-ia::before{content:"IA";display:inline-block;font-size:10px;line-height:1;font-weight:600;letter-spacing:.06em;padding:3px 6px;border-radius:99px;background:rgba(6,16,30,.85);border:1px solid var(--border);color:#e6ebf5}
+  #pacote .duo .vida .nota-ia::before{position:static}
   #pacote .preco small{white-space:nowrap}
   .produto .botao.pequeno{white-space:nowrap;padding:11px 16px}
 }
