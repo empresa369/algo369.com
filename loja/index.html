@@ -1,10 +1,806 @@
 <!doctype html>
-<html lang="pt"><head><meta charset="utf-8"><title>Loja · Algo369</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="https://algo369.com/#loja">
-<meta http-equiv="refresh" content="0; url=../?l=pt#loja"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loja 369 · Algo369</title>
+<meta name="description" content="A loja da Algo369: guias e folhas em PDF entregues na hora, as nossas apps e escolhas de outras marcas para a casa, a cozinha, a tecnologia, a viagem e a família, com as ligações de afiliado identificadas.">
+<link rel="canonical" href="https://algo369.com/loja/">
+<meta property="og:title" content="Loja 369 · Algo369">
+<meta property="og:description" content="Guias e folhas em PDF, as nossas apps e escolhas de outras marcas, com as ligações de afiliado identificadas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://algo369.com/loja/">
+<meta property="og:image" content="https://algo369.com/img/og_algo369.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#06101e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Loja 369">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#06101e; --bg2:#101a30; --bg3:#16203a; --border:#25304f;
+  --tx:#e8eefc; --mut:#93a0bd; --p:#7c4dff; --p2:#2dd4ff; --g:#34d399; --ouro:#e8c67a;
+  --maxw:1080px; --gut:clamp(20px,5vw,40px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--tx);
+  font-family:"Inter",system-ui,-apple-system,sans-serif;
+  font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:var(--p2)}
+.env{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* topo (igual ao resto do site) */
+header.topo{border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top)}
+.topo .env{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-top:16px;padding-bottom:16px}
+.marca{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:var(--tx);margin-right:auto}
+.marca b{color:var(--p2);font-weight:600}
+.topo nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.topo nav a{font-size:14px;color:var(--mut);text-decoration:none;transition:color .16s;white-space:nowrap}
+.topo nav a:hover,.topo nav a[aria-current]{color:var(--tx)}
+.topo nav a:focus-visible,.marca:focus-visible{outline:2px solid var(--p2);outline-offset:4px;border-radius:3px}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,76px) 0 clamp(28px,4vw,40px)}
+.selo{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.selo i{width:6px;height:6px;border-radius:50%;background:var(--g);display:block}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(36px,5.4vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em;max-width:18ch;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--p2)}
+.hero p{font-size:clamp(17px,2.1vw,20px);color:var(--mut);max-width:58ch;margin:0 0 12px}
+.instalar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:18px}
+.btn-inst{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--border);color:var(--tx);border-radius:99px;padding:7px 16px;font:500 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+.btn-inst:hover{border-color:var(--p2)}
+.btn-inst:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.btn-inst svg{width:16px;height:16px}
+.hero .dica{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--mut);background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px 10px 14px;max-width:46ch;line-height:1.55;margin:0}
+.dica svg{flex:0 0 auto;width:18px;height:18px;margin-top:2px;color:var(--p2)}
+.dica strong{color:var(--tx);font-weight:600}
+.dica button{flex:0 0 auto;background:none;border:0;color:var(--mut);font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;margin-left:auto}
+
+/* aviso de afiliado (igual às Escolhas) */
+.aviso{background:var(--bg2);border:1px solid var(--border);border-left:2px solid var(--p);border-radius:10px;padding:clamp(18px,3vw,26px);margin:clamp(22px,4vw,32px) 0 0;max-width:820px}
+.hero .aviso p{margin:0 0 10px;font-size:15px;color:var(--mut);line-height:1.65}
+.hero .aviso p:last-child{margin-bottom:0}
+.aviso strong{color:var(--tx);font-weight:600}
+.rotulo{display:inline-block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--border);border-radius:4px;padding:2px 8px;color:var(--mut);line-height:1.6}
+
+/* barra de pesquisa e filtros (fica presa ao topo) */
+.ferramentas{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.ferramentas .env{padding-top:12px;padding-bottom:12px}
+.linha-busca{display:flex;align-items:center;gap:10px}
+.campo{position:relative;flex:1;min-width:0}
+.campo svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.campo input{width:100%;min-width:0;background:var(--bg2);border:1px solid var(--border);border-radius:99px;color:var(--tx);font:400 16px Inter,system-ui,sans-serif;padding:10px 16px 10px 42px;outline:none;-webkit-appearance:none;appearance:none}
+.campo input::placeholder{color:var(--mut)}
+.campo input:focus{border-color:var(--p2)}
+.carrinho{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:99px;padding:9px 14px;color:var(--tx);text-decoration:none;font-size:14px;white-space:nowrap}
+.carrinho:hover{border-color:var(--p2)}
+.carrinho:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid var(--border);border-radius:99px;background:var(--bg2);color:var(--tx);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:border-color .16s,background .16s}
+.chip span{color:var(--mut);font-size:12px}
+.chip:hover{border-color:var(--p2)}
+.chip:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.chip[aria-current="true"]{background:var(--p);border-color:var(--p);color:#fff}
+.chip[aria-current="true"] span{color:#e6defc}
+.resultado{margin:8px 0 0;font-size:13px;color:var(--mut)}
+
+/* secções */
+main section{padding:clamp(44px,7vw,72px) 0;border-bottom:1px solid var(--border);scroll-margin-top:118px}
+main section:last-of-type{border-bottom:0}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,40px);margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.olho{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--p);margin-bottom:12px;font-weight:500}
+.intro{color:var(--mut);max-width:64ch;margin:0 0 26px}
+.selo-breve{font-family:"Inter",system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--p2);border:1px solid #1d5f73;border-radius:99px;padding:4px 11px}
+.grupo{margin-top:34px}
+.grupo-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.grupo-cab h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,28px);margin:0;letter-spacing:-.01em}
+.grupo-cab p{margin:0;color:var(--mut);font-size:15px;max-width:60ch}
+
+/* confiança e moeda (igual à página inicial) */
+.confianca{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 34px;padding:0;list-style:none;font-size:14px;color:var(--mut)}
+.confianca li{display:flex;align-items:center;gap:9px}
+.confianca li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--g);flex:0 0 auto}
+.confianca li.moeda-li{display:block;position:relative;padding-left:15px}
+.confianca li.moeda-li::before{position:absolute;left:0;top:.62em}
+.moedas{display:inline-flex;gap:4px;margin-left:8px;vertical-align:1px}
+.moedas button{background:none;border:1px solid var(--border);color:var(--mut);border-radius:99px;padding:3px 11px;min-height:26px;font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
+.moedas button[aria-pressed="true"]{color:var(--tx);border-color:var(--p2)}
+.moedas button:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+
+/* cartões dos nossos produtos (iguais à página inicial) */
+.produtos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.produto{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;scroll-margin-top:130px}
+.produto:hover{transform:translateY(-3px);border-color:#3a4a75;box-shadow:0 16px 36px rgba(0,0,0,.38)}
+.produto .capa{position:relative;background:#1c1d21}
+.produto img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.produto .capa a,.produto h4 a{color:inherit;text-decoration:none;display:block}
+.produto h4 a:hover{text-decoration:underline}
+.etiqueta{position:absolute;top:12px;left:12px;background:rgba(6,16,30,.88);border:1px solid var(--border);color:var(--tx);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.etiqueta.ouro{color:var(--ouro);border-color:#6b5a2a}
+.produto .corpo{display:flex;flex-direction:column;gap:8px;padding:20px 22px 22px;flex:1}
+.produto h4{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:22px;margin:0;line-height:1.25}
+.produto p{margin:0;font-size:15px;color:var(--mut);line-height:1.6}
+.produto .formato{font-size:12.5px;letter-spacing:.04em;color:var(--mut);opacity:.85}
+.produto .rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--border)}
+.preco{font-weight:600;font-size:20px;color:var(--ouro);line-height:1.2}
+.preco small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.botao{display:inline-block;background:var(--p);color:#fff;text-decoration:none;padding:14px 28px;border-radius:8px;font-weight:500;font-size:15px;transition:opacity .16s;text-align:center}
+.botao:hover{opacity:.9}
+.botao:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+.botao.pequeno{padding:10px 18px;font-size:14px}
+.produto.largo{grid-column:1/-1;display:grid;grid-template-columns:minmax(280px,1fr) 1.15fr}
+.produto.largo .capa{display:flex;align-items:center}
+.produto.largo .corpo{padding:28px 30px}
+.produto.largo h4{font-size:26px}
+.demo-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;align-self:flex-start;background:none;border:1px solid var(--border);color:var(--tx);border-radius:99px;padding:6px 14px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+.demo-btn:hover{border-color:var(--p2)}
+#demo-dlg{border:0;padding:0;background:#000;border-radius:14px;max-width:min(92vw,420px);width:100%}
+#demo-dlg::backdrop{background:rgba(3,8,18,.82)}
+#demo-dlg video{display:block;width:100%;max-height:86vh;background:#000}
+#demo-dlg button{position:absolute;top:8px;right:8px;z-index:2;background:rgba(0,0,0,.6);color:#fff;border:0;border-radius:99px;width:34px;height:34px;font-size:18px;cursor:pointer}
+.loja-nota{margin:22px 0 0;font-size:13.5px;color:var(--mut);max-width:70ch}
+/* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
+article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
+
+/* cartões das escolhas de outras marcas (iguais às Escolhas) */
+.itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.item{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;flex-direction:column;transition:border-color .18s}
+.item:hover{border-color:#3a4a75}
+.item .foto{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:8px;margin:0 0 14px;background:#fff}
+.item .credito{display:block;font-size:12px;color:var(--mut);margin:-8px 0 12px}
+.ico{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;margin:0 0 14px;color:var(--p2);background:linear-gradient(135deg,#1b2142,#0c1328 58%,#251a48);border:1px solid var(--border)}
+.ico svg{width:24px;height:24px}
+.item h3,.item h4{font-size:17px;font-weight:600;margin:0 0 8px;line-height:1.4;color:var(--tx);font-family:inherit}
+.item p{margin:0 0 18px;font-size:15px;color:var(--mut);flex:1;line-height:1.6}
+.item p strong{color:var(--tx)}
+.acao{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.acao .botao{padding:11px 20px;font-size:14.5px}
+.item.breve{border-style:dashed;background:transparent}
+.item.breve p{margin-bottom:0}
+.marca-cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.marca-cab h3{margin:0;font-size:15px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tx)}
+.marca-cab p{margin:0;font-size:14px;color:var(--mut)}
+
+.vazio{padding:56px var(--gut);text-align:center;color:var(--mut)}
+.vazio p{margin:0}
+.vazio button{margin-top:14px;background:none;border:1px solid var(--border);color:var(--tx);border-radius:99px;padding:8px 18px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
+.nota{font-size:14px;color:var(--mut);max-width:70ch;margin:0 0 12px}
+
+footer{padding:44px 0 calc(60px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px;border-top:1px solid var(--border)}
+footer .linhas{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:18px}
+footer a{color:var(--mut)}
+footer .fino{font-size:12.5px;opacity:.8;max-width:70ch;line-height:1.7}
+footer .linhas + .linhas{margin-top:-8px}
+
+@media (max-width:640px){
+  .topo nav{gap:8px 16px;width:100%}
+  .topo nav a{font-size:13px}
+  .topo .env{padding-top:12px;padding-bottom:12px}
+  .hero{padding:26px 0 24px}
+  .selo{margin-bottom:14px}
+  .hero h1{font-size:34px;margin-bottom:12px}
+  .hero p{font-size:16px;line-height:1.6}
+  .aviso{margin-top:18px;padding:16px 16px 16px 18px}
+  .hero .aviso p{font-size:13.5px;line-height:1.55;margin-bottom:8px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:10px calc(-1 * var(--gut)) 0;padding:0 var(--gut) 2px;scrollbar-width:none;scroll-padding:0 var(--gut)}
+  .chips::-webkit-scrollbar{display:none}
+  .carrinho .txt{display:none}
+  main section{scroll-margin-top:112px}
+  .produto.largo{display:flex}
+  .produto:hover{transform:none}
+}
+@media (display-mode:standalone){.so-browser{display:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.produto,.produto:hover{transition:none;transform:none}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body style="background:#06101e;color:#e8eefc;font-family:system-ui,sans-serif;padding:40px">
-<p><a href="../?l=pt#loja" style="color:#2dd4ff">Abrir a loja da Algo369</a></p><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "972980df131245919653605cc031fd6a"}'></script><!-- End Cloudflare Web Analytics -->
-</body></html>
+<body>
+
+<!-- ícones nossos (desenhados para a loja; não são fotos de marcas) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-casa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></symbol>
+    <symbol id="i-cozinha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v5.5a4.5 4.5 0 0 1-4.5 4.5h-7A4.5 4.5 0 0 1 4 15.5z"/><path d="M2 10h2M20 10h2"/><path d="M9 7c0-1.2 1-1.2 1-2.4M14 7c0-1.2 1-1.2 1-2.4"/></symbol>
+    <symbol id="i-tec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9h3.5M2.5 15h3.5M18 9h3.5M18 15h3.5"/></symbol>
+    <symbol id="i-viagem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/></symbol>
+    <symbol id="i-jogos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-foco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5M12 2.5V6"/></symbol>
+    <symbol id="i-plantas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13.5 14-14-.5 9-6 14-14 14z"/><path d="M5 19l7.5-7.5"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-partilhar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></symbol>
+    <symbol id="i-instalar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <div class="env">
+    <a class="marca" href="../?l=pt">Algo<b>369</b></a>
+    <nav aria-label="Site">
+      <a href="../?l=pt">Início</a>
+      <a href="./" aria-current="page">Loja</a>
+      <a href="../?l=pt#guias">Guias</a>
+      <a href="../escolhas/">Escolhas</a>
+      <a href="../?l=pt#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="env">
+  <div class="hero">
+    <div class="selo"><i></i> Loja 369 · Algo369</div>
+    <h1>A nossa loja, <em>na palma da mão</em>.</h1>
+    <p>Os nossos guias e folhas em PDF, as apps que estão a chegar e uma seleção de produtos de outras marcas para a casa, a cozinha, a viagem e a família.</p>
+    <div class="instalar so-browser">
+      <button type="button" class="btn-inst" id="btn-instalar" hidden><svg aria-hidden="true"><use href="#i-instalar"/></svg>Instalar a app</button>
+      <p class="dica" id="dica-ios" hidden><svg aria-hidden="true"><use href="#i-partilhar"/></svg><span>Para teres a loja como app no iPhone: toca em <strong>Partilhar</strong> e depois em <strong>«Adicionar ao ecrã principal»</strong>.</span><button type="button" aria-label="Fechar a dica">✕</button></p>
+    </div>
+    <aside class="aviso" role="note" aria-label="Aviso sobre ligações de afiliado">
+      <p><span class="rotulo">Ligação de afiliado</span></p>
+      <p><strong>Os produtos de outras marcas desta loja têm ligações de afiliado: da Amazon.de e, na secção «Viagem», da Simbye (pela rede Awin).</strong> Se comprares por aqui, recebemos uma pequena comissão, sem custo extra para ti. Os nossos produtos em PDF e as apps são da Algo369 e não têm ligações de afiliado.</p>
+      <p><strong>Como parceiro da Amazon, a Algo369 ganha com compras qualificadas.</strong></p>
+      <p>Não mostramos preços nem estrelas da Amazon: mudam a toda a hora, por isso vês os atuais na própria Amazon. A Amazon.de envia para muitos países, mas nem todos os produtos chegam a todo o lado: confirma no carrinho. Mais detalhes em <a href="../afiliados.html">Ligações de afiliado</a>.</p>
+    </aside>
+  </div>
+</div>
+
+<div class="ferramentas" role="search">
+  <div class="env">
+    <div class="linha-busca">
+      <div class="campo"><svg aria-hidden="true"><use href="#i-lupa"/></svg><label class="sr" for="busca">Pesquisar na loja</label><input id="busca" type="search" placeholder="Pesquisar pelo nome…" autocomplete="off" enterkeyhint="search"></div>
+      <a class="carrinho" href="https://gumroad.com/checkout" rel="noopener"><span aria-hidden="true">🛒</span><span class="txt">Carrinho</span><span class="sr"> (Gumroad)</span></a>
+    </div>
+    <nav class="chips" id="filtros" aria-label="Secções da loja">
+      <a class="chip" href="#topo-loja" data-f="tudo" aria-current="true">Tudo</a>
+      <a class="chip" href="#produtos" data-f="produtos">Os nossos produtos <span>13</span></a>
+      <a class="chip" href="#apps" data-f="apps">Apps <span>2</span></a>
+      <a class="chip" href="#casa" data-f="casa">Casa e cozinha <span>6</span></a>
+      <a class="chip" href="#tecnologia" data-f="tecnologia">Tecnologia <span>3</span></a>
+      <a class="chip" href="#viagem" data-f="viagem">Viagem <span>1</span></a>
+      <a class="chip" href="#familia" data-f="familia">Família e jogos <span>4</span></a>
+      <a class="chip" href="#foco" data-f="foco">Foco e organização <span>5</span></a>
+      <a class="chip" href="#plantas" data-f="plantas">Plantas <span>3</span></a>
+    </nav>
+    <p class="resultado" id="resultado" aria-live="polite" hidden></p>
+  </div>
+</div>
+
+<main id="topo-loja">
+
+<!-- ================= 1. OS NOSSOS PRODUTOS ================= -->
+<section id="produtos" data-sec="produtos" aria-labelledby="t-produtos">
+<div class="env">
+  <div class="olho">Feitos por nós</div>
+  <h2 id="t-produtos">Os nossos produtos</h2>
+  <p class="intro">Guias, folhas para imprimir e presentes em PDF, para ler no ecrã ou imprimir em casa. Recebes o ficheiro logo depois da compra, pelo Gumroad.</p>
+  <ul class="confianca">
+    <li>PDF em português, entregue na hora</li>
+    <li>Pagamento seguro pelo Gumroad</li>
+    <li>Se não te servir, devolvemos o dinheiro</li>
+    <li class="moeda-li"><span data-moeda-txt>Preços em francos suíços · sem IVA (o Gumroad soma-o no pagamento)</span><span class="moedas" role="group" aria-label="Moeda" hidden><button type="button" data-m="CHF">CHF</button><button type="button" data-m="EUR">EUR</button><button type="button" data-m="BRL">BRL</button></span></li>
+  </ul>
+
+  <div class="grupo" id="metodo">
+    <div class="grupo-cab"><h3>Método 3·6·9</h3><p>O método em três ritmos e as ferramentas para o pôr em prática: começa pelo guia ou leva tudo no pacote.</p></div>
+    <div class="produtos">
+    <article id="pacote" class="produto largo" data-card>
+      <div class="capa"><img src="../img/capas/pacote.webp" alt="Capa do Pacote 3·6·9" width="800" height="450" loading="lazy"><span class="etiqueta ouro">3 por <span class="m" data-chf="15" data-ch="16.21">CHF 15</span></span></div>
+      <div class="corpo">
+        <h4>Pacote 3·6·9</h4>
+        <p>O Guia, o Arranque 9 Dias e o Rastreador num só ficheiro, com um guia de leitura.</p>
+        <span class="formato">PDF · 24 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="15" data-ch="16.21">CHF 15</span><small>em separado, <span class="m" data-chf="22" data-partes="9:9.73:s,7:7.57:s,6:6.48:s">CHF 22</span></small></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/pacote369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="mentalidade" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/mentalidade-sem-preco.webp" alt="Capa do Guia Mentalidade 369" width="800" height="450" loading="lazy"><span class="etiqueta">Começa por aqui</span></div>
+      <div class="corpo">
+        <h4>Guia «Mentalidade 369»</h4>
+        <p>O método em três ritmos (o dia, a semana, o ciclo), as quatro armadilhas e uma página para a parede.</p>
+        <span class="formato">PDF · 6 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/mentalidade369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="arranque" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/arranque.webp" alt="Capa do Arranque 9 Dias" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Arranque 9 Dias</h4>
+        <p>Um desafio imprimível: uma área, um número, nove dias. No fim, uma pergunta só: o número mexeu?</p>
+        <span class="formato">PDF · 8 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="7" data-ch="7.57">CHF 7</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/arranque9dias" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="rastreador" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/rastreador.webp" alt="Capa do Rastreador de Consistência" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Rastreador de Consistência</h4>
+        <p>Três métricas, 90 dias, uma cruz por dia. Celebra a linha que não quebra, não o dia heroico.</p>
+        <span class="formato">PDF · 8 páginas (A4 e A5)</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="6" data-ch="6.48">CHF 6</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/rastreador369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="kitfoco" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/kitfoco.webp" alt="Capa do Kit Foco 90" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Kit Foco 90</h4>
+        <p>O bloco de 90 minutos pronto a imprimir: cartões para a porta, checklist, ritual de fecho do dia e folha de registo.</p>
+        <span class="formato">PDF · 7 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/kitfoco90" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="diario" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/diario.webp" alt="Capa do Diário 369" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Diário 369</h4>
+        <p>Um planeador para escrever à mão, com páginas para o dia, a semana e o ciclo de nove semanas.</p>
+        <span class="formato">PDF · 7 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="12" data-ch="12.97">CHF 12</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/diario369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="corpo" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/corpo.webp" alt="Capa do Corpo 369" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
+      <div class="corpo">
+        <h4>Corpo 369</h4>
+        <p>Para quem não pratica desporto ou parou. 10 minutos por dia, sem ginásio: um arranque de 9 dias e um plano de 9 semanas, com folhas para imprimir.</p>
+        <span class="formato">PDF · 15 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="9" data-ch="9.73">CHF 9</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/corpo369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="academia" class="produto largo" data-card>
+      <div class="capa"><img src="../img/capas/academia.webp" alt="Capa da Academia 369" width="800" height="450" loading="lazy"><span class="etiqueta">O método completo</span></div>
+      <div class="corpo">
+        <h4>Academia 369</h4>
+        <p>Sete aulas escritas, cada uma com uma tarefa que deixa algo feito. Não são vídeos.</p>
+        <span class="formato">PDF · 14 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="19" data-ch="20.54">CHF 19</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/academia369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+
+  <div class="grupo" id="presentes">
+    <div class="grupo-cab"><h3>Família e presentes</h3><p>Coisas para fazer juntos e presentes que se imprimem em casa.</p></div>
+    <div class="produtos">
+    <article id="memorias" class="produto largo" data-card>
+      <div class="capa"><img src="../img/capas/memorias.webp" alt="Capa do diário Memórias a Quatro Mãos" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
+      <div class="corpo">
+        <h4>Memórias a Quatro Mãos</h4>
+        <p>Um diário para avós e netos preencherem juntos: 87 perguntas em 12 capítulos e caixas «Na tua época…» com dados verdadeiros do mundo, de antes e de agora, sempre com a fonte, e espaço para escreverem os da vossa terra.</p>
+        <span class="formato">PDF · 53 páginas · letra grande</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="12" data-ch="12.97">CHF 12</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/memorias369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="combinado" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/combinado.webp" alt="Capa do acordo O Combinado Cá de Casa" width="800" height="450" loading="lazy"><span class="etiqueta">Novo</span></div>
+      <div class="corpo">
+        <h4>O Combinado Cá de Casa</h4>
+        <p>Um acordo de jogos e ecrãs para pais e filhos fazerem juntos: quando, onde e o que se joga, 2 semanas para experimentar e uma revisão no fim. Com os sistemas de idades do mundo lado a lado (PEGI, USK, ESRB, ClassInd, CERO e outros), sempre com a fonte.</p>
+        <span class="formato">PDF · 12 páginas A4 · filhos dos 8 aos 16 anos · <a href="../combinado/">Ver o acordo</a></span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="5" data-ch="5.41">CHF 5</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/combinado369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="colorir" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/colorir.webp" alt="Capa do Livro de Colorir 3·6·9" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Livro de Colorir 3·6·9</h4>
+        <p>22 desenhos originais para imprimir: 14 mandalas com simetria de 3, 6 ou 9 e 8 símbolos simples. Pinta devagar.</p>
+        <span class="formato">PDF · 24 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="5" data-iva="r" data-ch="5.13">CHF 5</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/colorir369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    <article id="cartazes" class="produto" data-card>
+      <div class="capa"><img src="../img/capas/cartazes.webp" alt="Capa dos Cartazes 369" width="800" height="450" loading="lazy"></div>
+      <div class="corpo">
+        <h4>Cartazes 369</h4>
+        <p>8 cartazes, cada um com um símbolo e uma frase curta, em alta resolução para imprimir e emoldurar (20 × 25 cm ou A4).</p>
+        <span class="formato">PDF · 8 páginas</span>
+        <div class="rodape"><span class="preco"><span class="m" data-chf="7" data-ch="7.57">CHF 7</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/cartazes369" rel="noopener">Comprar</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+
+  <div class="grupo" id="servicos">
+    <div class="grupo-cab"><h3>Serviços</h3><p>Trabalho feito por nós, por encomenda.</p></div>
+    <div class="produtos">
+    <article id="segunda-opiniao" class="produto largo" data-card>
+      <div class="capa"><img src="../img/capas/segunda-opiniao.webp" alt="Capa da Segunda Opinião" width="800" height="450" loading="lazy"><span class="etiqueta">Serviço</span></div>
+      <div class="corpo">
+        <h4>Segunda opinião sobre um robot de trading</h4>
+        <p>Tens um EA (MetaTrader) e queres saber se é real ou se só parece bom no backtest? Testamo-lo a sério e dizemos-te o que encontrámos, sem prometer lucros nem vender sinais.</p>
+        <span class="formato">Relatório escrito</span>
+        <div class="rodape"><span class="preco">a partir de <span class="m" data-chf="80" data-ch="86.48">CHF 80</span></span><a class="botao pequeno" href="https://algo369.gumroad.com/l/sbmgyd" rel="noopener">Pedir</a></div>
+      </div>
+    </article>
+    </div>
+  </div>
+  <p class="loja-nota">O pagamento é feito na página segura do Gumroad, que abre por cima da loja. Produtos digitais: recebes o ficheiro logo depois da compra.</p>
+  <p class="loja-nota">Os preços em francos são os do Gumroad. No pagamento, o Gumroad soma o IVA do país de quem compra e, em muitos países, cobra na moeda local, ao câmbio do dia; por isso, os valores noutras moedas são aproximados. O total exato aparece antes de pagares.</p>
+</div>
+</section>
+
+<!-- ================= 2. APPS ================= -->
+<section id="apps" data-sec="apps" aria-labelledby="t-apps">
+<div class="env">
+  <div class="olho">Feitas por nós</div>
+  <h2 id="t-apps">Apps <span class="selo-breve">Em breve</span></h2>
+  <p class="intro">Organizar o dia com PHDA e aprender as línguas do dia a dia: duas apps para o telemóvel. Ainda não estão à venda: vê como funcionam e pede para seres avisado quando saírem.</p>
+  <div class="produtos">
+  <article id="bussola" class="produto" data-card>
+    <div class="capa"><img src="../img/capas/app-bussola.webp" alt="Ecrãs da app Bússola TDAH" width="800" height="450" loading="lazy"><span class="etiqueta">Em breve</span></div>
+    <div class="corpo">
+      <h4>Bússola TDAH</h4>
+      <p>Uma app para adultos com PHDA (no Brasil, TDAH) organizarem o dia, um passo de cada vez: plano de 4 semanas, «Minhas 3 de hoje», temporizador e check-in de 1 minuto. Os dados ficam só no telemóvel.</p><p style="font-size:13.5px">Não é diagnóstico nem tratamento. Não substitui a avaliação nem o acompanhamento de um profissional de saúde.</p>
+      <span class="formato">Abre no navegador do telemóvel, sem instalar nada · em português do Brasil</span>
+      <button type="button" class="demo-btn" data-demo="bussola369">▶ Ver a app a funcionar (vídeo)</button>
+      <div class="rodape"><span class="preco" style="white-space:nowrap">Em breve</span><a class="botao pequeno" href="mailto:hello@algo369.com?subject=Quero%20a%20B%C3%BAssola%20TDAH&amp;body=Ol%C3%A1!%20Quero%20ser%20avisado%20quando%20a%20app%20sair.">Avisa-me</a></div>
+    </div>
+  </article>
+  <article id="linguas" class="produto" data-card>
+    <div class="capa"><img src="../img/capas/app-linguas.webp" alt="Ecrãs da app Línguas 369" width="800" height="450" loading="lazy"><span class="etiqueta">Em breve</span></div>
+    <div class="corpo">
+      <h4>Línguas 369</h4>
+      <p>Francês, alemão e inglês do dia a dia, explicados em português: temas do quotidiano, cada palavra com imagem, pronúncia e tradução, diálogos e exercícios rápidos.</p>
+      <span class="formato">Abre no navegador do telemóvel, sem instalar nada · em português de Portugal ou do Brasil</span>
+      <button type="button" class="demo-btn" data-demo="linguas369">▶ Ver a app a funcionar (vídeo)</button>
+      <div class="rodape"><span class="preco" style="white-space:nowrap">Em breve</span><a class="botao pequeno" href="mailto:hello@algo369.com?subject=Quero%20o%20L%C3%ADnguas%20369&amp;body=Ol%C3%A1!%20Quero%20ser%20avisado%20quando%20a%20app%20sair.">Avisa-me</a></div>
+    </div>
+  </article>
+  </div>
+  <p class="loja-nota">O botão abre o teu e-mail com uma mensagem pronta para hello@algo369.com. Ninguém fica numa lista sem pedir.</p>
+</div>
+</section>
+
+<!-- ================= 3. CASA E COZINHA ================= -->
+<section id="casa" data-sec="casa" aria-labelledby="t-casa">
+<div class="env">
+  <div class="olho">Escolhas de outras marcas</div>
+  <h2 id="t-casa">Casa e cozinha</h2>
+  <p class="intro">Para o quarto, para um serão no sofá e peças que ficam anos na cozinha. Ligado ao <a href="../?l=pt#guias">guia</a> «O que um filtro HEPA faz mesmo — e o que não faz».</p>
+  <div class="itens">
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-casa"/></svg></span>
+      <h3>Purificador de ar LEVOIT Core Mini</h3>
+      <p>Pequeno, para o quarto: um aparelho bom no sítio certo vale mais do que um enorme na sala.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0CCJFDLMP?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <img class="foto" src="../img/produtos/bedsure-manta-polar.webp" alt="Manta polar Bedsure cinzenta num sofá" width="640" height="640" loading="lazy" decoding="async"><span class="credito">Foto: Bedsure, com autorização</span>
+      <h3>Manta polar BEDSURE, 150 × 200 cm</h3>
+      <p>Grande o suficiente para duas pessoas no sofá.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B077D36MPP?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
+      <h3>2 copos de parede dupla Bodum PAVINA, 0,35 L</h3>
+      <p>Para o chocolate quente: a parede dupla guarda o calor dentro e o copo aquece menos por fora.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B00076ZD36?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
+      <h3>Avental de linho Linen &amp; Cotton «Kami»</h3>
+      <p>Avental de linho com dois bolsos, para cozinhar e para servir.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B073R19BZX?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
+      <h3>Tábua de oliveira SOLTAKO, com pega</h3>
+      <p>Serve para cortar e para pôr queijo ou pão na mesa.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B08LW4LKWF?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
+      <h3>Moinho de pimenta Cole &amp; Mason Derwent</h3>
+      <p>Moagem regulável, para ter pimenta acabada de moer à mesa.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B003I86NWK?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- ================= 4. TECNOLOGIA E CASA INTELIGENTE ================= -->
+<section id="tecnologia" data-sec="tecnologia" aria-labelledby="t-tec">
+<div class="env">
+  <div class="olho">Escolhas de outras marcas</div>
+  <h2 id="t-tec">Tecnologia e casa inteligente</h2>
+  <p class="intro">Aparelhos que fazem um trabalho concreto no dia a dia, sem complicar.</p>
+  <div class="itens">
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-tec"/></svg></span>
+      <h3>Oura Ring 5</h3>
+      <p>Um anel discreto que regista o sono e a rotina do dia, sem ecrã no pulso (escolhe a cor e o tamanho na página).</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0GRK1N94H?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-tec"/></svg></span>
+      <h3>Philips Lumea 9000 BRI938/00</h3>
+      <p>Para a depilação em casa com luz pulsada (IPL), ao teu ritmo (a página diz para que tons de pele e cores de pelo serve).</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0H2F4JCGF?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+  </div>
+
+  <div class="grupo" id="pearl">
+    <div class="marca-cab"><h3>PEARL</h3><p>Produtos da PEARL, com as fotos oficiais usadas com autorização da marca.</p></div>
+    <div class="itens">
+      <article class="item" data-card>
+        <img class="foto" src="../img/produtos/rosenstein-pipoqueira.webp" alt="Pipoqueira retro vermelha cheia de pipocas" width="640" height="640" loading="lazy" decoding="async"><span class="credito">Foto: PEARL, com autorização</span>
+        <h4>Pipoqueira de ar quente Rosenstein &amp; Söhne XL</h4>
+        <p>Pipocas feitas na hora com ar quente, sem óleo.</p>
+        <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0769DKYJ2?tag=algo369-21&amp;m=A3TVDIAOCYO59D" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+      </article>
+      <article class="item breve" data-card>
+        <span class="ico" aria-hidden="true"><svg><use href="#i-mais"/></svg></span>
+        <h4>Mais produtos PEARL em breve</h4>
+        <p>Estamos a escolher outros produtos da PEARL que encaixem no dia a dia. Aparecem aqui quando estiverem prontos.</p>
+      </article>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ================= 5. VIAGEM ================= -->
+<section id="viagem" data-sec="viagem" aria-labelledby="t-viagem">
+<div class="env">
+  <div class="olho">Escolhas de outras marcas</div>
+  <h2 id="t-viagem">Viagem</h2>
+  <p class="intro">Para chegares a outro país e já teres internet no telemóvel.</p>
+  <div class="itens">
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-viagem"/></svg></span>
+      <h3>eSIM Simbye</h3>
+      <p>Um eSIM com dados móveis para mais de 190 países: compras na app ou no site, instalas no telemóvel antes de viajar e ficas ligado quando chegas, sem trocar de chip. Com o código <strong>ALGO15</strong> tens 15&nbsp;% de desconto nos eSIMs (não vale para números de telefone nem carregamentos e não se junta a outros códigos). Confirma antes se o teu telemóvel aceita eSIM.</p>
+      <div class="acao"><a class="botao" href="https://www.awin1.com/cread.php?awinmid=107814&amp;awinaffid=3171509&amp;ued=https%3A%2F%2Fsimbye.com%2F" rel="sponsored noopener" target="_blank">Ver na Simbye<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado · Awin</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- ================= 6. FAMÍLIA E JOGOS ================= -->
+<section id="familia" data-sec="familia" aria-labelledby="t-familia">
+<div class="env">
+  <div class="olho">Escolhas de outras marcas</div>
+  <h2 id="t-familia">Família e jogos</h2>
+  <p class="intro">Jogos rápidos para todas as idades, para as noites longas.</p>
+  <div class="itens">
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
+      <h3>Dobble Classic</h3>
+      <p>Rápido, de 2 a 8 jogadores, a partir dos 6 anos, e os miúdos ganham muitas vezes aos adultos.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0CDK1XXV1?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
+      <h3>UNO</h3>
+      <p>O jogo de cartas que toda a família já sabe jogar.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B005I5M2F8?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
+      <h3>Qwirkle</h3>
+      <p>Spiel des Jahres 2011, com peças de madeira e quase sem texto, por isso joga-se em qualquer língua.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B07CLCDJKC?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
+      <h3>Ligretto vermelho</h3>
+      <p>Todos jogam ao mesmo tempo, durante uns 15 minutos, e juntando caixas de outras cores joga-se até 12.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0018ZL6KO?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- ================= 7. FOCO E ORGANIZAÇÃO ================= -->
+<section id="foco" data-sec="foco" aria-labelledby="t-foco">
+<div class="env">
+  <div class="olho">Escolhas de outras marcas</div>
+  <h2 id="t-foco">Foco e organização</h2>
+  <p class="intro">Para os blocos do <a href="#kitfoco">Kit Foco 90</a> e para quem escreve à mão no <a href="#diario">Diário 369</a>.</p>
+  <div class="itens">
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
+      <h3>Temporizador TIME TIMER Original, 19 × 19 cm</h3>
+      <p>Visual e silencioso, com um disco vermelho que vai encolhendo: um bloco de 90 minutos faz-se em 60 + 30.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B08FBJCRMD?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
+      <h3>Caderno LEUCHTTURM1917 A5, pontilhado</h3>
+      <p>Para o registo do dia e da semana, para quem prefere escrever à mão.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B096WK45W7?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
+      <h3>Caneta de tinta permanente LAMY safari</h3>
+      <p>Um clássico simples para quem escreve à mão, por exemplo no Diário 369.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B000GPI75O?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
+      <h3>Tampões de cera OHROPAX Classic</h3>
+      <p>Silêncio para o bloco de foco, sem pilhas nem app.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B001BWJEXK?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
+      <h3>Bloco Post-it em cubo, 450 folhas</h3>
+      <p>Para a lista das 3 tarefas do dia e para despejar ideias durante o bloco de foco.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B000I5ZIOA?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- ================= 8. PLANTAS ================= -->
+<section id="plantas" data-sec="plantas" aria-labelledby="t-plantas">
+<div class="env">
+  <div class="olho">Escolhas de outras marcas</div>
+  <h2 id="t-plantas">Plantas</h2>
+  <p class="intro">Ligado aos <a href="../?l=pt#guias">guias</a> da monstera, do aloe vera, da lavanda e da regra do dedo.</p>
+  <div class="itens">
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-plantas"/></svg></span>
+      <h3>Indicador de rega Sustee Aquameter</h3>
+      <p>A «regra do dedo» num pau: fica no vaso e muda de cor quando a terra está seca.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0764N9LXZ?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-plantas"/></svg></span>
+      <h3>Terra para cactos e suculentas COMPO SANA, 5 L</h3>
+      <p>Terra que escoa bem, com areia de quartzo, como o aloe vera pede.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B01KZX0AFQ?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+    <article class="item" data-card>
+      <span class="ico" aria-hidden="true"><svg><use href="#i-plantas"/></svg></span>
+      <h3>Regador de interior Emsa, 1,5 L</h3>
+      <p>Bico fino para regar bem até sair água pelo fundo, sem molhar a casa.</p>
+      <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B01N6RJ3T0?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<div class="vazio" id="vazio" hidden>
+  <p>Não encontrámos nada com esse nome.</p>
+  <button type="button" id="limpar">Ver tudo</button>
+</div>
+
+<section id="como-escolhemos" aria-labelledby="t-como">
+<div class="env">
+  <div class="olho">Transparência</div>
+  <h2 id="t-como">Como escolhemos</h2>
+  <p class="nota">As escolhas de outras marcas não são um teste de produtos. Escolhemo-las porque encaixam no que os nossos guias explicam ou porque dão boas prendas. Se um produto mudar ou deixar de fazer sentido, tiramo-lo da loja. Se encontrares um erro, escreve-nos para <a href="mailto:hello@algo369.com">hello@algo369.com</a>.</p>
+  <p class="nota">Só mostramos fotos de marcas que nos autorizaram por escrito a usá-las (Bedsure e PEARL). Os outros produtos aparecem com um ícone desenhado por nós.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="env">
+  <div class="linhas">
+    <a href="../?l=pt">Início</a>
+    <a href="../?l=pt#guias">Guias</a>
+    <a href="../escolhas/">Escolhas 3·6·9</a>
+    <a href="mailto:hello@algo369.com">Contacto</a>
+  </div>
+  <div class="linhas">
+    <a href="../impressum.html">Impressum</a>
+    <a href="../privacidade.html">Privacidade</a>
+    <a href="../afiliados.html">Ligações de afiliado</a>
+  </div>
+  <p class="fino">Algo369 — publicação independente. O conteúdo destas páginas é informativo e não substitui aconselhamento profissional, médico ou financeiro. Não vendemos sinais de investimento nem prometemos retornos.</p>
+  <p class="fino">&copy; 2026 Algo369</p>
+</div>
+</footer>
+
+<dialog id="demo-dlg" aria-label="Vídeo de demonstração"><button type="button" aria-label="Fechar">✕</button><video controls playsinline preload="none"></video></dialog>
+
+<script>
+/* Loja 369 · pesquisa pelo nome e filtros por secção (tudo no browser; nada sai daqui) */
+(function(){
+  var busca=document.getElementById("busca"), chips=[].slice.call(document.querySelectorAll("#filtros a[data-f]"));
+  var secs=[].slice.call(document.querySelectorAll("section[data-sec]")), vazio=document.getElementById("vazio");
+  var res=document.getElementById("resultado"), ativo="tudo";
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();}
+  /* procura no nome do produto e no nome da secção e da sub-rubrica (ex.: «jogos», «PEARL», «método») */
+  secs.forEach(function(s){var h2=s.querySelector("h2");s.querySelectorAll("[data-card]").forEach(function(c){
+    var h=c.querySelector("h3,h4"), g=c.closest(".grupo"), gh=g?g.querySelector("h3"):null;
+    c.setAttribute("data-nome",norm((h?h.textContent:"")+" | "+(gh?gh.textContent:"")+" | "+(h2?h2.textContent:"")));});});
+  function aplicar(){
+    var t=norm(busca.value), total=0;
+    secs.forEach(function(s){
+      var naSec=(ativo==="tudo"||s.getAttribute("data-sec")===ativo), n=0;
+      s.querySelectorAll("[data-card]").forEach(function(c){var ok=naSec&&(!t||c.getAttribute("data-nome").indexOf(t)>-1);c.hidden=!ok;if(ok)n++;});
+      s.querySelectorAll(".grupo").forEach(function(g){g.hidden=!g.querySelector("[data-card]:not([hidden])");});
+      s.querySelectorAll(".loja-nota").forEach(function(p){p.hidden=!!t;});
+      s.hidden=!n; total+=n;
+    });
+    vazio.hidden=total>0;
+    if(t){res.hidden=false;res.textContent=total===1?"1 produto encontrado":total+" produtos encontrados";}
+    else res.hidden=true;
+  }
+  busca.addEventListener("input",aplicar);
+  chips.forEach(function(a){a.addEventListener("click",function(e){
+    e.preventDefault(); ativo=a.getAttribute("data-f");
+    chips.forEach(function(c){c.setAttribute("aria-current",c===a?"true":"false");});
+    aplicar();
+    try{history.replaceState(null,"",ativo==="tudo"?location.pathname+location.search:"#"+ativo);}catch(err){}
+    var alvo=ativo==="tudo"?document.getElementById("topo-loja"):document.getElementById(ativo);
+    var barra=document.querySelector(".ferramentas");
+    if(alvo){var y=alvo.getBoundingClientRect().top+window.pageYOffset-(barra?barra.offsetHeight:0)+1;
+      if(ativo!=="tudo"||window.pageYOffset>y) window.scrollTo({top:y,behavior:"smooth"});}
+    a.scrollIntoView({block:"nearest",inline:"center"});
+  });});
+  document.getElementById("limpar").addEventListener("click",function(){busca.value="";chips[0].click();busca.focus();});
+  /* ligações internas (ex.: «Kit Foco 90») para um cartão escondido pelo filtro: volta a mostrar tudo antes de saltar */
+  document.querySelectorAll('main a[href^="#"]').forEach(function(a){a.addEventListener("click",function(){
+    var alvo=document.getElementById(a.getAttribute("href").slice(1));
+    if(alvo&&alvo.closest("[hidden]")){busca.value="";ativo="tudo";chips.forEach(function(c){c.setAttribute("aria-current",c===chips[0]?"true":"false");});aplicar();}
+  });});
+})();
+</script>
+<script>
+/* vídeos de demonstração (iguais à página inicial; voz do Rui gerada por IA) */
+(function(){
+  var DEMOS={pacote369:1,kitfoco90:1,mentalidade369:1,rastreador369:1,arranque9dias:1,diario369:1,academia369:1,colorir369:1,cartazes369:1,memorias369:1,combinado369:1,corpo369:1};
+  var base="../video/";
+  var dlg=document.getElementById("demo-dlg"); if(!dlg||!dlg.showModal) return;
+  var v=dlg.querySelector("video");
+  function abrir(slug){v.src=base+"demo_"+slug+".mp4"; v.poster=base+"demo_"+slug+".jpg"; dlg.showModal(); var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});}
+  function fechar(){v.pause();dlg.close();}
+  dlg.querySelector("button").addEventListener("click",fechar);
+  dlg.addEventListener("click",function(e){if(e.target===dlg)fechar();});
+  dlg.addEventListener("close",function(){v.pause();});
+  document.querySelectorAll("article.produto").forEach(function(p){
+    var b=p.querySelector('a[href*="gumroad.com/l/"]'); if(!b) return;
+    var slug=(b.href.split("/l/")[1]||"").split(/[?#]/)[0];
+    /* clicar na capa ou no título abre a página do produto no Gumroad, com «adicionar ao carrinho» */
+    var img=p.querySelector(".capa img"), h=p.querySelector("h4");
+    if(img&&img.parentNode.tagName!=="A"){var a=document.createElement("a");a.href=b.href;a.rel="noopener";a.tabIndex=-1;img.parentNode.insertBefore(a,img);a.appendChild(img);}
+    if(h&&!h.querySelector("a")){var t=document.createElement("a");t.href=b.href;t.rel="noopener";while(h.firstChild)t.appendChild(h.firstChild);h.appendChild(t);}
+    if(!DEMOS[slug]) return;
+    var bt=document.createElement("button"); bt.type="button"; bt.className="demo-btn"; bt.textContent="▶ Como funciona (vídeo)";
+    bt.addEventListener("click",function(){abrir(slug);});
+    var f=p.querySelector(".formato"); (f&&f.parentNode?f.parentNode.insertBefore(bt,f.nextSibling):p.querySelector(".corpo").appendChild(bt));
+  });
+  document.querySelectorAll("button[data-demo]").forEach(function(b){b.addEventListener("click",function(){abrir(b.getAttribute("data-demo"));});});
+})();
+</script>
+<script>
+/* app instalável: service worker, botão «Instalar a app» (só quando o browser deixa) e dica para o iPhone */
+(function(){
+  if("serviceWorker" in navigator){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"/loja/"}).catch(function(){});});
+  }
+  var btn=document.getElementById("btn-instalar"), dica=document.getElementById("dica-ios"), pedido=null;
+  var instalada=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();pedido=e;if(!instalada)btn.hidden=false;});
+  btn.addEventListener("click",function(){if(!pedido)return;pedido.prompt();var p=pedido;pedido=null;
+    p.userChoice.then(function(){btn.hidden=true;}).catch(function(){btn.hidden=true;});});
+  window.addEventListener("appinstalled",function(){btn.hidden=true;pedido=null;});
+  var ua=navigator.userAgent||"", ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var fechou=false; try{fechou=localStorage.getItem("loja369_dica_ios")==="1";}catch(e){}
+  if(ios&&!instalada&&!fechou) dica.hidden=false;
+  dica.querySelector("button").addEventListener("click",function(){dica.hidden=true;try{localStorage.setItem("loja369_dica_ios","1");}catch(e){}});
+})();
+</script>
+<script src="../moeda-dados.js" defer></script>
+<script src="../moeda.js" defer></script>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "972980df131245919653605cc031fd6a"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
