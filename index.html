@@ -315,6 +315,21 @@ footer .linhas + .linhas{margin-top:-8px}
   .roupa-grelha{grid-template-columns:repeat(2,1fr)}
 }
 
+/* faixa «instala a app da Loja 369» (logo depois do hero; o botão leva a /loja/#instalar) */
+.app-faixa{display:flex;align-items:center;gap:16px 22px;margin:clamp(28px,4vw,40px) 0 0;padding:clamp(18px,3vw,24px) clamp(18px,3vw,28px);border:1px solid var(--border);border-radius:18px;
+  background:radial-gradient(70% 140% at 100% 0%,rgba(124,77,255,.22),transparent 62%),radial-gradient(50% 120% at 0% 100%,rgba(45,212,255,.08),transparent 70%),var(--bg2)}
+.app-faixa img{flex:0 0 auto;display:block;width:56px;height:56px;border-radius:14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+.app-faixa-txt{flex:1;min-width:0}
+.app-faixa-t{margin:0 0 2px;font-family:"Playfair Display",Georgia,serif;font-size:clamp(21px,2.4vw,25px);line-height:1.25;color:var(--tx)}
+.app-faixa-txt p:last-child{margin:0;font-size:15px;line-height:1.55;color:var(--mut)}
+.app-faixa .botao{flex:0 0 auto;white-space:nowrap}
+@media (max-width:640px){
+  .app-faixa{flex-wrap:wrap;gap:14px 16px}
+  .app-faixa img{width:48px;height:48px;border-radius:12px}
+  .app-faixa-txt{flex:1 1 200px}
+  .app-faixa .botao{flex:1 1 100%;text-align:center}
+}
+
 /* capa do Mentalidade: a etiqueta vai para o canto de baixo, para não tapar o título da capa */
 article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;right:12px;bottom:12px}
 </style>
@@ -364,6 +379,14 @@ article:has(a[href*="/l/mentalidade369"]) .capa .etiqueta{top:auto;left:auto;rig
   </div>
   <aside class="montra" aria-label="Em destaque"><a class="m-item" href="#pacote"><img src="img/capas/pacote.webp" alt="" width="800" height="450"><span class="m-cap"><span class="m-nome">Pacote 3·6·9</span><span class="m-preco"><span class="m" data-chf="15" data-ch="16.21">CHF 15</span></span></span></a><a class="m-item" href="#memorias"><img src="img/capas/memorias.webp" alt="" width="800" height="450"><span class="m-cap"><span class="m-nome">Memórias a Quatro Mãos</span><span class="m-preco"><span class="m" data-chf="12" data-ch="12.97">CHF 12</span></span></span></a><a class="m-item" href="#combinado"><img src="img/capas/combinado.webp" alt="" width="800" height="450"><span class="m-cap"><span class="m-nome">O Combinado Cá de Casa</span><span class="m-preco"><span class="m" data-chf="5" data-ch="5.41">CHF 5</span></span></span></a><a class="m-item roupa" href="#roupa"><span class="m-foto"><img src="img/roupa/hoodie-curto-branco-costas.webp" alt="" width="367" height="367"><span class="etiqueta">Em breve</span></span><span class="m-cap"><span class="m-nome">Roupa 3·6·9</span><span class="m-simul">Imagem de simulação</span></span></a></aside>
   </div>
+  <aside class="app-faixa" aria-labelledby="t-app-faixa">
+    <img src="/loja/icon-192.png" alt="" width="56" height="56" loading="lazy">
+    <div class="app-faixa-txt">
+      <p class="app-faixa-t" id="t-app-faixa">Leva a Loja 369 no bolso</p>
+      <p>Instala a app no telemóvel: é grátis e não precisa da App Store.</p>
+    </div>
+    <a class="botao" href="/loja/#instalar">Instalar a app</a>
+  </aside>
 </div>
 
 <!-- ================= LOJA ================= -->
