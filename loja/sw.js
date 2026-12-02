@@ -4,7 +4,7 @@
    - Imagens e ficheiros do próprio site: primeiro a cópia guardada; atualiza-se em segundo plano.
    - Pedidos a outros domínios (Gumroad, Amazon, letras do Google): não são tocados.
    Ao mudar a lista abaixo ou a página, sobe a versão para limpar as cópias antigas. */
-var VERSAO = "loja369-v3";
+var VERSAO = "loja369-v4";
 var GUARDAR = [
   "/loja/",
   "/loja/manifest.webmanifest",
@@ -30,7 +30,11 @@ var GUARDAR = [
   "/img/capas/app-bussola.webp",
   "/img/capas/app-linguas.webp",
   "/img/produtos/bedsure-manta-polar.webp",
-  "/img/produtos/rosenstein-pipoqueira.webp"
+  "/img/produtos/rosenstein-pipoqueira.webp",
+  // imagens do topo da loja (montra); as das secções ficam guardadas quando se veem
+  "/img/loja/produto-pacote.webp",
+  "/img/loja/produto-memorias.webp",
+  "/img/loja/produto-colorir.webp"
 ];
 
 self.addEventListener("install", function (e) {
