@@ -4,7 +4,7 @@
    - Imagens e ficheiros do próprio site: primeiro a cópia guardada; atualiza-se em segundo plano.
    - Pedidos a outros domínios (Gumroad, Amazon, letras do Google): não são tocados.
    Ao mudar a lista abaixo ou a página, sobe a versão para limpar as cópias antigas. */
-var VERSAO = "loja369-v1";
+var VERSAO = "loja369-v2";
 var GUARDAR = [
   "/loja/",
   "/loja/manifest.webmanifest",
@@ -49,10 +49,11 @@ self.addEventListener("fetch", function (e) {
   var u = new URL(r.url);
   if (u.origin !== self.location.origin) return;
   if (/\.mp4$/i.test(u.pathname)) return; // vídeos: só com rede (são grandes)
+  var pagina = u.pathname === "/loja/" || u.pathname === "/loja/index.html";
 
   if (r.mode === "navigate") {
     e.respondWith(fetch(r).then(function (resp) {
-      if (resp.ok) { var copia = resp.clone(); caches.open(VERSAO).then(function (c) { c.put("/loja/", copia); }); }
+      if (resp.ok && pagina) { var copia = resp.clone(); caches.open(VERSAO).then(function (c) { c.put("/loja/", copia); }); }
       return resp;
     }).catch(function () {
       return caches.match("/loja/");
@@ -60,7 +61,10 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then(function (guardado) {
+  // Só guardamos ficheiros da loja, imagens, moeda e ícones; o resto vai sempre à rede.
+  if (!/^\/(img\/|loja\/|moeda[^/]*\.js$|favicon|apple-touch-icon)/.test(u.pathname)) return;
+
+  e.respondWith(caches.match(r).then(function (guardado) {
     var rede = fetch(r).then(function (resp) {
       if (resp.ok) { var copia = resp.clone(); caches.open(VERSAO).then(function (c) { c.put(r, copia); }); }
       return resp;
