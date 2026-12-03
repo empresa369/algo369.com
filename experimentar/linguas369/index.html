@@ -1,0 +1,1970 @@
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Línguas 369">
+<link rel="apple-touch-icon" href="/loja/icon-192.png">
+<title>Línguas 369</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<!-- v3 (Trilha 369): sem pedidos à internet. As fontes Bricolage Grotesque e Figtree (Google Fonts) saíram; ficam as letras do sistema indicadas em --f-display e --f-body. -->
+<style>
+/* Layout: uma coluna para telemóvel (máx. 34rem; 52rem no diálogo), cabeçalho fixo em cima, barra de separadores em baixo; o cartão com imagem é o herói. */
+:root{
+  --bg:#EDF2F4; --surface:#FFFFFF; --surface-2:#F5F8F9; --ink:#12232C; --muted:#566872; --line:#D6E0E5;
+  --lake:#0C6D77; --lake-ink:#FFFFFF; --lake-soft:#D7EDEF;
+  --sun:#EE9B22; --sun-soft:#FCEDD2; --crust:#BF7224;
+  --berry:#BE3B62; --berry-soft:#F7DFE7;
+  --leaf:#2A8754; --leaf-soft:#DAEFE2;
+  --rail:#CF3428; --rail-soft:#F9E0DD;
+  --masc:#2A64CB; --fem:#BE3B62; --neut:#2A8754;
+  --shadow:0 1px 2px rgba(18,35,44,.06),0 10px 28px rgba(18,35,44,.09);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --r-xl:28px; --r-lg:20px; --r-md:14px; --r-sm:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B151A; --surface:#13222A; --surface-2:#182A32; --ink:#E5EDF0; --muted:#98ABB5; --line:#25373F;
+    --lake:#4DBFC8; --lake-ink:#05242A; --lake-soft:#113940;
+    --sun:#F4B04A; --sun-soft:#3A2A12; --crust:#E0954A;
+    --berry:#EE80A1; --berry-soft:#3A1C27;
+    --leaf:#5BC98A; --leaf-soft:#123020;
+    --rail:#EC5D52; --rail-soft:#3B1A17;
+    --masc:#82A9F3; --fem:#EE80A1; --neut:#5BC98A;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B151A; --surface:#13222A; --surface-2:#182A32; --ink:#E5EDF0; --muted:#98ABB5; --line:#25373F;
+  --lake:#4DBFC8; --lake-ink:#05242A; --lake-soft:#113940;
+  --sun:#F4B04A; --sun-soft:#3A2A12; --crust:#E0954A;
+  --berry:#EE80A1; --berry-soft:#3A1C27;
+  --leaf:#5BC98A; --leaf-soft:#123020;
+  --rail:#EC5D52; --rail-soft:#3B1A17;
+  --masc:#82A9F3; --fem:#EE80A1; --neut:#5BC98A;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:0 calc(88px + env(safe-area-inset-bottom, 0px));
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top, 0px);z-index:10;background:var(--bg)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lake);outline-offset:2px;border-radius:8px}
+.shell{max-width:34rem;margin:0 auto}
+.shell.wide{max-width:52rem}
+
+/* Cabeçalho */
+.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:6;background:var(--bg);display:flex;align-items:center;gap:10px;padding-block:12px 10px}
+.brand{display:flex;align-items:baseline;gap:5px;margin-right:auto;font-family:var(--f-display);font-weight:800;font-size:1.32rem;letter-spacing:-.02em}
+.brand b{color:var(--lake);font-variant-numeric:tabular-nums;font-size:.95em}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 10px 5px 6px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.pill svg{flex:none}
+.streak{color:var(--crust)}
+.streak span{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* Barra de separadores */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--surface);border-top:1px solid var(--line);
+  padding:6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.tabbar-in{max-width:34rem;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:6px 4px;border-radius:12px;color:var(--muted);font-size:.75rem;font-weight:700;cursor:pointer}
+.tab[aria-current="page"]{color:var(--lake);background:var(--lake-soft)}
+
+/* Botões e fichas */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-md);padding:12px 16px;font-weight:700;cursor:pointer;transition:transform .12s ease, background .2s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--lake);color:var(--lake-ink)}
+.btn-soft{background:var(--lake-soft);color:var(--lake)}
+.btn-ghost{background:transparent;color:var(--lake);border:1.5px solid var(--line)}
+.btn-done{background:var(--leaf-soft);color:var(--leaf);cursor:default}
+.btn.sm{padding:8px 12px;font-size:.85rem;border-radius:var(--r-sm)}
+.btn.wide{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.iconbtn{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;flex:none;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--lake);background:var(--lake-soft);color:var(--lake)}
+.chip[disabled]{opacity:.55;cursor:not-allowed}
+.chip small{font-weight:600;color:var(--muted);font-size:.72rem;margin-left:4px}
+.lbl{display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sig{text-align:center;color:var(--muted);font-size:.74rem;letter-spacing:.06em;padding-block:24px 8px;opacity:.8}
+
+/* Início */
+.stack{display:flex;flex-direction:column;gap:16px;padding-block:6px 8px}
+.panel{background:var(--surface);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow)}
+.welcome h2{font-size:1.35rem}
+.welcome p{color:var(--muted);margin-top:6px}
+.group{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.today{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.ring{position:relative;width:92px;height:92px}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:var(--f-display);font-weight:800;font-size:1.5rem;line-height:1;font-variant-numeric:tabular-nums}
+.ring .num small{display:block;font-family:var(--f-body);font-weight:600;font-size:.68rem;color:var(--muted);margin-top:2px}
+.ring-track{fill:none;stroke:var(--lake-soft);stroke-width:9}
+.ring-bar{fill:none;stroke:var(--lake);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring.done .ring-bar{stroke:var(--leaf)}
+.today-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.today-txt h2{font-size:1.15rem}
+.today-txt p{color:var(--muted);font-size:.92rem}
+.rev-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.rev-cta p{font-weight:600;font-size:.95rem}
+.sec-title{font-size:1.1rem;padding-top:6px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;text-align:left;border:0;padding:0;background:var(--surface);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s ease}
+.tile:hover{transform:translateY(-2px)}
+.tile-art{background:var(--tone-soft);padding:12px 14px 6px}
+.tile-art svg{display:block;width:100%;height:auto;max-height:84px}
+.tile-body{padding:10px 14px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile-body h3{font-size:1rem}
+.tile-body .tn{font-size:.8rem;color:var(--muted)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--tone);border-radius:6px;transition:width .5s ease}
+.tile-body .prog{font-size:.72rem;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.tone-lake{--tone:var(--lake);--tone-soft:var(--lake-soft)}
+.tone-sun{--tone:var(--sun);--tone-soft:var(--sun-soft)}
+.tone-berry{--tone:var(--berry);--tone-soft:var(--berry-soft)}
+.tone-rail{--tone:var(--rail);--tone-soft:var(--rail-soft)}
+.tone-leaf{--tone:var(--leaf);--tone-soft:var(--leaf-soft)}
+
+/* Ilustrações */
+.s-a{fill:var(--lake)} .s-a2{fill:var(--lake-soft)} .s-b{fill:var(--sun)} .s-crust{fill:var(--crust)} .s-c{fill:var(--berry)}
+.s-d{fill:var(--leaf)} .s-s{fill:var(--surface)} .s-i{fill:var(--ink)} .s-red{fill:var(--rail)} .s-sh{fill:var(--line)}
+.s-stroke{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.s-line{fill:none;stroke:var(--surface);stroke-width:3;stroke-linecap:round}
+.s-pulse{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.s-hand{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.s-ring{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.s-house{fill:var(--surface);stroke:var(--ink);stroke-width:2.5}
+.s-rail{fill:none;stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+.s-tx{fill:var(--lake-ink);font-family:var(--f-display);font-weight:800;font-size:13px}
+.s-tx2{fill:var(--ink);font-family:var(--f-display);font-weight:800;font-size:13px}
+.s-num{fill:var(--ink);font-family:var(--f-display);font-weight:800;font-size:9px}
+
+/* Tema */
+.th-head{display:grid;grid-template-columns:auto 1fr 96px;gap:12px;align-items:center;padding-block:4px 12px}
+.th-titles{min-width:0}
+.th-titles h1{font-size:1.5rem}
+.th-art{background:var(--tone-soft);border-radius:var(--r-md);padding:6px}
+.th-art svg{display:block;width:100%;height:auto}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+.seg button{border:0;background:none;border-radius:10px;padding:9px 6px;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer}
+.seg button[aria-selected="true"]{background:var(--lake);color:var(--lake-ink)}
+
+/* Cartão de palavra */
+.wordcard{background:var(--surface);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow);touch-action:pan-y}
+.wordcard.enter{animation:cardIn .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardIn{from{transform:translateY(10px) scale(.985)}to{transform:none}}
+.wc-img{position:relative;display:grid;place-items:center;aspect-ratio:16/10;max-width:100%;
+  background:radial-gradient(120% 90% at 50% 100%, var(--tone-soft) 0 55%, var(--surface-2) 56% 100%)}
+.emo{font-size:clamp(76px, 26vw, 124px);line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.14));user-select:none}
+.wordcard.enter .emo{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.7)}to{transform:none}}
+.numtile{display:inline-grid;place-items:center;min-width:1.6em;padding:0 .2em;height:1.4em;border-radius:.3em;background:var(--tone);color:var(--surface);
+  font-family:var(--f-display);font-weight:800;font-size:clamp(58px, 18vw, 92px);line-height:1;font-variant-numeric:tabular-nums}
+.wc-count{position:absolute;top:12px;right:14px;font-size:.78rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;background:var(--surface);border-radius:999px;padding:2px 9px}
+.wc-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:12px}
+.wc-word{font-family:var(--f-display);font-weight:800;font-size:clamp(1.7rem, 7vw, 2.2rem);line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.art{font-weight:800}
+.art.g-m,.gchip.g-m{color:var(--masc)} .art.g-f,.gchip.g-f{color:var(--fem)} .art.g-n,.gchip.g-n{color:var(--neut)} .art.g-pl,.gchip.g-pl{color:var(--crust)}
+.wc-meta{display:flex;flex-wrap:wrap;gap:6px}
+.gchip{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:2px 9px}
+.gchip.g-ph{color:var(--muted)}
+.pron{display:flex;flex-direction:column;gap:2px}
+.pron-t{font-size:1.08rem;font-weight:600;color:var(--lake);letter-spacing:.02em}
+.say{display:flex;gap:8px;flex-wrap:wrap}
+.gloss{background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px}
+.gloss-t{font-size:1.15rem;font-weight:700}
+.note{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border-radius:var(--r-md);padding:12px 14px;font-size:.92rem}
+.note.ch{background:var(--sun-soft)} .note.tip{background:var(--lake-soft)}
+.note svg{margin-top:2px}
+.note.ch svg{color:var(--crust)} .note.tip svg{color:var(--lake)}
+.note b{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.cardnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-width:0}
+.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dot.on{background:var(--tone);transform:scale(1.25)}
+.dot.known{box-shadow:inset 0 0 0 2px var(--leaf)}
+details.legend{margin-top:16px;background:var(--surface);border-radius:var(--r-md);padding:12px 14px;border:1px solid var(--line)}
+details.legend summary{cursor:pointer;font-weight:700;font-size:.9rem}
+details.legend ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.9rem;display:grid;gap:4px}
+
+/* Diálogo */
+.dlg{display:flex;flex-direction:column;gap:12px}
+.dlg h2{font-size:1.3rem}
+.dlg-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.dlg-bar p{color:var(--muted);font-size:.9rem;min-width:0;flex:1 1 14rem}
+.dlg-lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ln{display:flex;flex-direction:column;gap:4px;max-width:92%}
+.ln.side-B{align-self:flex-end;align-items:flex-end}
+.ln-who{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-inline:6px}
+.ln-row{display:flex;align-items:flex-end;gap:6px;max-width:100%}
+.ln.side-B .ln-row{flex-direction:row-reverse}
+.ln-main{display:grid;gap:6px;text-align:left;border:0;cursor:pointer;border-radius:18px;padding:12px 14px;background:var(--surface);box-shadow:var(--shadow);min-width:0}
+.ln.side-A .ln-main{border-bottom-left-radius:6px}
+.ln.side-B .ln-main{background:var(--lake-soft);border-bottom-right-radius:6px}
+.ln-t{font-weight:700;font-size:1.04rem}
+.ln-n{color:var(--muted);font-size:.95rem;border-top:1px dashed var(--line);padding-top:6px}
+.ln-n.is-hidden{font-style:italic;opacity:.7}
+.ln .iconbtn{width:36px;height:36px}
+@media (min-width:44rem){
+  .ln{max-width:100%;align-self:stretch}
+  .ln.side-B{align-items:stretch}
+  .ln.side-B .ln-row{flex-direction:row}
+  .ln-main{grid-template-columns:1fr 1fr;gap:16px;flex:1}
+  .ln-n{border-top:0;padding-top:0;border-left:1px dashed var(--line);padding-left:16px}
+  .ln.side-B .ln-who{align-self:flex-start}
+}
+
+/* Exercícios */
+.quiz{display:flex;flex-direction:column;gap:14px}
+.qbar{display:flex;align-items:center;gap:10px}
+.qbar .bar{flex:1;margin:0;height:8px}
+.qbar .bar i{background:var(--lake)}
+.qbar span{font-size:.8rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.qcard{background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:14px;animation:cardIn .35s cubic-bezier(.2,.8,.2,1)}
+.qcard h2{font-size:1.2rem}
+.q-img{display:grid;place-items:center;background:var(--surface-2);border-radius:var(--r-lg);padding:16px}
+.q-img .emo{font-size:clamp(70px, 22vw, 104px)}
+.q-word{font-family:var(--f-display);font-weight:800;font-size:1.7rem;overflow-wrap:anywhere}
+.q-hint{color:var(--muted)}
+.q-hint b{color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:14px 10px;font-weight:700;font-size:1rem;cursor:pointer;text-align:center;overflow-wrap:anywhere;transition:border-color .15s ease, background .15s ease, transform .1s ease}
+.opt:hover:not([disabled]){border-color:var(--lake)}
+.opt.img{padding:10px}
+.opt.img .emo{font-size:clamp(44px, 13vw, 62px)}
+.opt.img .numtile{font-size:clamp(34px, 10vw, 48px)}
+.opt.is-right{border-color:var(--leaf);background:var(--leaf-soft)}
+.opt.is-wrong{border-color:var(--berry);background:var(--berry-soft);animation:shake .35s}
+.opt[disabled]{cursor:default}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.sentence{font-size:1.25rem;font-weight:700;line-height:1.7}
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--lake);text-align:center;color:var(--lake)}
+.built{min-height:56px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:10px;border-radius:var(--r-md);border:2px dashed var(--line)}
+.built.ok{border-style:solid;border-color:var(--leaf);background:var(--leaf-soft)}
+.built.bad{border-style:solid;border-color:var(--berry);background:var(--berry-soft)}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.blk{border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);border-radius:12px;padding:8px 12px;font-weight:700;cursor:pointer}
+.blk.used{visibility:hidden}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 8rem}
+.feedback{border-radius:var(--r-lg);padding:14px 16px;display:flex;flex-direction:column;gap:10px;animation:rise .3s ease}
+.feedback.ok{background:var(--leaf-soft)} .feedback.bad{background:var(--berry-soft)}
+.feedback h3{font-size:1.1rem}
+.feedback.ok h3{color:var(--leaf)} .feedback.bad h3{color:var(--berry)}
+@keyframes rise{from{transform:translateY(8px)}to{transform:none}}
+.result{text-align:center;align-items:center}
+.result .big{font-family:var(--f-display);font-weight:800;font-size:3.4rem;line-height:1;color:var(--lake);font-variant-numeric:tabular-nums}
+
+/* Revisão e semana */
+.boxes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+.box{background:var(--surface-2);border-radius:12px;padding:8px 4px;text-align:center}
+.box b{display:block;font-family:var(--f-display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.box span{font-size:.68rem;color:var(--muted);font-weight:600}
+.hint{color:var(--muted);font-size:.88rem;margin-top:10px}
+.revcard .gloss[hidden]{display:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat b{display:block;font-family:var(--f-display);font-size:2.1rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.85rem}
+.chart{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding-top:22px;margin-top:8px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.col .v{height:18px;line-height:18px;font-size:.72rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.col .track{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.col .b{width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:var(--lake-soft);min-height:3px;transition:height .5s ease}
+.col .b.met{background:var(--lake)}
+.col .d{font-size:.72rem;color:var(--muted);font-weight:600}
+.col.today .d{color:var(--ink);font-weight:800}
+.goal-line{position:absolute;left:0;right:0;border-top:2px dashed var(--sun);pointer-events:none}
+.goal-line span{position:absolute;right:0;top:-18px;font-size:.68rem;font-weight:700;color:var(--crust);background:var(--surface);padding:0 4px}
+.langrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.langrow span{background:var(--surface-2);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.88rem}
+.langrow b{font-variant-numeric:tabular-nums}
+.empty{text-align:center;color:var(--muted);padding:24px 12px;display:flex;flex-direction:column;gap:12px;align-items:center}
+
+/* ===== Trilha 369 (v3) ===== */
+.trail-panel h2{font-size:1.15rem}
+.trail-panel p{color:var(--muted);margin-top:6px;font-size:.93rem}
+.trail-panel .row{margin-top:14px}
+.pips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.pips i{display:block;height:6px;border-radius:6px;background:var(--line)}
+.pips i.on{background:var(--tone)}
+.pips i.skip{background:var(--tone);opacity:.45}
+.tile-body .lockline{font-size:.7rem;color:var(--muted);margin-top:4px;display:flex;align-items:center;gap:4px}
+.path{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.stepn{position:relative;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding-bottom:18px}
+.stepn:not(:last-child)::before{content:"";position:absolute;left:27px;top:52px;bottom:-2px;width:4px;border-radius:4px;background:var(--line)}
+.stepn.done:not(:last-child)::before{background:var(--tone)}
+.stepn:nth-child(even){padding-left:14px}
+.stepn:nth-child(even)::before{left:41px}
+.node{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;font-size:1.5rem;
+  background:var(--surface);box-shadow:inset 0 0 0 3px var(--line),var(--shadow);color:var(--muted)}
+.stepn.open .node{background:var(--tone);color:var(--surface);box-shadow:0 5px 0 rgba(0,0,0,.18),var(--shadow)}
+.stepn.done .node{background:var(--leaf);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.stepn.locked .node{cursor:default;background:var(--surface-2)}
+.th-titles h1{font-size:clamp(1.1rem, 5.2vw, 1.5rem);overflow-wrap:anywhere}
+@media (max-width:400px){ .th-head{grid-template-columns:auto 1fr 80px} }
+.stepn.paid .node{cursor:pointer}
+.step-txt{min-width:0;text-align:left;border:0;background:var(--surface);border-radius:var(--r-md);padding:10px 14px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.stepn.locked .step-txt{cursor:default;box-shadow:none;background:var(--surface-2)}
+.step-txt b{font-family:var(--f-display);font-size:1.02rem}
+.step-txt span{font-size:.82rem;color:var(--muted)}
+.step-txt .st{font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+.stepn.done .st{color:var(--leaf)} .stepn.open .st{color:var(--tone)}
+.paywall{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;background:var(--sun-soft);border-radius:var(--r-md);padding:12px 14px;font-weight:700;font-size:.92rem}
+.paywall svg{color:var(--crust)}
+.lvl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:600}
+.lvl .lv{display:flex;gap:3px}
+.lvl .lv i{width:16px;height:6px;border-radius:4px;background:var(--line)}
+.lvl .lv i.on{background:var(--lake)}
+.lvl .lv i.off{background:var(--line);opacity:.4}
+.qtype{align-self:flex-start;display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lake);background:var(--lake-soft);border-radius:999px;padding:3px 10px}
+.qtype.up{color:var(--leaf);background:var(--leaf-soft)}
+.qtype.down{color:var(--crust);background:var(--sun-soft)}
+.ans{width:100%;font:inherit;font-size:1.2rem;font-weight:700;padding:14px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.ans:focus{outline:none;border-color:var(--lake)}
+.ans.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+.ans.bad{border-color:var(--berry);background:var(--berry-soft)}
+.phr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.phr li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px}
+.phr li b{display:block}
+.phr li span{color:var(--muted);font-size:.9rem}
+.phr .iconbtn{width:38px;height:38px}
+.medal{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:26px 20px 22px;text-align:center;color:#fff;
+  background:linear-gradient(155deg,#0C6D77 0%,#0A4F57 60%,#12232C 100%);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px}
+.medal .disc{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle at 35% 30%,#FFE3A6,#EE9B22 55%,#BF7224);box-shadow:0 0 0 6px rgba(255,255,255,.18),0 10px 24px rgba(0,0,0,.3)}
+.medal .m1{font-family:var(--f-display);font-weight:800;font-size:1.6rem;line-height:1.15;margin-top:6px}
+.medal .m2{font-size:1.05rem;font-weight:700;opacity:.95}
+.medal .m3{font-size:.85rem;opacity:.8}
+.medal .brand2{font-family:var(--f-display);font-weight:800;letter-spacing:.02em;margin-top:6px;opacity:.9}
+.medals{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mchip{border:0;border-radius:999px;padding:7px 12px;font-weight:700;font-size:.85rem;cursor:pointer;background:var(--sun-soft);color:var(--ink)}
+.mis{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.mis-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:10px 12px;cursor:pointer}
+.mis-row .e{font-size:1.6rem}
+.mis-row b{display:block;font-size:.95rem}
+.mis-row span{font-size:.8rem;color:var(--muted)}
+.mis-row .ok{color:var(--leaf);font-weight:800}
+.quote{background:var(--lake-soft);border-radius:var(--r-md);padding:12px 14px;font-weight:700;font-size:1.05rem}
+.quote small{display:block;font-weight:500;color:var(--muted);font-size:.85rem;margin-top:2px}
+.thumb{display:block;max-width:100%;width:240px;border-radius:var(--r-md);box-shadow:var(--shadow)}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.msg{font-size:.88rem;color:var(--berry);font-weight:600}
+
+/* Folha de definições */
+[hidden]{display:none!important}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet-bg{position:absolute;inset:0;background:rgba(8,18,24,.45);animation:fade .2s ease}
+.sheet-panel{position:relative;width:100%;max-width:34rem;max-height:88vh;overflow:auto;background:var(--surface);border-radius:24px 24px 0 0;
+  padding:20px max(18px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px));
+  display:flex;flex-direction:column;gap:6px;animation:rise .25s ease}
+.sheet-panel h2{font-size:1.25rem}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<div class="shell" id="shell">
+  <header class="top">
+    <div class="brand" aria-label="Línguas 369">Línguas <b>369</b></div>
+    <div id="hdr" style="display:flex;gap:8px;align-items:center"></div>
+  </header>
+  <main id="app" aria-live="polite"></main>
+</div>
+
+<nav class="tabbar" aria-label="Navegação">
+  <div class="tabbar-in">
+    <button class="tab" id="tab-home" data-act="home"></button>
+    <button class="tab" id="tab-review" data-act="review"></button>
+    <button class="tab" id="tab-week" data-act="week"></button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-act="close-settings"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title"></h2>
+    <div id="sheet-body"></div>
+    <button class="btn btn-primary wide" id="sheet-save" data-act="close-settings" style="margin-top:14px"></button>
+    <p class="sig">Algo369</p>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= Registos de línguas =================
+   Para juntar italiano ou espanhol: pôr ready:true, acrescentar o campo it/es a cada palavra e linha de diálogo. */
+var TARGETS = [
+  {code:'fr', ready:true,  tts:['fr-CH','fr-FR','fr']},
+  {code:'de', ready:true,  tts:['de-CH','de-DE','de']},
+  {code:'en', ready:true,  tts:['en-GB','en-US','en']},
+  {code:'it', ready:false, tts:['it-CH','it-IT','it']},
+  {code:'es', ready:false, tts:['es-ES','es']}
+];
+/* Língua materna: a interface sai de UI[código]; as traduções de cada palavra saem de br/pt (ou, no futuro, do próprio campo da língua). */
+var NATIVES = [
+  {code:'pt-BR', label:'Português (Brasil)', ready:true},
+  {code:'pt-PT', label:'Português (Portugal)', ready:true},
+  {code:'en', label:'English', ready:false},
+  {code:'fr', label:'Français', ready:false},
+  {code:'de', label:'Deutsch', ready:false},
+  {code:'it', label:'Italiano', ready:false},
+  {code:'es', label:'Español', ready:false}
+];
+
+/* ================= Textos da interface ================= */
+var LEGEND_BR = [
+  'Leia como em português. MAIÚSCULAS = sílaba forte.',
+  'ẽ, ã, õ = som nasal, como em «tempo», «lã», «bom».',
+  'ü = diga «i» com os lábios em bico. ö = diga «ê» com os lábios em bico.',
+  'ch = como em «chave». x (alemão) = um «ch» bem suave, quase um sopro.',
+  'rr (alemão) e r (francês) = som raspado na garganta.',
+  'h = sopro leve, como o «r» de «rato» no Brasil. th (inglês) = língua entre os dentes.',
+  'ö também serve para o «e» fraco do francês: le, je, de (lö, jö, dö).',
+  'ti e di = secos, como em Portugal: nunca «tchi» nem «dji».',
+  'Inglês britânico: o r no fim da sílaba quase não se diz; alongue a vogal (car = «cá»).'
+];
+var LEGEND_PT = [
+  'Lê como em português. MAIÚSCULAS = sílaba forte.',
+  'ẽ, ã, õ = som nasal, como em «tempo», «lã», «bom».',
+  'ü = diz «i» com os lábios em bico. ö = diz «ê» com os lábios em bico.',
+  'ch = como em «chave». x (alemão) = um «ch» bem suave, quase um sopro.',
+  'rr (alemão) e r (francês) = som raspado na garganta, como o «rr» de «carro».',
+  'h = um sopro leve de ar. th (inglês) = língua entre os dentes.',
+  'ö também serve para o «e» fraco do francês: le, je, de (lö, jö, dö).',
+  's no fim da palavra = «ss», nunca «ch» (BÓS = «bóss»).',
+  'Inglês britânico: o r no fim da sílaba quase não se diz; alonga a vogal (car = «cá»).'
+];
+var UI = {
+ 'pt-BR': {
+  tagline:'Palavras da vida real na Suíça, com imagem, som e tradução.',
+  welcomeTitle:'Boas-vindas ao Línguas 369',
+  welcomeText:'Escolha sua língua e a língua que quer aprender. Depois abra um tema: cada palavra tem imagem, pronúncia e tradução.',
+  welcomeOk:'Começar a estudar',
+  nativeL:'Minha língua', targetL:'Quero aprender', goalL:'Meta diária', min:'min', soon:'em breve',
+  todayTitle:'Hoje', goalDone:'Meta de hoje cumprida!', goalLeft:'Mais {n} min para a meta.',
+  streak0:'Estude hoje para começar sua sequência.', streak1:'1 dia seguido', streakN:'{n} dias seguidos',
+  reviewCta1:'1 cartão para revisar hoje', reviewCtaN:'{n} cartões para revisar hoje', reviewNone:'Nada para revisar agora.', reviewGo:'Revisar',
+  themes:'Temas do dia a dia', themeProg:'{a} de {b} na revisão',
+  tabCards:'Cartões', tabDialog:'Diálogo', tabPractice:'Praticar', back:'Voltar',
+  listen:'Ouvir', slow:'Devagar', pron:'Pronúncia aproximada', howRead:'Como ler a pronúncia', legend:LEGEND_BR,
+  learnBtn:'Adicionar à revisão', inBox:'Na revisão · caixa {b} de 5', prev:'Anterior', next:'Próximo',
+  swiss:'Na Suíça', tip:'Dica', phrase:'frase',
+  gender:{m:'masculino', f:'feminino', n:'neutro', pl:'plural'},
+  langs:{fr:'Francês', de:'Alemão', en:'Inglês', it:'Italiano', es:'Espanhol'},
+  dlgHint:'Toque em uma linha para mostrar ou esconder a tradução.', hideAll:'Esconder traduções', showAll:'Mostrar traduções', tapToSee:'Toque para ver',
+  practiceTitle:'Treino rápido', practiceIntro:'8 exercícios com as palavras deste tema: imagem, palavra, completar e montar frases.', start:'Começar',
+  qImg2Word:'Qual é a palavra?', qWord2Img:'Qual imagem combina?', qCloze:'Complete a frase', qBuild:'Monte a frase',
+  buildHint:'Toque nos blocos na ordem certa.', check:'Verificar', cont:'Continuar', clear:'Limpar',
+  right:['Isso mesmo!','Muito bem!','Perfeito!','Mandou bem!'], wrong:'Quase! A resposta certa é:',
+  doneTitle:'Treino concluído', score:'{a} de {b} certas', fresh1:'1 palavra nova foi para a revisão.', freshN:'{n} palavras novas foram para a revisão.',
+  again:'Treinar de novo', toCards:'Ver os cartões',
+  reviewTitle:'Revisão', reviewSub:'Cartões com revisão marcada para hoje · {lang}',
+  reviewEmptyTitle:'Tudo em dia', reviewEmpty:'Não há cartões para revisar em {lang}. Adicione palavras nos temas ou volte amanhã.',
+  showTr:'Mostrar tradução', knew:'Acertei', missed:'Errei',
+  reviewDoneTitle:'Revisão concluída', reviewDone:'{a} de {b} acertos. Os cartões voltam nos dias certos.', goHome:'Ir para os temas',
+  boxes:'Caixas de revisão', boxLbl:'caixa {n}',
+  boxHint:'Cada acerto passa o cartão para a caixa seguinte. A caixa 1 volta no mesmo dia; as caixas 2, 3, 4 e 5, depois de 1, 3, 7 e 14 dias. Um erro devolve o cartão à caixa 1.',
+  weekTitle:'Minha semana', minWeek:'minutos nos últimos 7 dias', wordsWeek:'palavras novas nos últimos 7 dias',
+  perLang:'Palavras na revisão, por língua', goalLine:'meta', minPerDay:'Minutos por dia',
+  weekEmpty:'Ainda não há estudo registrado. Abra um tema: os minutos contam enquanto você estuda.',
+  days:['dom','seg','ter','qua','qui','sex','sáb'],
+  settings:'Ajustes', save:'Concluído', tabHome:'Início', tabReview:'Revisão', tabWeek:'Semana',
+  /* v3 · Trilha 369 */
+  tabTrail:'Trilha', trailTitle:'Trilha 369 · A1',
+  trailIntro:'Cada tema tem 4 degraus: «Descobrir», «Usar», «Exame do tema» e «Viver». Quem passa no exame ganha uma medalha.',
+  placeCta:'Faça o teste de nível (3 min) para começar no ponto certo.', placeGo:'Fazer o teste', placeLater:'Agora não', placeAgain:'Refazer o teste de nível',
+  placeTitle:'Teste de nível', placeIntro:'10 perguntas que vão ficando mais difíceis. Não conta para a revisão. Se não souber, toque em «Não sei»: o teste só serve para sugerir onde começar.',
+  placeDoneTitle:'Resultado do teste', placeLevel:'Seus exercícios vão começar por: {lvl}.',
+  placeSkip:'Você já conhece o básico destes temas e pode pular o «Descobrir»: {list}.', placeNoSkip:'Sugestão: comece pelo «Descobrir» de cada tema.',
+  placeApply:'Aceitar a sugestão', placeIgnore:'Começar do início', dontKnow:'Não sei',
+  medalCount:'{a} de {b} medalhas', freeNote:'Grátis: o teste de nível, 2 temas completos ({list}) e 1 missão.',
+  stepNames:{d:'Descobrir', u:'Usar', x:'Exame do tema', v:'Viver'},
+  stepDesc:{d:'Palavras com imagem e som', u:'Frases e diálogo', x:'10 perguntas · passa com 80 %', v:'Missão na vida real'},
+  st:{done:'Feito', skip:'Pulado (teste de nível)', open:'Disponível', locked:'Bloqueado', paid:'Trilha completa'},
+  paywall:'Desbloqueie a Trilha completa (em breve)', lockedHint:'Termine o degrau anterior para abrir este.',
+  dIntro:'Conheça as palavras deste tema nos cartões: imagem, pronúncia e tradução. Depois faça um treino de 8 exercícios que se adapta a você.',
+  uIntro:'Agora as frases do dia a dia. Ouça, leia a tradução e, se houver, veja o diálogo. Depois faça o treino.',
+  xIntro:'10 perguntas mistas, das mais fáceis às mais difíceis. Com 8 certas (80 %) você passa e ganha a medalha.',
+  vNone:'A missão deste tema chega em breve. A medalha você já tem!',
+  seeCards:'Ver os cartões', seeDialog:'Ver o diálogo', startTrain:'Começar o treino', startExam:'Começar o exame', bestScore:'Melhor resultado: {a}/{b}',
+  lvlLabel:'Nível dos exercícios', types:['Escolher a imagem','Escolher a palavra','Montar a frase','Escrever a palavra','Ditado'],
+  upTo:'Mais difícil', downTo:'Mais fácil', noVoice:'Este aparelho não tem voz para esta língua: o ditado fica de fora.',
+  qWrite:'Escreva a palavra', qWriteBlank:'Escreva a palavra que falta', qDict:'Ouça e escreva', qDictBlank:'Ouça e escreva a palavra que falta',
+  typeHere:'Escreva aqui', accentOk:'Certo! Repare na forma correta:',
+  stepPass:'Degrau concluído!', stepPassTxt:'{a} de {b} certas. O degrau seguinte está aberto.',
+  stepFail:'Quase lá', stepFailTxt:'{a} de {b} certas. Para abrir o degrau seguinte, são necessárias {m}. Tente de novo: os exercícios se adaptam a você.',
+  examPass:'Você passou no exame!', examPassTxt:'{a} de {b} certas. Você ganhou a medalha e abriu o degrau «Viver».',
+  examFail:'Ainda não foi desta vez', examFailTxt:'{a} de {b} certas. Você precisa de 8 para passar. Reveja os cartões e tente de novo.',
+  seeMedal:'Ver a medalha', toTrail:'Voltar à trilha', retry:'Tentar de novo',
+  medalTitle:'Medalha', medalDl:'Baixar a imagem (PNG)', medalShareHint:'Compartilhe nas redes ou mande para os amigos.', medalsTitle:'Minhas medalhas', medalExam:'Exame: {a}/{b}',
+  missionsTitle:'Missões na Suíça', missionsIntro:'Use o que aprendeu na vida real. Marque a missão como feita e, se quiser, adicione uma foto.',
+  misDone:'Missão cumprida', misMark:'Marcar como feita', misUnmark:'Desmarcar', misUse:'Frases para usar',
+  misPhoto:'Adicionar uma foto (opcional)', misPhotoChange:'Trocar a foto', misPhotoDel:'Apagar a foto',
+  misPhotoNote:'A foto fica só neste aparelho, em tamanho pequeno. Não é enviada para lugar nenhum.', misPhotoErr:'Não foi possível guardar a foto neste aparelho.',
+  misOpenAfter:'Abre depois do exame do tema «{th}».'
+ },
+ 'pt-PT': {
+  tagline:'Palavras da vida real na Suíça, com imagem, som e tradução.',
+  welcomeTitle:'Boas-vindas ao Línguas 369',
+  welcomeText:'Escolhe a tua língua e a língua que queres aprender. Depois abre um tema: cada palavra tem imagem, pronúncia e tradução.',
+  welcomeOk:'Começar a estudar',
+  nativeL:'A minha língua', targetL:'Quero aprender', goalL:'Objetivo diário', min:'min', soon:'em breve',
+  todayTitle:'Hoje', goalDone:'Objetivo de hoje cumprido!', goalLeft:'Mais {n} min para o objetivo.',
+  streak0:'Estuda hoje para começares a tua sequência.', streak1:'1 dia seguido', streakN:'{n} dias seguidos',
+  reviewCta1:'1 cartão para rever hoje', reviewCtaN:'{n} cartões para rever hoje', reviewNone:'Nada para rever agora.', reviewGo:'Rever',
+  themes:'Temas do dia a dia', themeProg:'{a} de {b} na revisão',
+  tabCards:'Cartões', tabDialog:'Diálogo', tabPractice:'Praticar', back:'Voltar',
+  listen:'Ouvir', slow:'Devagar', pron:'Pronúncia aproximada', howRead:'Como ler a pronúncia', legend:LEGEND_PT,
+  learnBtn:'Adicionar à revisão', inBox:'Na revisão · caixa {b} de 5', prev:'Anterior', next:'Seguinte',
+  swiss:'Na Suíça', tip:'Dica', phrase:'frase',
+  gender:{m:'masculino', f:'feminino', n:'neutro', pl:'plural'},
+  langs:{fr:'Francês', de:'Alemão', en:'Inglês', it:'Italiano', es:'Espanhol'},
+  dlgHint:'Toca numa linha para mostrar ou esconder a tradução.', hideAll:'Esconder traduções', showAll:'Mostrar traduções', tapToSee:'Toca para ver',
+  practiceTitle:'Treino rápido', practiceIntro:'8 exercícios com as palavras deste tema: imagem, palavra, completar e montar frases.', start:'Começar',
+  qImg2Word:'Qual é a palavra?', qWord2Img:'Que imagem corresponde?', qCloze:'Completa a frase', qBuild:'Monta a frase',
+  buildHint:'Toca nos blocos pela ordem certa.', check:'Verificar', cont:'Continuar', clear:'Limpar',
+  right:['Isso mesmo!','Muito bem!','Perfeito!','Boa!'], wrong:'Quase! A resposta certa é:',
+  doneTitle:'Treino concluído', score:'{a} de {b} certas', fresh1:'1 palavra nova foi para a revisão.', freshN:'{n} palavras novas foram para a revisão.',
+  again:'Treinar outra vez', toCards:'Ver os cartões',
+  reviewTitle:'Revisão', reviewSub:'Cartões com revisão marcada para hoje · {lang}',
+  reviewEmptyTitle:'Tudo em dia', reviewEmpty:'Não há cartões para rever em {lang}. Junta palavras nos temas ou volta amanhã.',
+  showTr:'Mostrar tradução', knew:'Acertei', missed:'Errei',
+  reviewDoneTitle:'Revisão concluída', reviewDone:'Acertaste {a} de {b}. Os cartões voltam nos dias certos.', goHome:'Ir para os temas',
+  boxes:'Caixas de revisão', boxLbl:'caixa {n}',
+  boxHint:'Cada acerto passa o cartão para a caixa seguinte. A caixa 1 volta no próprio dia; as caixas 2, 3, 4 e 5, depois de 1, 3, 7 e 14 dias. Um erro devolve o cartão à caixa 1.',
+  weekTitle:'A minha semana', minWeek:'minutos nos últimos 7 dias', wordsWeek:'palavras novas nos últimos 7 dias',
+  perLang:'Palavras na revisão, por língua', goalLine:'objetivo', minPerDay:'Minutos por dia',
+  weekEmpty:'Ainda não há estudo registado. Abre um tema: os minutos contam enquanto estudas.',
+  days:['dom','seg','ter','qua','qui','sex','sáb'],
+  settings:'Definições', save:'Concluído', tabHome:'Início', tabReview:'Revisão', tabWeek:'Semana',
+  /* v3 · Trilha 369 */
+  tabTrail:'Trilha', trailTitle:'Trilha 369 · A1',
+  trailIntro:'Cada tema tem 4 degraus: «Descobrir», «Usar», «Exame do tema» e «Viver». Quem passa no exame ganha uma medalha.',
+  placeCta:'Faz o teste de nível (3 min) para começares no ponto certo.', placeGo:'Fazer o teste', placeLater:'Agora não', placeAgain:'Repetir o teste de nível',
+  placeTitle:'Teste de nível', placeIntro:'10 perguntas que vão ficando mais difíceis. Não conta para a revisão. Se não souberes, toca em «Não sei»: o teste só serve para sugerir onde começar.',
+  placeDoneTitle:'Resultado do teste', placeLevel:'Os teus exercícios vão começar por: {lvl}.',
+  placeSkip:'Já conheces o básico destes temas e podes saltar o «Descobrir»: {list}.', placeNoSkip:'Sugestão: começa pelo «Descobrir» de cada tema.',
+  placeApply:'Aceitar a sugestão', placeIgnore:'Começar do início', dontKnow:'Não sei',
+  medalCount:'{a} de {b} medalhas', freeNote:'Grátis: o teste de nível, 2 temas completos ({list}) e 1 missão.',
+  stepNames:{d:'Descobrir', u:'Usar', x:'Exame do tema', v:'Viver'},
+  stepDesc:{d:'Palavras com imagem e som', u:'Frases e diálogo', x:'10 perguntas · passa com 80 %', v:'Missão na vida real'},
+  st:{done:'Feito', skip:'Saltado (teste de nível)', open:'Disponível', locked:'Bloqueado', paid:'Trilha completa'},
+  paywall:'Desbloqueia a Trilha completa (em breve)', lockedHint:'Termina o degrau anterior para abrires este.',
+  dIntro:'Fica a conhecer as palavras deste tema nos cartões: imagem, pronúncia e tradução. Depois faz um treino de 8 exercícios que se adapta a ti.',
+  uIntro:'Agora as frases do dia a dia. Ouve, lê a tradução e, se houver, vê o diálogo. Depois faz o treino.',
+  xIntro:'10 perguntas mistas, das mais fáceis às mais difíceis. Com 8 certas (80 %) passas e ganhas a medalha.',
+  vNone:'A missão deste tema chega em breve. A medalha já é tua!',
+  seeCards:'Ver os cartões', seeDialog:'Ver o diálogo', startTrain:'Começar o treino', startExam:'Começar o exame', bestScore:'Melhor resultado: {a}/{b}',
+  lvlLabel:'Nível dos exercícios', types:['Escolher a imagem','Escolher a palavra','Montar a frase','Escrever a palavra','Ditado'],
+  upTo:'Mais difícil', downTo:'Mais fácil', noVoice:'Este aparelho não tem voz para esta língua: o ditado fica de fora.',
+  qWrite:'Escreve a palavra', qWriteBlank:'Escreve a palavra que falta', qDict:'Ouve e escreve', qDictBlank:'Ouve e escreve a palavra que falta',
+  typeHere:'Escreve aqui', accentOk:'Certo! Repara na forma correta:',
+  stepPass:'Degrau concluído!', stepPassTxt:'{a} de {b} certas. O degrau seguinte está aberto.',
+  stepFail:'Quase lá', stepFailTxt:'{a} de {b} certas. Para abrir o degrau seguinte são precisas {m}. Tenta outra vez: os exercícios adaptam-se a ti.',
+  examPass:'Passaste no exame!', examPassTxt:'{a} de {b} certas. Ganhaste a medalha e abriste o degrau «Viver».',
+  examFail:'Ainda não foi desta', examFailTxt:'{a} de {b} certas. Precisas de 8 para passar. Revê os cartões e tenta outra vez.',
+  seeMedal:'Ver a medalha', toTrail:'Voltar à trilha', retry:'Tentar outra vez',
+  medalTitle:'Medalha', medalDl:'Descarregar a imagem (PNG)', medalShareHint:'Partilha nas redes ou envia aos amigos.', medalsTitle:'As minhas medalhas', medalExam:'Exame: {a}/{b}',
+  missionsTitle:'Missões na Suíça', missionsIntro:'Usa o que aprendeste na vida real. Marca a missão como feita e, se quiseres, junta uma foto.',
+  misDone:'Missão cumprida', misMark:'Marcar como feita', misUnmark:'Desmarcar', misUse:'Frases para usar',
+  misPhoto:'Juntar uma foto (opcional)', misPhotoChange:'Mudar a foto', misPhotoDel:'Apagar a foto',
+  misPhotoNote:'A foto fica só neste aparelho, em tamanho pequeno. Não é enviada para lado nenhum.', misPhotoErr:'Não foi possível guardar a foto neste aparelho.',
+  misOpenAfter:'Abre depois do exame do tema «{th}».'
+ }
+};
+
+/* ================= Ícones e ilustrações (SVG próprios) ================= */
+var IC = {
+  back:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  next:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  speaker:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  home:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  cards:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="7" y="3" width="13" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7v11a3 3 0 0 0 3 3h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  week:'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-5 3-6 0 2 1 3 2 3-1-3 0-6 1-9z" fill="currentColor"/></svg>',
+  mountain:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z" fill="currentColor"/></svg>',
+  info:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2.5" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
+  check:'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+/* Ícones dos degraus da trilha (emoji, como nos cartões) */
+var STEP_ICON = {d:'👀', u:'💬', x:'🏅', v:'🏔️'};  /* sem bandeiras: no Windows aparecem como letras */
+var ART = {
+  greet:'<svg viewBox="0 0 120 80" aria-hidden="true"><rect class="s-a" x="6" y="8" width="64" height="34" rx="15"/><path class="s-a" d="M20 38 L14 54 L34 40Z"/><text class="s-tx" x="38" y="30" text-anchor="middle">Salut</text><rect class="s-b" x="50" y="34" width="64" height="34" rx="15"/><path class="s-b" d="M98 64 L106 78 L86 66Z"/><text class="s-tx2" x="82" y="56" text-anchor="middle">Hoi</text></svg>',
+  food:'<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse class="s-sh" cx="60" cy="71" rx="50" ry="5"/><rect class="s-b" x="8" y="32" width="58" height="36" rx="18"/><path class="s-line" d="M22 42 l7 16 M36 40 l7 18 M50 42 l7 16"/><path class="s-crust" d="M66 66 C68 34 108 28 114 62 C106 55 100 57 98 64 C94 53 86 53 83 62 C79 57 72 59 66 66Z"/></svg>',
+  shop:'<svg viewBox="0 0 120 80" aria-hidden="true"><circle class="s-c" cx="48" cy="34" r="10"/><path class="s-d" d="M48 24 q4 -8 10 -6 q-4 6 -10 6z"/><rect class="s-a" x="66" y="18" width="16" height="26" rx="3"/><path class="s-b" d="M86 28 l12 -6 l-4 22z"/><path class="s-stroke" d="M8 12 H22 L32 54 H94 L104 26 H27"/><circle class="s-i" cx="40" cy="66" r="6"/><circle class="s-i" cx="86" cy="66" r="6"/></svg>',
+  train:'<svg viewBox="0 0 120 80" aria-hidden="true"><path class="s-rail" d="M4 74 H116"/><rect class="s-red" x="14" y="10" width="92" height="54" rx="15"/><rect class="s-a2" x="24" y="18" width="72" height="22" rx="6"/><rect class="s-s" x="14" y="46" width="92" height="4" opacity=".55"/><circle class="s-b" cx="30" cy="56" r="4.5"/><circle class="s-b" cx="90" cy="56" r="4.5"/><path class="s-rail" d="M32 64 L26 74 M88 64 L94 74"/></svg>',
+  house:'<svg viewBox="0 0 120 80" aria-hidden="true"><path class="s-a2" d="M0 64 L26 30 L44 48 L70 14 L98 50 L120 34 V74 H0Z"/><path class="s-s" d="M70 14 L62 25 L70 22 L78 25Z"/><rect class="s-house" x="36" y="40" width="48" height="34" rx="3"/><path class="s-d" d="M30 43 L60 18 L90 43Z"/><rect class="s-a" x="54" y="56" width="12" height="18" rx="2"/><rect class="s-b" x="41" y="49" width="9" height="9" rx="1.5"/><rect class="s-b" x="70" y="49" width="9" height="9" rx="1.5"/></svg>',
+  health:'<svg viewBox="0 0 120 80" aria-hidden="true"><path class="s-c" d="M60 72 C30 54 18 40 18 27 C18 16 26 8 37 8 C47 8 55 14 60 22 C65 14 73 8 83 8 C94 8 102 16 102 27 C102 40 90 54 60 72Z"/><path class="s-pulse" d="M6 40 H40 L48 27 L58 54 L66 33 L72 40 H114"/></svg>',
+  work:'<svg viewBox="0 0 120 80" aria-hidden="true"><path class="s-stroke" d="M46 24 V15 a4 4 0 0 1 4 -4 H70 a4 4 0 0 1 4 4 V24"/><rect class="s-a" x="14" y="24" width="92" height="50" rx="9"/><rect class="s-s" x="14" y="42" width="92" height="5" opacity=".5"/><rect class="s-b" x="51" y="37" width="18" height="15" rx="3"/></svg>',
+  clock:'<svg viewBox="0 0 120 80" aria-hidden="true"><circle class="s-ring" cx="60" cy="40" r="33"/><text class="s-num" x="60" y="17" text-anchor="middle">12</text><text class="s-num" x="86" y="43" text-anchor="middle">3</text><text class="s-num" x="60" y="69" text-anchor="middle">6</text><text class="s-num" x="34" y="43" text-anchor="middle">9</text><path class="s-hand" d="M60 40 L60 59"/><path class="s-hand" d="M60 40 L74 44"/><circle class="s-b" cx="60" cy="40" r="4"/><rect class="s-c" x="94" y="6" width="22" height="13" rx="4"/><text class="s-tx" x="105" y="16" text-anchor="middle" style="font-size:9px">70</text></svg>'
+};
+
+/* ================= Conteúdo =================
+   W(id, imagem, fr, de, en, traduçãoBR, traduçãoPT(null = igual), notas)
+   fr/de/en = [texto, género (m/f/n/pl ou null), pronúncia aproximada]
+   notas = {língua: [tipo 'ch'|'tip', texto ou [textoBR, textoPT]]} */
+function W(id, img, fr, de, en, br, pt, n){ return {id:id, img:img, fr:fr, de:de, en:en, br:br, pt:(pt==null?br:pt), n:n||null}; }
+
+var THEMES = [
+{id:'greet', tone:'lake', art:'greet', dialog:'neighbour', name:['Cumprimentos','Cumprimentos'],
+ tn:{fr:'Salutations', de:'Begrüssung', en:'Greetings'}, items:[
+ W('g1','☀️',["Bonjour",null,"bõ-JUR"],["Guten Tag",null,"GU-ten TAK"],["Hello",null,"he-LOU"],"Olá / Bom dia",null,
+   {de:['ch',["Em Berna e em Biel se ouve muito «Grüessech» (suíço-alemão de Berna). Em Zurique: «Grüezi». Entre amigos: «Hoi» ou «Sali».","Em Berna e em Biel ouve-se muito «Grüessech» (suíço-alemão de Berna). Em Zurique: «Grüezi». Entre amigos: «Hoi» ou «Sali»."]]}),
+ W('g2','🌙',["Bonsoir",null,"bõ-SUAR"],["Guten Abend",null,"GU-ten A-bent"],["Good evening",null,"gud ÍV-ning"],"Boa noite",null),
+ W('g3','👋',["Au revoir",null,"ô re-VUAR"],["Auf Wiedersehen",null,"auf VI-der-zê-en"],["Goodbye",null,"gud-BAI"],"Tchau / Até logo","Adeus / Até logo",
+   {de:['ch',["Em suíço-alemão se diz «Uf Wiederluege». Entre amigos: «Tschau» ou «Ciao».","Em suíço-alemão diz-se «Uf Wiederluege». Entre amigos: «Tschau» ou «Ciao»."]]}),
+ W('g4','🙏',["Merci",null,"mér-SI"],["Danke",null,"DAN-ke"],["Thank you",null,"THÉNK iu"],"Obrigado / Obrigada",null,
+   {de:['ch',["Na Suíça se diz muito «Merci» também em alemão. «Merci vielmal» = muito obrigado.","Na Suíça diz-se muito «Merci» também em alemão. «Merci vielmal» = muito obrigado."]]}),
+ W('g5','🤲',["S'il vous plaît",null,"sil vu PLÉ"],["Bitte",null,"BI-te"],["Please",null,"PLÍZ"],"Por favor",null),
+ W('g6','🙋',["Excusez-moi",null,"écs-cü-zê-MUÁ"],["Entschuldigung",null,"ent-CHUL-di-gung"],["Excuse me",null,"iks-KIÚZ mi"],"Com licença / Desculpe","Desculpe / Com licença"),
+ W('g7','🗣️',["Comment vous appelez-vous ?",null,"co-MÃ vu-za-plê-VU"],["Wie heissen Sie?",null,"vi HAI-sen zi"],["What's your name?",null,"uóts iór NEIM"],"Como você se chama?","Como se chama?",
+   {de:['ch',["Na Suíça se escreve sem «ß»: heissen (e não heißen), Strasse (e não Straße).","Na Suíça escreve-se sem «ß»: heissen (e não heißen), Strasse (e não Straße)."]]}),
+ W('g8','🪪',["Je m'appelle Ana.",null,"je ma-PÉL a-NA"],["Ich heisse Ana.",null,"ix HAI-se A-na"],["My name is Ana.",null,"mai NEIM iz A-na"],"Eu me chamo Ana.","Chamo-me Ana."),
+ W('g9','🤝',["Enchanté(e) !",null,"ã-chã-TÊ"],["Freut mich!",null,"FRÓIT mix"],["Nice to meet you!",null,"NAIS tu MÍT iu"],"Prazer em conhecer!","Muito prazer!",
+   {fr:['tip',["Uma mulher escreve «enchantée»; a pronúncia é a mesma.","Uma mulher escreve «enchantée»; a pronúncia é igual."]]}),
+ W('g10','😊',["Comment allez-vous ?",null,"co-mã-ta-lê-VU"],["Wie geht es Ihnen?",null,"vi GUÊT es Í-nen"],["How are you?",null,"hau ar IU"],"Como vai?","Como está?")
+]},
+{id:'food', tone:'sun', art:'food', dialog:'bakery', name:['Comida e padaria','Comida e padaria'],
+ tn:{fr:'Nourriture et boulangerie', de:'Essen und Bäckerei', en:'Food and bakery'}, items:[
+ W('f1','🍞',["le pain","m","lö PẼ"],["das Brot","n","das BRÔT"],["bread",null,"BRÉD"],"o pão",null),
+ W('f2','🥐',["le croissant","m","lö cruá-SÃ"],["das Gipfeli","n","das GUIP-fe-li"],["croissant",null,"CRUÁ-sõ"],"o croissant",null,
+   {de:['ch',["«Gipfeli» é a palavra suíça. Na Alemanha se diz «das Croissant» ou «das Hörnchen».","«Gipfeli» é a palavra suíça. Na Alemanha diz-se «das Croissant» ou «das Hörnchen»."]]}),
+ W('f3','☕',["le café","m","lö ca-FÊ"],["der Kaffee","m","dêr KA-fê"],["coffee",null,"CÓ-fi"],"o café",null),
+ W('f4','💧',["l'eau","f","LÔ"],["das Wasser","n","das VA-ser"],["water",null,"UÓ-ter"],"a água",null),
+ W('f5','🧀',["le fromage","m","lö fro-MAJ"],["der Käse","m","dêr KÉ-ze"],["cheese",null,"TCHÍZ"],"o queijo",null),
+ W('f6','🥛',["le lait","m","lö LÉ"],["die Milch","f","di MILX"],["milk",null,"MILK"],"o leite",null),
+ W('f7','🍳',["le petit-déjeuner","m","lö pe-ti dê-jö-NÊ"],["das Frühstück","n","das FRÜ-chtük"],["breakfast",null,"BRÉK-fâst"],"o café da manhã","o pequeno-almoço",
+   {fr:['ch',["Na Suíça francesa se usa tradicionalmente: déjeuner = café da manhã, dîner = almoço, souper = jantar.","Na Suíça francesa usa-se tradicionalmente: déjeuner = pequeno-almoço, dîner = almoço, souper = jantar."]]}),
+ W('f8','🥐🥐',["Je voudrais deux croissants, s'il vous plaît.",null,"je vu-DRÉ dö cruá-SÃ, sil vu PLÉ"],["Ich hätte gern zwei Gipfeli, bitte.",null,"ix HÉ-te guérn tsvai GUIP-fe-li, BI-te"],["I'd like two croissants, please.",null,"aid LAIK tu CRUÁ-sõz, PLÍZ"],"Eu queria dois croissants, por favor.","Queria dois croissants, por favor."),
+ W('f9','🧾',["L'addition, s'il vous plaît.",null,"la-di-SIÕ, sil vu PLÉ"],["Die Rechnung, bitte.",null,"di RÉX-nung, BI-te"],["The bill, please.",null,"dâ BIL, PLÍZ"],"A conta, por favor.",null,
+   {en:['tip',["Em inglês britânico: the bill. Nos EUA se diz «the check».","Em inglês britânico: the bill. Nos EUA diz-se «the check»."]]}),
+ W('f10','🍽️',["Bon appétit !",null,"bo-na-pê-TI"],["Guten Appetit!",null,"GU-ten a-pe-TIT"],["Enjoy your meal!",null,"in-DJÓI iór MÍL"],"Bom apetite!",null,
+   {de:['ch',["Em suíço-alemão se diz «En Guete!».","Em suíço-alemão diz-se «En Guete!»."]]})
+]},
+{id:'shop', tone:'berry', art:'shop', dialog:null, name:['Compras e supermercado','Compras e supermercado'],
+ tn:{fr:'Courses et supermarché', de:'Einkaufen', en:'Shopping'}, items:[
+ W('s1','🛒',["le supermarché","m","lö sü-pér-mar-CHÊ"],["der Supermarkt","m","dêr ZU-per-markt"],["supermarket",null,"SU-per-mar-kit"],"o supermercado",null,
+   {fr:['ch',["As duas grandes redes de supermercados da Suíça são a Migros e a Coop.","As duas grandes cadeias de supermercados da Suíça são a Migros e a Coop."]],
+    de:['ch',["As duas grandes redes de supermercados da Suíça são a Migros e a Coop.","As duas grandes cadeias de supermercados da Suíça são a Migros e a Coop."]]}),
+ W('s2','🛍️',["le sac","m","lö SAC"],["die Tragtasche","f","di TRAK-ta-che"],["bag",null,"BÉG"],"a sacola","o saco",
+   {fr:['ch',["Na Suíça francesa, a sacola de compras também é chamada de «un cornet».","Na Suíça francesa, o saco das compras também se chama «un cornet»."]],
+    de:['ch',["Na Suíça se diz muito «Tragtasche»; no dia a dia também «Sack» ou «Säckli». Na Alemanha é mais comum «die Tüte».","Na Suíça diz-se muito «Tragtasche»; no dia a dia também «Sack» ou «Säckli». Na Alemanha é mais comum «die Tüte»."]]}),
+ W('s3','🏷️',["Ça coûte combien ?",null,"sa CUT cõ-BIẼ"],["Wie viel kostet das?",null,"vi FIL KÓS-tet das"],["How much is it?",null,"hau MÂTCH iz it"],"Quanto custa?",null),
+ W('s4','💳',["Je peux payer par carte ?",null,"je PÖ pê-IÊ par CART"],["Kann ich mit Karte zahlen?",null,"kan ix mit KAR-te TSA-len"],["Can I pay by card?",null,"kén ai PEI bai CÁRD"],"Posso pagar com cartão?",null),
+ W('s5','💸',["cher / chère",null,"CHÉR"],["teuer",null,"TÓI-er"],["expensive",null,"iks-PÉN-siv"],"caro / cara",null),
+ W('s6','📃',["le ticket de caisse","m","lö ti-KÉ de KÉS"],["die Quittung","f","di KVI-tung"],["receipt",null,"ri-SÍT"],"o recibo","o talão",
+   {fr:['ch',["Na Suíça também se diz «la quittance».","Na Suíça também se diz «la quittance»."]]}),
+ W('s7','🍎',["la pomme","f","la PÓM"],["der Apfel","m","dêr AP-fel"],["apple",null,"É-pol"],"a maçã",null),
+ W('s8','🥚',["les œufs","pl","lê-ZÖ"],["die Eier","pl","di AI-er"],["eggs",null,"ÉGZ"],"os ovos",null),
+ W('s9','🥕',["la carotte","f","la ca-RÓT"],["die Karotte","f","di ka-RÓ-te"],["carrot",null,"KÉ-rot"],"a cenoura",null,
+   {de:['ch',["Em suíço-alemão se diz «Rüebli».","Em suíço-alemão diz-se «Rüebli»."]]}),
+ W('s10','🔎',["Où est le lait ?",null,"u É lö LÉ"],["Wo ist die Milch?",null,"vô ist di MILX"],["Where is the milk?",null,"uér iz dâ MILK"],"Onde fica o leite?","Onde está o leite?")
+]},
+{id:'transport', tone:'rail', art:'train', dialog:'ticket', name:['Transportes','Transportes'],
+ tn:{fr:'Transports', de:'Unterwegs', en:'Getting around'}, items:[
+ W('t1','🚆',["le train","m","lö TRẼ"],["der Zug","m","dêr TSUK"],["train",null,"TREIN"],"o trem","o comboio",
+   {fr:['ch',["A principal companhia de trens suíça é a CFF (em francês) = SBB (em alemão) = FFS (em italiano). Na região de Berna e Biel também circulam trens da BLS.","A principal companhia ferroviária suíça é a CFF (em francês) = SBB (em alemão) = FFS (em italiano). Na região de Berna e Biel também circulam comboios da BLS."]],
+    de:['ch',["A principal companhia de trens suíça é a SBB (em alemão) = CFF (em francês) = FFS (em italiano). Na região de Berna e Biel também circulam trens da BLS.","A principal companhia ferroviária suíça é a SBB (em alemão) = CFF (em francês) = FFS (em italiano). Na região de Berna e Biel também circulam comboios da BLS."]]}),
+ W('t2','🎫',["le billet","m","lö bi-IÉ"],["das Billett","n","das BI-let"],["ticket",null,"TI-kit"],"a passagem","o bilhete",
+   {de:['ch',["«Billett» é a palavra suíça. Na Alemanha se diz «die Fahrkarte».","«Billett» é a palavra suíça. Na Alemanha diz-se «die Fahrkarte»."]]}),
+ W('t3','🛤️',["la voie","f","la VUÁ"],["das Gleis","n","das GLAIS"],["platform",null,"PLÉT-fórm"],"a plataforma","a linha",
+   {fr:['ch',"Nos painéis das estações suíças: «Voie 3» = «Gleis 3»."], de:['ch',"Nos painéis das estações suíças: «Gleis 3» = «Voie 3»."]}),
+ W('t4','🚌',["le bus","m","lö BÜS"],["der Bus","m","dêr BUS"],["bus",null,"BÂS"],"o ônibus","o autocarro"),
+ W('t5','🚲',["le vélo","m","lö vê-LÔ"],["das Velo","n","das VÊ-lo"],["bike",null,"BAIK"],"a bicicleta",null,
+   {de:['ch',["«Velo» é a palavra suíça. Na Alemanha se diz «das Fahrrad».","«Velo» é a palavra suíça. Na Alemanha diz-se «das Fahrrad»."]]}),
+ W('t6','🚉',["la gare","f","la GAR"],["der Bahnhof","m","dêr BAN-hôf"],["station",null,"STEI-chân"],"a estação",null),
+ W('t7','🎟️',["Un billet pour Berne, s'il vous plaît.",null,"ẽ bi-IÉ pur BÉRN, sil vu PLÉ"],["Ein Billett nach Bern, bitte.",null,"ain BI-let narr BÉRN, BI-te"],["A ticket to Bern, please.",null,"â TI-kit tu BÉRN, PLÍZ"],"Uma passagem para Berna, por favor.","Um bilhete para Berna, por favor."),
+ W('t8','🔁',["aller-retour",null,"a-LÊ re-TUR"],["hin und zurück",null,"hin unt tsu-RÜK"],["return",null,"ri-TÂRN"],"ida e volta",null,
+   {de:['ch',["Na Suíça muitas vezes se pergunta «Einfach oder retour?» (só ida ou ida e volta?).","Na Suíça pergunta-se muitas vezes «Einfach oder retour?» (só ida ou ida e volta?)."]],
+    en:['tip',"Em inglês britânico: single (só ida) e return (ida e volta). Nos EUA: one-way e round trip."]}),
+ W('t9','#½',["le demi-tarif","m","lö de-mi ta-RIF"],["das Halbtax","n","das HALP-taks"],["Half Fare Travelcard",null,"HÁF-fér TRÉ-vel-card"],"o cartão de meia-tarifa","o cartão de meia-tarifa",
+   {fr:['ch',["Assinatura anual dos transportes públicos suíços: com ela, a maioria das passagens custa metade do preço.","Cartão anual dos transportes públicos suíços: com ele, a maioria dos bilhetes custa metade do preço."]],
+    de:['ch',["Assinatura anual dos transportes públicos suíços: com ela, a maioria das passagens custa metade do preço.","Cartão anual dos transportes públicos suíços: com ele, a maioria dos bilhetes custa metade do preço."]],
+    en:['ch',["Na Suíça, esta assinatura anual se chama Halbtax (alemão) ou demi-tarif (francês).","Na Suíça, este cartão anual chama-se Halbtax (alemão) ou demi-tarif (francês)."]]}),
+ W('t10','⏱️',["À quelle heure part le prochain train ?",null,"a kél ÖR PAR lö pro-CHẼ TRẼ"],["Wann fährt der nächste Zug?",null,"van FÉRT dêr NÉX-ste TSUK"],["What time does the next train leave?",null,"uót TAIM dâz dâ NÉKST TREIN LÍV"],"A que horas sai o próximo trem?","A que horas parte o próximo comboio?")
+]},
+{id:'home', tone:'leaf', art:'house', dialog:null, name:['Casa','Casa'],
+ tn:{fr:'Logement', de:'Wohnen', en:'Home'}, items:[
+ W('h1','🏢',["l'appartement","m","la-par-te-MÃ"],["die Wohnung","f","di VÔ-nung"],["flat",null,"FLÉT"],"o apartamento",null,
+   {en:['tip',"Em inglês britânico: flat. Nos EUA: apartment."]}),
+ W('h2','🔑',["la clé","f","la CLÊ"],["der Schlüssel","m","dêr CHLÜ-sel"],["key",null,"KÍ"],"a chave",null),
+ W('h3','🍲',["la cuisine","f","la cüi-ZIN"],["die Küche","f","di KÜ-xe"],["kitchen",null,"KI-tchen"],"a cozinha",null),
+ W('h4','🛁',["la salle de bains","f","la sal de BẼ"],["das Badezimmer","n","das BA-de-tsi-mer"],["bathroom",null,"BÁTH-rum"],"o banheiro","a casa de banho"),
+ W('h5','🛏️',["la chambre","f","la CHÃBR"],["das Schlafzimmer","n","das CHLAF-tsi-mer"],["bedroom",null,"BÉD-rum"],"o quarto",null),
+ W('h6','🧊',["le frigo","m","lö fri-GÔ"],["der Kühlschrank","m","dêr KÜL-chrank"],["fridge",null,"FRIDJ"],"a geladeira","o frigorífico"),
+ W('h7','💰',["le loyer","m","lö luá-IÊ"],["die Miete","f","di MI-te"],["rent",null,"RÉNT"],"o aluguel","a renda"),
+ W('h8','🗑️',["les déchets","pl","lê dê-CHÉ"],["der Abfall","m","dêr AP-fal"],["rubbish",null,"RÂ-bich"],"o lixo",null,
+   {fr:['ch',["Em muitas cidades suíças o lixo vai em sacos oficiais pagos (sacs taxés).","Em muitas localidades suíças o lixo vai em sacos oficiais pagos (sacs taxés)."]],
+    de:['ch',["Em muitas cidades suíças o lixo vai em sacos oficiais pagos (Gebührensäcke).","Em muitas localidades suíças o lixo vai em sacos oficiais pagos (Gebührensäcke)."]],
+    en:['tip',"Em inglês britânico: rubbish. Nos EUA: trash ou garbage."]}),
+ W('h9','🏘️',["le voisin / la voisine",null,"vuá-ZẼ / vuá-ZIN"],["der Nachbar / die Nachbarin",null,"NARR-bar / NARR-ba-rin"],["neighbour",null,"NEI-bâr"],"o vizinho / a vizinha",null),
+ W('h10','🧺',["la machine à laver","f","la ma-CHIN a la-VÊ"],["die Waschmaschine","f","di VACH-ma-chi-ne"],["washing machine",null,"UÓ-ching ma-CHIN"],"a máquina de lavar",null,
+   {fr:['ch',["Em muitos prédios suíços a lavanderia é compartilhada, com dias marcados para cada apartamento (la buanderie).","Em muitos prédios suíços a lavandaria é partilhada, com dias marcados para cada apartamento (la buanderie)."]],
+    de:['ch',["Em muitos prédios suíços a lavanderia é compartilhada, com dias marcados para cada apartamento (die Waschküche).","Em muitos prédios suíços a lavandaria é partilhada, com dias marcados para cada apartamento (die Waschküche)."]]}),
+ W('h11','📍',["J'habite à Bienne.",null,"ja-BIT a BIÉN"],["Ich wohne in Biel.",null,"ix VÔ-ne in BIL"],["I live in Biel.",null,"ai LIV in BIL"],"Eu moro em Biel.","Moro em Biel.",
+   {fr:['ch',"A cidade tem dois nomes oficiais: Biel (alemão) e Bienne (francês)."], de:['ch',"A cidade tem dois nomes oficiais: Biel (alemão) e Bienne (francês)."]}),
+ W('h12','🚻',["Où sont les toilettes ?",null,"u SÕ lê tua-LÉT"],["Wo ist die Toilette?",null,"vô ist di tua-LÉ-te"],["Where is the toilet?",null,"uér iz dâ TÓI-lât"],"Onde fica o banheiro?","Onde é a casa de banho?")
+]},
+{id:'health', tone:'berry', art:'health', dialog:'doctor', name:['Saúde e médico','Saúde e médico'],
+ tn:{fr:'Santé et médecin', de:'Gesundheit', en:'Health'}, items:[
+ W('m1','🩺',["le médecin","m","lö mêd-SẼ"],["der Arzt / die Ärztin",null,"ARTST / ÉRTS-tin"],["doctor",null,"DÓK-târ"],"o médico / a médica",null),
+ W('m2','📅',["le rendez-vous","m","lö rã-dê-VU"],["der Termin","m","dêr tér-MIN"],["appointment",null,"â-PÓINT-ment"],"a consulta (hora marcada)","a consulta (marcação)"),
+ W('m3','💊',["la pharmacie","f","la far-ma-SI"],["die Apotheke","f","di a-po-TÊ-ke"],["pharmacy",null,"FÁR-ma-si"],"a farmácia",null,
+   {en:['tip',"No Reino Unido também se diz «chemist's»."]}),
+ W('m4','🤕',["J'ai mal à la tête.",null,"jê MAL a la TÉT"],["Ich habe Kopfschmerzen.",null,"ix HA-be KÓPF-chmér-tsen"],["I have a headache.",null,"ai hév â HÉ-deik"],"Estou com dor de cabeça.","Dói-me a cabeça."),
+ W('m5','🌡️',["la fièvre","f","la FIÉVR"],["das Fieber","n","das FI-ber"],["fever",null,"FÍ-vâr"],"a febre",null),
+ W('m6','🏥',["l'hôpital","m","lô-pi-TAL"],["das Spital","n","das chpi-TAL"],["hospital",null,"HÓS-pi-tâl"],"o hospital",null,
+   {de:['ch',["«Spital» é a palavra suíça. Na Alemanha se diz «das Krankenhaus».","«Spital» é a palavra suíça. Na Alemanha diz-se «das Krankenhaus»."]]}),
+ W('m7','📞',["Je voudrais prendre rendez-vous.",null,"je vu-DRÉ PRÃDR rã-dê-VU"],["Ich möchte einen Termin vereinbaren.",null,"ix MÖX-te AI-nen tér-MIN fér-AIN-ba-ren"],["I'd like to make an appointment.",null,"aid LAIK tu MEIK ân â-PÓINT-ment"],"Eu gostaria de marcar uma consulta.","Queria marcar uma consulta."),
+ W('m8','🛡️',["l'assurance maladie","f","la-sü-RÃS ma-la-DI"],["die Krankenkasse","f","di KRAN-ken-ka-se"],["health insurance",null,"HÉLTH in-CHÓ-râns"],"o plano de saúde","o seguro de saúde",
+   {fr:['ch',["Na Suíça, quem mora no país é obrigado a ter seguro de saúde básico (LAMal).","Na Suíça, quem vive no país é obrigado a ter seguro de saúde básico (LAMal)."]],
+    de:['ch',["Na Suíça, quem mora no país é obrigado a ter seguro de saúde básico (KVG).","Na Suíça, quem vive no país é obrigado a ter seguro de saúde básico (KVG)."]],
+    en:['ch',["Na Suíça, quem mora no país é obrigado a ter seguro de saúde básico.","Na Suíça, quem vive no país é obrigado a ter seguro de saúde básico."]]}),
+ W('m9','🚑',["les urgences","pl","lê-zür-JÃS"],["der Notfall","m","dêr NÔT-fal"],["emergency",null,"i-MÂR-djen-si"],"o pronto-socorro / a emergência","as urgências",
+   {fr:['ch',"Na Suíça: 144 = ambulância · 112 = número europeu de emergência · 117 = polícia."],
+    de:['ch',"Na Suíça: 144 = ambulância · 112 = número europeu de emergência · 117 = polícia."],
+    en:['ch',"Na Suíça: 144 = ambulância · 112 = número europeu de emergência · 117 = polícia."]}),
+ W('m10','📝',["l'ordonnance","f","lor-do-NÃS"],["das Rezept","n","das re-TSÉPT"],["prescription",null,"pri-SKRIP-chân"],"a receita",null)
+]},
+{id:'work', tone:'lake', art:'work', dialog:null, name:['Trabalho','Trabalho'],
+ tn:{fr:'Travail', de:'Arbeit', en:'Work'}, items:[
+ W('w1','💼',["le travail","m","lö tra-VAI"],["die Arbeit","f","di AR-bait"],["work",null,"UÂRK"],"o trabalho",null),
+ W('w2','👥',["le / la collègue",null,"co-LÉG"],["der Kollege / die Kollegin",null,"ko-LÊ-gue / ko-LÊ-guin"],["colleague",null,"CÓ-lig"],"o / a colega",null),
+ W('w3','👔',["le / la chef",null,"CHÉF"],["der Chef / die Chefin",null,"CHÉF / CHÉ-fin"],["boss",null,"BÓS"],"o chefe / a chefe",null),
+ W('w4','🗓️',["la réunion","f","la rê-ü-NIÕ"],["die Sitzung","f","di ZIT-sung"],["meeting",null,"MÍ-ting"],"a reunião",null),
+ W('w5','💵',["le salaire","m","lö sa-LÉR"],["der Lohn","m","dêr LÔN"],["salary",null,"SÉ-la-ri"],"o salário",null,
+   {fr:['ch',["Na Suíça é comum receber um 13º salário.","Na Suíça é comum receber um 13.º salário."]],
+    de:['ch',["Na Suíça é comum receber um 13º salário.","Na Suíça é comum receber um 13.º salário."]]}),
+ W('w6','🎤',["l'entretien d'embauche","m","lã-tre-TIẼ dã-BÔCH"],["das Vorstellungsgespräch","n","das FÔR-chté-lungs-gue-chpréx"],["job interview",null,"DJÓB ÍN-târ-viu"],"a entrevista de emprego",null),
+ W('w7','⏳',["Je travaille à temps partiel.",null,"je tra-VAI a tã par-SIÉL"],["Ich arbeite Teilzeit.",null,"ix AR-bai-te TAIL-tsait"],["I work part-time.",null,"ai uârk pârt-TAIM"],"Eu trabalho em tempo parcial.","Trabalho a tempo parcial.",
+   {fr:['ch',"Nos anúncios suíços aparece a taxa de ocupação: «taux d'activité 80 %» = 80 % de um horário completo."],
+    de:['ch',"Nos anúncios suíços aparece a taxa de ocupação: «Pensum 80 %» = 80 % de um horário completo."]}),
+ W('w8','💻',["l'ordinateur","m","lor-di-na-TÖR"],["der Computer","m","dêr kom-PIU-ter"],["computer",null,"kâm-PIU-târ"],"o computador",null),
+ W('w9','⏰',["Je commence à huit heures.",null,"je co-MÃS a üi-TÖR"],["Ich fange um acht Uhr an.",null,"ix FAN-e um ARRT ur AN"],["I start at eight o'clock.",null,"ai STÁRT ât EIT â-CLÓK"],"Começo às oito horas.",null),
+ W('w10','📄',["le CV","m","lö sê-VÊ"],["der Lebenslauf","m","dêr LÊ-bens-lauf"],["CV",null,"si-VÍ"],"o currículo","o currículo (CV)",
+   {en:['tip',"Em inglês britânico: CV. Nos EUA: résumé."]})
+]},
+{id:'numbers', tone:'sun', art:'clock', dialog:null, name:['Números e horas','Números e horas'],
+ tn:{fr:'Nombres et heures', de:'Zahlen und Uhrzeit', en:'Numbers and time'}, items:[
+ W('n1','1️⃣',["un",null,"Ẽ"],["eins",null,"AINS"],["one",null,"UÂN"],"um",null),
+ W('n2','2️⃣',["deux",null,"DÖ"],["zwei",null,"TSVAI"],["two",null,"TÚ"],"dois",null),
+ W('n3','3️⃣',["trois",null,"TRUÁ"],["drei",null,"DRAI"],["three",null,"THRÍ"],"três",null),
+ W('n4','🔟',["dix",null,"DIS"],["zehn",null,"TSÊN"],["ten",null,"TÉN"],"dez",null),
+ W('n5','#70',["septante",null,"sép-TÃT"],["siebzig",null,"ZIP-tsix"],["seventy",null,"SÉ-vân-ti"],"setenta",null,
+   {fr:['ch',["Na Suíça (e na Bélgica) se diz «septante» (70) e «nonante» (90). Na França: soixante-dix e quatre-vingt-dix.","Na Suíça (e na Bélgica) diz-se «septante» (70) e «nonante» (90). Em França: soixante-dix e quatre-vingt-dix."]]}),
+ W('n6','#80',["quatre-vingts",null,"ca-tre-VẼ"],["achtzig",null,"ARRT-tsix"],["eighty",null,"ÊI-ti"],"oitenta",null,
+   {fr:['ch',["Em alguns cantões (Vaud, Valais, Fribourg) se diz «huitante». Em outros se diz «quatre-vingts», como na França.","Em alguns cantões (Vaud, Valais, Fribourg) diz-se «huitante». Noutros diz-se «quatre-vingts», como em França."]]}),
+ W('n7','#90',["nonante",null,"no-NÃT"],["neunzig",null,"NÓIN-tsix"],["ninety",null,"NÁIN-ti"],"noventa",null,
+   {fr:['ch',["«Nonante» é o uso suíço. Na França se diz «quatre-vingt-dix».","«Nonante» é o uso suíço. Em França diz-se «quatre-vingt-dix»."]]}),
+ W('n8','🕐',["Quelle heure est-il ?",null,"kél ÖR é-TIL"],["Wie spät ist es?",null,"vi CHPÉT ist es"],["What time is it?",null,"uót TAIM iz it"],"Que horas são?",null),
+ W('n9','🕞',["Il est trois heures et demie.",null,"il É truá-ZÖR ê de-MI"],["Es ist halb vier.",null,"es ist HALP FIR"],["It's half past three.",null,"its HÁF past THRÍ"],"São três e meia.",null,
+   {de:['tip',"Atenção: «halb vier» = 3h30 (meia hora antes das quatro), e não 4h30."]}),
+ W('n10','📆',["demain",null,"de-MẼ"],["morgen",null,"MÓR-guen"],["tomorrow",null,"tu-MÓ-rou"],"amanhã",null)
+]}
+];
+
+/* Diálogos: cada linha tem o texto nas 3 línguas e a tradução br/pt. */
+var DIALOGS = {
+ neighbour:{ title:['Conhecer a vizinha','Conhecer a vizinha'],
+  roles:{A:'Ana', B:'Marc'},
+  notes:{de:['ch',["Em Biel, entre vizinhos, você vai ouvir muito «Grüessech», o cumprimento de Berna.","Em Biel, entre vizinhos, vais ouvir muito «Grüessech», o cumprimento de Berna."]],
+         fr:['tip',["Com vizinhos se usa «vous» (formal) até eles proporem «tu».","Com vizinhos usa-se «vous» (formal) até eles proporem «tu»."]]},
+  lines:[
+   {s:'A', fr:"Bonjour ! Je suis votre nouvelle voisine.", de:"Guten Tag! Ich bin Ihre neue Nachbarin.", en:"Hello! I'm your new neighbour.", br:"Olá! Sou sua nova vizinha.", pt:"Olá! Sou a sua nova vizinha."},
+   {s:'B', fr:"Bonjour ! Enchanté. Je m'appelle Marc.", de:"Guten Tag! Freut mich. Ich heisse Marc.", en:"Hello! Nice to meet you. My name is Marc.", br:"Olá! Prazer. Eu me chamo Marc.", pt:"Olá! Muito prazer. Chamo-me Marc."},
+   {s:'A', fr:"Je m'appelle Ana. J'habite au deuxième étage.", de:"Ich heisse Ana. Ich wohne im zweiten Stock.", en:"My name is Ana. I live on the second floor.", br:"Eu me chamo Ana. Moro no segundo andar.", pt:"Chamo-me Ana. Moro no segundo andar."},
+   {s:'B', fr:"Bienvenue ! Si vous avez besoin de quelque chose, n'hésitez pas.", de:"Willkommen! Wenn Sie etwas brauchen, fragen Sie einfach.", en:"Welcome! If you need anything, just ask me.", br:"Bem-vinda! Se precisar de alguma coisa, é só me pedir.", pt:"Bem-vinda! Se precisar de alguma coisa, é só pedir."},
+   {s:'A', fr:"Merci beaucoup ! Bonne journée !", de:"Vielen Dank! Einen schönen Tag noch!", en:"Thank you very much! Have a nice day!", br:"Muito obrigada! Tenha um bom dia!", pt:"Muito obrigada! Tenha um bom dia!"},
+   {s:'B', fr:"À vous aussi. Au revoir !", de:"Danke, gleichfalls. Auf Wiedersehen!", en:"You too. Goodbye!", br:"Para você também. Tchau!", pt:"Igualmente. Adeus!"}
+  ]},
+ bakery:{ title:['Na padaria em Biel','Na padaria em Biel'],
+  roles:{A:['Vendedora','Empregada'], B:['Cliente','Cliente']},
+  notes:{de:['ch',["Biel/Bienne é bilíngue. Na padaria, provavelmente você vai ouvir «Grüessech» e «Merci vielmal».","Biel/Bienne é bilingue. Na padaria, o mais provável é ouvires «Grüessech» e «Merci vielmal»."]],
+         fr:['ch',["Biel/Bienne é bilíngue: muitas lojas atendem em francês e em alemão.","Biel/Bienne é bilingue: muitas lojas atendem em francês e em alemão."]]},
+  lines:[
+   {s:'A', fr:"Bonjour, Madame, qu'est-ce que je vous sers ?", de:"Guten Tag, was darf es sein?", en:"Good morning, what can I get you?", br:"Bom dia! O que a senhora deseja?", pt:"Bom dia! O que deseja?"},
+   {s:'B', fr:"Bonjour ! Je voudrais un pain et deux croissants, s'il vous plaît.", de:"Guten Tag! Ich hätte gern ein Brot und zwei Gipfeli, bitte.", en:"Good morning! I'd like a loaf of bread and two croissants, please.", br:"Bom dia! Eu queria um pão e dois croissants, por favor.", pt:"Bom dia! Queria um pão e dois croissants, por favor."},
+   {s:'A', fr:"Avec ceci ?", de:"Sonst noch etwas?", en:"Anything else?", br:"Mais alguma coisa?", pt:"Mais alguma coisa?"},
+   {s:'B', fr:"Non, c'est tout, merci. Ça fait combien ?", de:"Nein, das ist alles, danke. Was macht das?", en:"No, that's all, thanks. How much is that?", br:"Não, é só isso, obrigada. Quanto fica?", pt:"Não, é tudo, obrigada. Quanto é?"},
+   {s:'A', fr:"Ça fait sept francs cinquante.", de:"Das macht sieben Franken fünfzig.", en:"That's seven francs fifty.", br:"Fica sete francos e cinquenta.", pt:"São sete francos e cinquenta."},
+   {s:'B', fr:"Je peux payer par carte ?", de:"Kann ich mit Karte zahlen?", en:"Can I pay by card?", br:"Posso pagar com cartão?", pt:"Posso pagar com cartão?"},
+   {s:'A', fr:"Bien sûr. Merci et bonne journée !", de:"Natürlich. Danke und einen schönen Tag!", en:"Of course. Thank you, and have a nice day!", br:"Claro. Obrigada e tenha um bom dia!", pt:"Claro. Obrigada e bom dia!"},
+   {s:'B', fr:"Merci, à vous aussi !", de:"Danke, gleichfalls!", en:"Thanks, you too!", br:"Obrigada, para você também!", pt:"Obrigada, igualmente!"}
+  ]},
+ ticket:{ title:['Comprar passagem na estação (CFF/SBB)','Comprar bilhete na estação (CFF/SBB)'],
+  roles:{A:['Atendente','Funcionário'], B:['Cliente','Cliente']},
+  notes:{de:['ch',["O «retour» (ida e volta) é bem suíço. Na Alemanha se diz «hin und zurück».","O «retour» (ida e volta) é bem suíço. Na Alemanha diz-se «hin und zurück»."]],
+         fr:['ch',"Nos painéis das estações suíças lê-se «Voie» seguido do número."],
+         en:['tip',"Em inglês britânico: single (só ida) e return (ida e volta)."]},
+  lines:[
+   {s:'B', fr:"Bonjour, un billet pour Berne, s'il vous plaît.", de:"Guten Tag, ein Billett nach Bern, bitte.", en:"Hello, a ticket to Bern, please.", br:"Olá, uma passagem para Berna, por favor.", pt:"Olá, um bilhete para Berna, por favor."},
+   {s:'A', fr:"Aller simple ou aller-retour ?", de:"Einfach oder retour?", en:"Single or return?", br:"Só ida ou ida e volta?", pt:"Só ida ou ida e volta?"},
+   {s:'B', fr:"Aller-retour, s'il vous plaît. J'ai le demi-tarif.", de:"Retour, bitte. Ich habe das Halbtax.", en:"Return, please. I've got a Half Fare Travelcard.", br:"Ida e volta, por favor. Tenho o cartão de meia-tarifa.", pt:"Ida e volta, por favor. Tenho o cartão de meia-tarifa."},
+   {s:'A', fr:"En première ou en deuxième classe ?", de:"Erste oder zweite Klasse?", en:"First or second class?", br:"Primeira ou segunda classe?", pt:"Primeira ou segunda classe?"},
+   {s:'B', fr:"En deuxième. De quelle voie part le train ?", de:"Zweite. Auf welchem Gleis fährt der Zug ab?", en:"Second. Which platform does the train leave from?", br:"Segunda. De qual plataforma sai o trem?", pt:"Segunda. De que linha parte o comboio?"},
+   {s:'A', fr:"Voie 4, à 10 h 15.", de:"Auf Gleis 4, um 10.15 Uhr.", en:"Platform 4, at 10:15.", br:"Plataforma 4, às 10h15.", pt:"Linha 4, às 10h15."},
+   {s:'B', fr:"Merci beaucoup !", de:"Vielen Dank!", en:"Thank you very much!", br:"Muito obrigada!", pt:"Muito obrigada!"},
+   {s:'A', fr:"Bon voyage !", de:"Gute Reise!", en:"Have a good trip!", br:"Boa viagem!", pt:"Boa viagem!"}
+  ]},
+ doctor:{ title:['Marcar consulta no médico','Marcar consulta no médico'],
+  roles:{A:['Recepcionista','Rececionista'], B:['Paciente','Paciente']},
+  notes:{fr:['ch',["Emergência na Suíça: 144 = ambulância · 112 = número europeu de emergência.","Urgência na Suíça: 144 = ambulância · 112 = número europeu de emergência."]],
+         de:['ch',["Emergência na Suíça: 144 = ambulância · 112 = número europeu de emergência.","Urgência na Suíça: 144 = ambulância · 112 = número europeu de emergência."]],
+         en:['ch',["Emergência na Suíça: 144 = ambulância · 112 = número europeu de emergência.","Urgência na Suíça: 144 = ambulância · 112 = número europeu de emergência."]]},
+  lines:[
+   {s:'A', fr:"Cabinet du docteur Meier, bonjour.", de:"Praxis Dr. Meier, guten Tag.", en:"Dr Meier's practice, good morning.", br:"Consultório do Dr. Meier, bom dia.", pt:"Consultório do Dr. Meier, bom dia."},
+   {s:'B', fr:"Bonjour, je voudrais prendre rendez-vous, s'il vous plaît.", de:"Guten Tag, ich möchte gern einen Termin vereinbaren.", en:"Good morning, I'd like to make an appointment, please.", br:"Bom dia, eu gostaria de marcar uma consulta, por favor.", pt:"Bom dia, queria marcar uma consulta, por favor."},
+   {s:'A', fr:"Qu'est-ce qui ne va pas ?", de:"Was fehlt Ihnen?", en:"What seems to be the problem?", br:"Qual é o problema?", pt:"O que é que se passa?"},
+   {s:'B', fr:"J'ai de la fièvre et mal à la gorge depuis deux jours.", de:"Ich habe seit zwei Tagen Fieber und Halsschmerzen.", en:"I've had a fever and a sore throat for two days.", br:"Estou com febre e dor de garganta há dois dias.", pt:"Tenho febre e dores de garganta há dois dias."},
+   {s:'A', fr:"Vous pouvez venir demain à 9 heures ?", de:"Können Sie morgen um 9 Uhr kommen?", en:"Can you come tomorrow at 9 o'clock?", br:"A senhora pode vir amanhã às 9 horas?", pt:"Pode vir amanhã às 9 horas?"},
+   {s:'B', fr:"Oui, c'est parfait.", de:"Ja, das passt gut.", en:"Yes, that's perfect.", br:"Sim, está ótimo.", pt:"Sim, está ótimo."},
+   {s:'A', fr:"Votre nom et votre date de naissance, s'il vous plaît ?", de:"Ihr Name und Ihr Geburtsdatum, bitte?", en:"Your name and date of birth, please?", br:"Seu nome e data de nascimento, por favor?", pt:"O seu nome e data de nascimento, por favor?"},
+   {s:'B', fr:"Ana Silva, le 12 mars 1990.", de:"Ana Silva, 12. März 1990.", en:"Ana Silva, 12 March 1990.", br:"Ana Silva, 12 de março de 1990.", pt:"Ana Silva, 12 de março de 1990."},
+   {s:'A', fr:"Merci. À demain !", de:"Danke. Bis morgen!", en:"Thank you. See you tomorrow!", br:"Obrigada. Até amanhã!", pt:"Obrigada. Até amanhã!"}
+  ]}
+};
+
+var ITEMS = {};
+THEMES.forEach(function(th){ th.items.forEach(function(it){ it.theme = th.id; ITEMS[it.id] = it; }); });
+
+/* ================= Estado (localStorage sempre em try/catch) ================= */
+/* v3: chave nova. Na primeira abertura copia TUDO o que estiver na chave antiga (v1), sem a apagar,
+   e junta-lhe a trilha. A app antiga continua a funcionar com os dados dela. */
+var KEY = 'linguas369.v3', KEY_OLD = 'linguas369.v1', KEY_FOTOS = 'linguas369.v3.fotos';
+var INTERVALS = [0, 1, 3, 7, 14];
+function defaults(){ return {native:'pt-BR', target:'fr', goal:10, welcomed:false, leitner:{fr:{}, de:{}, en:{}}, days:{}, ver:3, trail:{}}; }
+function load(){
+  var s = defaults();
+  try {
+    var raw = window.localStorage.getItem(KEY), migrated = false;
+    if (!raw) { raw = window.localStorage.getItem(KEY_OLD); migrated = !!raw; }
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        Object.keys(o).forEach(function(k){ s[k] = o[k]; });
+        if (!s.leitner || typeof s.leitner !== 'object') s.leitner = {fr:{}, de:{}, en:{}};
+        if (!s.days || typeof s.days !== 'object') s.days = {};
+        if (!s.trail || typeof s.trail !== 'object') s.trail = {};
+        if (migrated) s.migratedFrom = KEY_OLD;
+        s.ver = 3;
+      }
+    }
+  } catch (e) {}
+  if (!UI[s.native]) s.native = 'pt-BR';
+  if (!TARGETS.some(function(x){ return x.code === s.target && x.ready; })) s.target = 'fr';
+  if ([5,10,15].indexOf(s.goal) < 0) s.goal = 10;
+  TARGETS.forEach(function(x){ if (x.ready && !s.leitner[x.code]) s.leitner[x.code] = {}; });
+  return s;
+}
+function save(){
+  try {
+    var keys = Object.keys(S.days).sort();
+    while (keys.length > 70) { delete S.days[keys.shift()]; }
+    window.localStorage.setItem(KEY, JSON.stringify(S));
+  } catch (e) {}
+}
+var S = load();
+
+/* ================= Datas ================= */
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function keyOf(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function today(){ return keyOf(new Date()); }
+function addDays(key, n){ var p = key.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return keyOf(d); }
+function dayRec(k){ k = k || today(); if (!S.days[k]) S.days[k] = {sec:0, acts:0, words:{}}; if (!S.days[k].words) S.days[k].words = {}; return S.days[k]; }
+function act(){ dayRec().acts++; }
+function activeDay(k){ var r = S.days[k]; return !!(r && (r.acts > 0 || r.sec >= 60)); }
+function calcStreak(){
+  var k = today(); if (!activeDay(k)) k = addDays(k, -1);
+  var n = 0; while (activeDay(k)) { n++; k = addDays(k, -1); }
+  return n;
+}
+
+/* ================= Revisão espaçada (Leitner, 5 caixas, por língua) ================= */
+function grade(lang, id, ok){
+  var box = S.leitner[lang] || (S.leitner[lang] = {});
+  var c = box[id], fresh = false;
+  if (!c) {
+    fresh = true; c = box[id] = {b: ok ? 2 : 1, due: today()};
+    var r = dayRec(); r.words[lang] = (r.words[lang] || 0) + 1;
+  } else {
+    c.b = ok ? Math.min(5, c.b + 1) : 1;
+  }
+  c.due = addDays(today(), INTERVALS[c.b - 1]);
+  c.last = today();
+  return fresh;
+}
+function learn(id){
+  var box = S.leitner[S.target];
+  if (box[id]) return;
+  box[id] = {b:1, due:today()};
+  var r = dayRec(); r.words[S.target] = (r.words[S.target] || 0) + 1;
+  act(); save();
+}
+function dueItems(){
+  var box = S.leitner[S.target] || {}, t0 = today(), out = [];
+  Object.keys(box).forEach(function(id){ if (ITEMS[id] && box[id].due <= t0) out.push(ITEMS[id]); });
+  out.sort(function(a, b){ return box[a.id].b - box[b.id].b; });
+  return out;
+}
+
+/* ================= Ajudantes ================= */
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function L(){ return UI[S.native] || UI['pt-BR']; }
+function t(k, vars){
+  var s = L()[k]; if (s === undefined) s = UI['pt-BR'][k]; if (s === undefined) return k;
+  if (typeof s === 'string' && vars) s = s.replace(/\{(\w+)\}/g, function(m, v){ return vars[v] !== undefined ? vars[v] : m; });
+  return s;
+}
+function vr(x){ if (x == null) return ''; if (Array.isArray(x)) return S.native === 'pt-PT' ? x[1] : x[0]; return x; }
+function gloss(it){
+  if (S.native === 'pt-BR') return it.br;
+  if (S.native === 'pt-PT') return it.pt;
+  var k = S.native.slice(0, 2); return it[k] ? it[k][0] : it.br;
+}
+function lineGloss(ln){ if (S.native === 'pt-PT') return ln.pt; if (S.native === 'pt-BR') return ln.br; var k = S.native.slice(0, 2); return ln[k] || ln.br; }
+function tw(it){ var a = it[S.target]; return {w:a[0], g:a[1], p:a[2]}; }
+function langName(c){ return t('langs')[c] || c; }
+function nativeLabel(){ var n = NATIVES.filter(function(x){ return x.code === S.native; })[0]; return n ? n.label : S.native; }
+function shuffle(a){ for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = a[i]; a[i] = a[j]; a[j] = tmp; } return a; }
+function themeById(id){ return THEMES.filter(function(x){ return x.id === id; })[0]; }
+function tokens(s){
+  var raw = s.split(/\s+/).filter(Boolean), out = [];
+  raw.forEach(function(r){ if (/^[?!:;.,»]+$/.test(r) && out.length) out[out.length - 1] += ' ' + r; else out.push(r); });
+  return out;
+}
+function core(tok){ return tok.replace(/^[«(¿¡]+/, '').replace(/[\s?!:;.,»)]+$/, ''); }
+function isPhrase(it){ var w = tw(it).w; return tokens(w).length >= 3 && /[.?!]$/.test(w); }
+function imgHTML(img, label){
+  if (img.charAt(0) === '#') return '<span class="numtile" role="img" aria-label="' + esc(label || img.slice(1)) + '">' + esc(img.slice(1)) + '</span>';
+  return '<span class="emo" role="img" aria-label="' + esc(label || '') + '">' + img + '</span>';
+}
+function wordHTML(w){
+  var m = w.g ? w.w.match(/^(le |la |les |l'|der |die |das )(.*)$/i) : null;
+  if (m) return '<span class="art g-' + w.g + '">' + esc(m[1].trim()) + '</span>' + (m[1].slice(-1) === "'" ? '' : ' ') + esc(m[2]);
+  return esc(w.w);
+}
+function noteHTML(n){
+  if (!n) return '';
+  var ch = n[0] === 'ch';
+  return '<div class="note ' + (ch ? 'ch' : 'tip') + '">' + (ch ? IC.mountain : IC.info) + '<div><b>' + esc(ch ? t('swiss') : t('tip')) + '</b>' + esc(vr(n[1])) + '</div></div>';
+}
+
+/* ================= Voz (speechSynthesis) ================= */
+var VOICES = [];
+function hasTTS(){ return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined'; }
+function refreshVoices(){ if (!hasTTS()) return; try { VOICES = window.speechSynthesis.getVoices() || []; } catch (e) { VOICES = []; } }
+function voiceFor(lang){
+  var tg = TARGETS.filter(function(x){ return x.code === lang; })[0];
+  if (!tg || !VOICES.length) return null;
+  for (var i = 0; i < tg.tts.length; i++) {
+    var p = tg.tts[i].toLowerCase(), v = null;
+    for (var j = 0; j < VOICES.length; j++) {
+      var vl = String(VOICES[j].lang || '').replace('_', '-').toLowerCase();
+      if (vl === p || (p.length === 2 && vl.indexOf(p + '-') === 0) || (p.length === 2 && vl === p)) { v = VOICES[j]; break; }
+    }
+    if (v) return v;
+  }
+  return null;
+}
+function canSpeak(){ return !!voiceFor(S.target); }
+function speak(text, slow){
+  var v = voiceFor(S.target); if (!v) return;
+  try {
+    window.speechSynthesis.cancel();
+    var u = new window.SpeechSynthesisUtterance(text);
+    u.voice = v; u.lang = v.lang; u.rate = slow ? 0.6 : 0.92;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+var SAY = [];
+function sayBtns(text){
+  if (!canSpeak()) return '';
+  var i = SAY.push(text) - 1;
+  return '<div class="say"><button class="btn btn-soft sm" data-act="say" data-i="' + i + '">' + IC.speaker + esc(t('listen')) + '</button>' +
+         '<button class="btn btn-ghost sm" data-act="say-slow" data-i="' + i + '">' + esc(t('slow')) + '</button></div>';
+}
+function sayIcon(text){
+  if (!canSpeak()) return '';
+  var i = SAY.push(text) - 1;
+  return '<button class="iconbtn" data-act="say" data-i="' + i + '" aria-label="' + esc(t('listen')) + '">' + IC.speaker + '</button>';
+}
+
+/* ================= Estado de navegação ================= */
+var V = {screen:'home', theme:null, tab:'cards', idx:0, anim:false, dlgHide:{}, dlgAll:false, quiz:null, review:null,
+         step:null, run:null, mission:null, back:'home'};
+var TRAIL_SCREENS = ['theme', 'step', 'run', 'medal', 'mission'];
+var $app = document.getElementById('app');
+
+function go(screen, extra){
+  V.screen = screen;
+  if (extra) Object.keys(extra).forEach(function(k){ V[k] = extra[k]; });
+  if (screen === 'review') V.review = null;
+  render();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+/* ================= Ecrãs ================= */
+function ringSVG(p, size, stroke){
+  var r = (size - stroke) / 2, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, p)));
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true">' +
+    '<circle class="ring-track" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" style="stroke-width:' + stroke + '"/>' +
+    '<circle class="ring-bar" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" style="stroke-width:' + stroke + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '"/></svg>';
+}
+function planControls(){
+  var h = '<div class="group"><span class="lbl">' + esc(t('nativeL')) + '</span><div class="chips">';
+  NATIVES.forEach(function(n){
+    if (n.ready) h += '<button class="chip" data-act="set-native" data-v="' + n.code + '" aria-pressed="' + (S.native === n.code) + '">' + esc(n.label) + '</button>';
+    else h += '<button class="chip" disabled>' + esc(n.label) + '<small>' + esc(t('soon')) + '</small></button>';
+  });
+  h += '</div></div><div class="group"><span class="lbl">' + esc(t('targetL')) + '</span><div class="chips">';
+  TARGETS.forEach(function(x){
+    if (x.ready) h += '<button class="chip" data-act="set-target" data-v="' + x.code + '" aria-pressed="' + (S.target === x.code) + '">' + esc(langName(x.code)) + '</button>';
+    else h += '<button class="chip" disabled>' + esc(langName(x.code)) + '<small>' + esc(t('soon')) + '</small></button>';
+  });
+  h += '</div></div><div class="group"><span class="lbl">' + esc(t('goalL')) + '</span><div class="chips">';
+  [5, 10, 15].forEach(function(g){ h += '<button class="chip" data-act="set-goal" data-v="' + g + '" aria-pressed="' + (S.goal === g) + '">' + g + ' ' + esc(t('min')) + '</button>'; });
+  return h + '</div></div>';
+}
+
+function renderHome(){
+  var rec = S.days[today()], mins = Math.floor(((rec && rec.sec) || 0) / 60), p = mins / S.goal, done = mins >= S.goal;
+  var streak = calcStreak(), due = dueItems().length, h = '<div class="stack">';
+  if (!S.welcomed) {
+    h += '<section class="panel welcome"><h2>' + esc(t('welcomeTitle')) + '</h2><p>' + esc(t('welcomeText')) + '</p>' + planControls() +
+         '<button class="btn btn-primary wide" data-act="welcome-ok" style="margin-top:16px">' + esc(t('welcomeOk')) + '</button></section>';
+  }
+  h += '<section class="panel"><div class="today"><div class="ring' + (done ? ' done' : '') + '">' + ringSVG(p, 92, 9) +
+       '<div class="num"><div>' + mins + '<small>/ ' + S.goal + ' ' + esc(t('min')) + '</small></div></div></div>' +
+       '<div class="today-txt"><p class="eyebrow">' + esc(t('todayTitle')) + ' · ' + esc(langName(S.target)) + '</p><h2>' +
+       esc(streak === 0 ? t('streak0') : streak === 1 ? t('streak1') : t('streakN', {n:streak})) + '</h2><p>' +
+       esc(done ? t('goalDone') : t('goalLeft', {n:Math.max(1, S.goal - mins)})) + '</p></div></div>' +
+       '<div class="rev-cta"><p>' + esc(due === 0 ? t('reviewNone') : due === 1 ? t('reviewCta1') : t('reviewCtaN', {n:due})) + '</p>' +
+       (due ? '<button class="btn btn-primary sm" data-act="review">' + esc(t('reviewGo')) + '</button>' : '') + '</div></section>';
+  /* v3: Trilha 369 */
+  var tr = TR(), medals = THEMES.filter(function(x){ return thState(x.id).medal; });
+  h += '<section class="panel trail-panel" id="trail-panel"><p class="eyebrow">' + esc(langName(S.target)) + '</p><h2>' + esc(t('trailTitle')) + '</h2>';
+  if (!tr.place && !tr.placeLater) {
+    h += '<p>' + esc(t('placeCta')) + '</p><div class="row"><button class="btn btn-primary" data-act="place-start">' + esc(t('placeGo')) + '</button>' +
+         '<button class="btn btn-ghost" data-act="place-later">' + esc(t('placeLater')) + '</button></div>';
+  } else {
+    h += '<p>' + esc(t('trailIntro')) + '</p><p><b>' + esc(t('medalCount', {a:medals.length, b:THEMES.length})) + '</b></p>';
+    if (medals.length) h += '<div class="medals">' + medals.map(function(x){ return '<button class="mchip" data-act="open-medal" data-id="' + x.id + '">🏅 ' + esc(vr(x.name)) + '</button>'; }).join('') + '</div>';
+    h += '<div class="row"><button class="btn btn-ghost sm" data-act="place-start">' + esc(tr.place ? t('placeAgain') : t('placeGo')) + '</button></div>';
+  }
+  if (!PAGO && !DEMO_TUDO) h += '<p class="hint">' + esc(t('freeNote', {list:FREE_THEMES.map(function(id){ return '«' + vr(themeById(id).name) + '»'; }).join(', ')})) + '</p>';
+  h += '</section><section class="panel trail-panel"><h2>' + esc(t('missionsTitle')) + '</h2><p>' + esc(t('missionsIntro')) + '</p><div class="mis">' + missionRows() + '</div></section>';
+  h += '<h2 class="sec-title">' + esc(t('themes')) + '</h2><div class="theme-grid">';
+  var box = S.leitner[S.target] || {};
+  THEMES.forEach(function(th){
+    var n = th.items.filter(function(it){ return box[it.id]; }).length;
+    h += '<button class="tile tone-' + th.tone + '" data-act="open-theme" data-id="' + th.id + '"><div class="tile-art">' + ART[th.art] + '</div>' +
+         '<div class="tile-body"><h3>' + esc(vr(th.name)) + (thState(th.id).medal ? ' 🏅' : '') + '</h3><span class="tn">' + esc(th.tn[S.target] || '') + '</span>' +
+         '<div class="bar"><i style="width:' + Math.round(n / th.items.length * 100) + '%"></i></div>' +
+         '<span class="prog">' + esc(t('themeProg', {a:n, b:th.items.length})) + '</span>' + pipsHTML(th) +
+         (podeUsar(th.id) ? '' : '<span class="lockline">' + IC.lock.replace('width="20" height="20"', 'width="12" height="12"') + esc(t('st').paid) + '</span>') + '</div></button>';
+  });
+  h += '</div><p class="sig">' + esc(t('tagline')) + '<br>Algo369</p></div>';
+  $app.innerHTML = h;
+}
+
+function renderTheme(){
+  var th = themeById(V.theme);
+  if (!th.dialog && V.tab === 'dialog') V.tab = 'cards';
+  var tabs = [['trail', t('tabTrail')], ['cards', t('tabCards')]];
+  if (th.dialog) tabs.push(['dialog', t('tabDialog')]);
+  tabs.push(['practice', t('tabPractice')]);
+  var h = '<div class="th-head tone-' + th.tone + '"><button class="iconbtn" data-act="home" aria-label="' + esc(t('back')) + '">' + IC.back + '</button>' +
+          '<div class="th-titles"><p class="eyebrow">' + esc(langName(S.target)) + ' · ' + esc(th.tn[S.target] || '') + '</p><h1>' + esc(vr(th.name)) + '</h1></div>' +
+          '<div class="th-art">' + ART[th.art] + '</div></div>';
+  h += '<div class="seg" role="tablist">' + tabs.map(function(tb){
+    return '<button role="tab" data-act="tab" data-v="' + tb[0] + '" aria-selected="' + (V.tab === tb[0]) + '">' + esc(tb[1]) + '</button>';
+  }).join('') + '</div>';
+  if (V.tab === 'trail') h += trailView(th);
+  else if (V.tab === 'cards') h += cardsView(th);
+  else if (V.tab === 'dialog') h += dialogView(th);
+  else h += practiceView(th);
+  $app.innerHTML = '<div class="tone-' + th.tone + '">' + h + '</div>';
+}
+
+function cardsView(th){
+  if (V.idx >= th.items.length) V.idx = 0;
+  var it = th.items[V.idx], w = tw(it), box = S.leitner[S.target], c = box[it.id], note = it.n && it.n[S.target];
+  var meta = '';
+  if (w.g) meta += '<span class="gchip g-' + w.g + '">' + esc(t('gender')[w.g]) + '</span>';
+  if (isPhrase(it)) meta += '<span class="gchip g-ph">' + esc(t('phrase')) + '</span>';
+  var h = '<article class="wordcard' + (V.anim ? ' enter' : '') + '" id="wordcard">' +
+    '<div class="wc-img">' + imgHTML(it.img, gloss(it)) + '<span class="wc-count">' + (V.idx + 1) + ' / ' + th.items.length + '</span></div>' +
+    '<div class="wc-body"><div class="wc-word" lang="' + S.target + '">' + wordHTML(w) + '</div>' +
+    (meta ? '<div class="wc-meta">' + meta + '</div>' : '') +
+    '<p class="pron"><span class="lbl">' + esc(t('pron')) + '</span><span class="pron-t">[' + esc(w.p) + ']</span></p>' +
+    sayBtns(w.w) +
+    '<div class="gloss"><span class="lbl">' + esc(nativeLabel()) + '</span><span class="gloss-t">' + esc(gloss(it)) + '</span></div>' +
+    noteHTML(note) +
+    (c ? '<button class="btn btn-done wide" aria-disabled="true">' + esc(t('inBox', {b:c.b})) + '</button>'
+       : '<button class="btn btn-primary wide" data-act="learn" data-id="' + it.id + '">' + esc(t('learnBtn')) + '</button>') +
+    '</div></article>';
+  h += '<div class="cardnav"><button class="iconbtn" data-act="card-prev" aria-label="' + esc(t('prev')) + '">' + IC.prev + '</button><div class="dots">' +
+    th.items.map(function(x, i){ return '<button class="dot' + (i === V.idx ? ' on' : '') + (box[x.id] ? ' known' : '') + '" data-act="card-dot" data-i="' + i + '" aria-label="' + (i + 1) + '"></button>'; }).join('') +
+    '</div><button class="iconbtn" data-act="card-next" aria-label="' + esc(t('next')) + '">' + IC.next + '</button></div>';
+  h += '<details class="legend"><summary>' + esc(t('howRead')) + '</summary><ul>' + t('legend').map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>';
+  return h;
+}
+
+function dialogView(th){
+  var d = DIALOGS[th.dialog];
+  var h = '<section class="dlg"><h2>' + esc(vr(d.title)) + '</h2>' + noteHTML(d.notes && d.notes[S.target]) +
+    '<div class="dlg-bar"><p>' + esc(t('dlgHint')) + '</p><button class="btn btn-ghost sm" data-act="dlg-all">' + esc(V.dlgAll ? t('showAll') : t('hideAll')) + '</button></div><ol class="dlg-lines">';
+  d.lines.forEach(function(ln, i){
+    var hidden = (V.dlgHide[i] !== undefined) ? V.dlgHide[i] : V.dlgAll;
+    h += '<li class="ln side-' + ln.s + '"><span class="ln-who">' + esc(vr(d.roles[ln.s])) + '</span><div class="ln-row">' +
+      '<button class="ln-main" data-act="dlg-line" data-i="' + i + '" aria-expanded="' + (!hidden) + '"><span class="ln-t" lang="' + S.target + '">' + esc(ln[S.target]) + '</span>' +
+      (hidden ? '<span class="ln-n is-hidden">' + esc(t('tapToSee')) + '</span>' : '<span class="ln-n">' + esc(lineGloss(ln)) + '</span>') +
+      '</button>' + sayIcon(ln[S.target]) + '</div></li>';
+  });
+  return h + '</ol></section>';
+}
+
+/* ----- Exercícios ----- */
+function optionItems(it, pool, n){
+  var seenImg = {}, seenW = {}, out = [];
+  seenImg[it.img] = 1; seenW[tw(it).w.toLowerCase()] = 1;
+  shuffle(pool.slice()).forEach(function(x){
+    if (out.length >= n || x.id === it.id) return;
+    var w = tw(x).w.toLowerCase();
+    if (seenImg[x.img] || seenW[w]) return;
+    seenImg[x.img] = 1; seenW[w] = 1; out.push(x);
+  });
+  return shuffle(out.concat([it]));
+}
+function allPhraseTokens(){
+  var set = {};
+  THEMES.forEach(function(th){ th.items.forEach(function(x){ if (isPhrase(x)) tokens(tw(x).w).forEach(function(tk){ var c = core(tk); if (c.length >= 2 && !set[c.toLowerCase()]) set[c.toLowerCase()] = c; }); }); });
+  return Object.keys(set).map(function(k){ return set[k]; });
+}
+function qCloze(it){
+  var tk = tokens(tw(it).w), cand = [];
+  tk.forEach(function(x, i){ if (core(x).length >= 2) cand.push(i); });
+  var bi = cand[Math.floor(Math.random() * cand.length)], ans = core(tk[bi]);
+  var dis = shuffle(allPhraseTokens().filter(function(x){ return x.toLowerCase() !== ans.toLowerCase(); })).slice(0, 3);
+  return {type:'cloze', item:it, tokens:tk, bi:bi, answer:ans, options:shuffle(dis.concat([ans]))};
+}
+function qBuild(it){
+  var tk = tokens(tw(it).w), order = tk.map(function(_, i){ return i; });
+  var tries = 0; do { shuffle(order); tries++; } while (tries < 6 && order.every(function(v, i){ return v === i; }));
+  return {type:'build', item:it, tokens:tk, pool:order, built:[]};
+}
+function makeQuiz(th){
+  var items = th.items, phrases = shuffle(items.filter(isPhrase)).slice(0, 4), qs = [], used = {};
+  var nCloze = Math.ceil(phrases.length / 2);
+  phrases.forEach(function(it, i){ qs.push(i < nCloze ? qCloze(it) : qBuild(it)); used[it.id] = 1; });
+  var k = 0;
+  shuffle(items.slice()).forEach(function(it){
+    if (qs.length >= 8 || used[it.id]) return;
+    qs.push({type: (k++ % 2 ? 'word2img' : 'img2word'), item:it, options:optionItems(it, items, 3)});
+    used[it.id] = 1;
+  });
+  return {theme:th.id, qs:shuffle(qs), i:0, answered:false, ok:0, fresh:0, picked:null, lastOk:false, msg:''};
+}
+function practiceView(th){
+  var Q = V.quiz;
+  if (!Q || Q.theme !== th.id) {
+    return '<section class="qcard"><h2>' + esc(t('practiceTitle')) + '</h2><p class="q-hint">' + esc(t('practiceIntro')) + '</p>' +
+      '<button class="btn btn-primary wide" data-act="quiz-start">' + esc(t('start')) + '</button></section>';
+  }
+  if (Q.i >= Q.qs.length) {
+    return '<section class="qcard result"><h2>' + esc(t('doneTitle')) + '</h2><div class="big">' + Q.ok + '/' + Q.qs.length + '</div><p>' +
+      esc(t('score', {a:Q.ok, b:Q.qs.length})) + '</p>' +
+      (Q.fresh ? '<p class="q-hint">' + esc(Q.fresh === 1 ? t('fresh1') : t('freshN', {n:Q.fresh})) + '</p>' : '') +
+      '<div class="row" style="width:100%"><button class="btn btn-primary" data-act="quiz-start">' + esc(t('again')) + '</button>' +
+      '<button class="btn btn-ghost" data-act="tab" data-v="cards">' + esc(t('toCards')) + '</button></div></section>';
+  }
+  var q = Q.qs[Q.i], it = q.item, w = tw(it);
+  var h = '<div class="quiz"><div class="qbar"><div class="bar"><i style="width:' + Math.round(Q.i / Q.qs.length * 100) + '%"></i></div><span>' + (Q.i + 1) + '/' + Q.qs.length + '</span></div><section class="qcard">';
+  if (q.type === 'img2word') {
+    h += '<h2>' + esc(t('qImg2Word')) + '</h2><div class="q-img">' + imgHTML(it.img, '') + '</div><div class="opts">' +
+      q.options.map(function(o){
+        var cls = ''; if (Q.answered) { if (o.id === it.id) cls = ' is-right'; else if (Q.picked === o.id) cls = ' is-wrong'; }
+        return '<button class="opt' + cls + '" lang="' + S.target + '" data-act="quiz-opt" data-v="' + o.id + '"' + (Q.answered ? ' disabled' : '') + '>' + esc(tw(o).w) + '</button>';
+      }).join('') + '</div>';
+  } else if (q.type === 'word2img') {
+    h += '<h2>' + esc(t('qWord2Img')) + '</h2><div class="q-word" lang="' + S.target + '">' + wordHTML(w) + '</div>' + sayBtns(w.w) + '<div class="opts">' +
+      q.options.map(function(o){
+        var cls = ''; if (Q.answered) { if (o.id === it.id) cls = ' is-right'; else if (Q.picked === o.id) cls = ' is-wrong'; }
+        return '<button class="opt img' + cls + '" data-act="quiz-opt" data-v="' + o.id + '"' + (Q.answered ? ' disabled' : '') + '>' + imgHTML(o.img, Q.answered ? gloss(o) : '') + '</button>';
+      }).join('') + '</div>';
+  } else if (q.type === 'cloze') {
+    var sent = q.tokens.map(function(tk, i){
+      if (i !== q.bi) return esc(tk);
+      var c = core(tk), lead = tk.slice(0, tk.indexOf(c)), tail = tk.slice(tk.indexOf(c) + c.length);
+      return esc(lead) + '<span class="blank">' + (Q.answered ? esc(q.answer) : '&nbsp;') + '</span>' + esc(tail);
+    }).join(' ');
+    h += '<h2>' + esc(t('qCloze')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p><p class="sentence" lang="' + S.target + '">' + sent + '</p><div class="opts">' +
+      q.options.map(function(o, i){
+        var cls = ''; if (Q.answered) { if (o === q.answer) cls = ' is-right'; else if (Q.picked === i) cls = ' is-wrong'; }
+        return '<button class="opt' + cls + '" lang="' + S.target + '" data-act="quiz-opt" data-v="' + i + '"' + (Q.answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
+      }).join('') + '</div>';
+  } else {
+    var usedIdx = {}; q.built.forEach(function(i){ usedIdx[i] = 1; });
+    h += '<h2>' + esc(t('qBuild')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p>' +
+      '<div class="built' + (Q.answered ? (Q.lastOk ? ' ok' : ' bad') : '') + '" lang="' + S.target + '">' +
+      q.built.map(function(ti, k){ return '<button class="blk" data-act="quiz-unbuild" data-i="' + k + '"' + (Q.answered ? ' disabled' : '') + '>' + esc(q.tokens[ti]) + '</button>'; }).join('') + '</div>';
+    if (!Q.answered) {
+      h += '<p class="q-hint" style="font-size:.85rem">' + esc(t('buildHint')) + '</p><div class="pool" lang="' + S.target + '">' +
+        q.pool.map(function(ti){ return '<button class="blk' + (usedIdx[ti] ? ' used' : '') + '" data-act="quiz-build" data-i="' + ti + '"' + (usedIdx[ti] ? ' tabindex="-1" aria-hidden="true"' : '') + '>' + esc(q.tokens[ti]) + '</button>'; }).join('') +
+        '</div><div class="row"><button class="btn btn-ghost" data-act="quiz-clear">' + esc(t('clear')) + '</button>' +
+        '<button class="btn btn-primary" data-act="quiz-check"' + (q.built.length === q.tokens.length ? '' : ' disabled') + '>' + esc(t('check')) + '</button></div>';
+    }
+  }
+  if (Q.answered) {
+    h += '<div class="feedback ' + (Q.lastOk ? 'ok' : 'bad') + '"><h3>' + esc(Q.lastOk ? Q.msg : t('wrong')) + '</h3>' +
+      (Q.lastOk ? '' : '<p lang="' + S.target + '"><b>' + esc(w.w) + '</b> · ' + esc(gloss(it)) + '</p>') +
+      '<p class="q-hint">[' + esc(w.p) + ']</p>' + sayBtns(w.w) +
+      '<button class="btn btn-primary wide" data-act="quiz-next" id="quiz-next">' + esc(t('cont')) + '</button></div>';
+  }
+  return h + '</section></div>';
+}
+function answerQuiz(ok){
+  var Q = V.quiz, q = Q.qs[Q.i];
+  Q.answered = true; Q.lastOk = ok;
+  if (ok) { Q.ok++; var r = t('right'); Q.msg = r[Math.floor(Math.random() * r.length)]; }
+  if (grade(S.target, q.item.id, ok)) Q.fresh++;
+  act(); save(); render();
+  var nb = document.getElementById('quiz-next'); if (nb) { try { nb.focus({preventScroll:true}); } catch (e) {} }
+}
+
+/* ================= Trilha 369 (v3) =================
+   Só usa o conteúdo A1 que já existe (THEMES, DIALOGS). Tudo fica no aparelho. */
+var PAGO = false;       /* true quando a Trilha completa estiver à venda e paga */
+var DEMO_TUDO = false;  /* true = desbloqueia tudo, só para testar */
+var FREE_THEMES = ['greet', 'food'];   /* grátis: 2 temas completos; a missão da padaria vem com «food» */
+var STEPS = ['d', 'u', 'x', 'v'];      /* Descobrir, Usar, Exame do tema, Viver */
+var STEP_LEN = 8, STEP_PASS = 5, EXAM_PASS = 8;
+var EXAM_TYPES = [0, 1, 1, 2, 2, 3, 3, 3, 4, 4];
+/* Teste de nível: [tipo, tema]. Os tipos sobem de 2 em 2 perguntas. */
+var PLACE = [[0,'greet'],[0,'food'],[1,'shop'],[1,'numbers'],[2,'transport'],[2,'health'],[3,'home'],[3,'work'],[4,'food'],[4,'greet']];
+var THEME_EMO = {greet:'👋', food:'🥐', shop:'🛒', transport:'🚆', home:'🔑', health:'🩺', work:'💼', numbers:'🕐'};
+/* Missões: o texto está nas duas variantes de português; «use» são frases que já existem nos temas. */
+var MISSIONS = [
+ {id:'padaria', theme:'food', emo:'🥐', name:['Na padaria','Na padaria'], use:['f8','g4'],
+  text:['Esta semana: vá a uma padaria e peça dois croissants em {lang}. No fim, agradeça.',
+        'Esta semana: vai a uma padaria e pede dois croissants em {lang}. No fim, agradece.']},
+ {id:'estacao', theme:'transport', emo:'🚆', name:['Na estação','Na estação'], use:['g6','t10','t7'],
+  text:['Esta semana: na estação, pergunte em {lang} a que horas sai o próximo trem. Se precisar de passagem, peça no guichê.',
+        'Esta semana: na estação, pergunta em {lang} a que horas parte o próximo comboio. Se precisares de um bilhete, pede-o na bilheteira.']},
+ {id:'supermercado', theme:'shop', emo:'🛒', name:['No supermercado','No supermercado'], use:['s10','s4'],
+  text:['Esta semana: na Migros ou na Coop, pergunte em {lang} onde fica o leite e se pode pagar com cartão.',
+        'Esta semana: na Migros ou na Coop, pergunta em {lang} onde está o leite e se podes pagar com cartão.']}
+];
+function missionById(id){ return MISSIONS.filter(function(m){ return m.id === id; })[0]; }
+function missionOf(themeId){ return MISSIONS.filter(function(m){ return m.theme === themeId; })[0]; }
+
+/* Grátis e pago (por agora só preparado). tema = id do tema, 'teste' ou 'missao' (então degrau = id da missão). */
+function podeUsar(tema, degrau){
+  if (PAGO || DEMO_TUDO) return true;
+  if (tema === 'teste') return true;
+  if (tema === 'missao') { var m = missionById(degrau); return !!m && FREE_THEMES.indexOf(m.theme) >= 0; }
+  return FREE_THEMES.indexOf(tema) >= 0;
+}
+
+/* Estado da trilha, por língua-alvo */
+function TR(){
+  var r = S.trail[S.target];
+  if (!r) r = S.trail[S.target] = {lvl:0, ok:0, err:0, place:null, placeLater:false, themes:{}, missions:{}};
+  if (!r.themes) r.themes = {}; if (!r.missions) r.missions = {};
+  return r;
+}
+function thState(id){ var T = TR().themes; return T[id] || (T[id] = {}); }
+function maxLvl(){ return canSpeak() ? 4 : 3; }
+function curLvl(){ return Math.min(TR().lvl || 0, maxLvl()); }
+function stepDone(th, st){
+  var s = thState(th.id);
+  if (st === 'd') return !!s.d;
+  if (st === 'u') return !!s.u;
+  if (st === 'x') return !!(s.x && s.x.passed);
+  var m = missionOf(th.id); return !!(m && TR().missions[m.id] && TR().missions[m.id].done);
+}
+function stepOpen(th, st){
+  if (st === 'd') return true;
+  if (st === 'u') return stepDone(th, 'd');
+  if (st === 'x') return stepDone(th, 'u');
+  return stepDone(th, 'x');
+}
+function stepStatus(th, st){
+  if (!podeUsar(th.id, st)) return 'paid';
+  if (stepDone(th, st)) return (st === 'd' && thState(th.id).d === 'skip') ? 'skip' : 'done';
+  return stepOpen(th, st) ? 'open' : 'locked';
+}
+/* 3 certas seguidas sobem um tipo; 2 erros descem um tipo. Devolve +1, -1 ou 0. */
+function adapt(ok){
+  var r = TR(), max = maxLvl(), before = Math.min(r.lvl || 0, max);
+  r.lvl = before; r.ok = r.ok || 0; r.err = r.err || 0;
+  if (ok) { r.ok++; if (r.ok >= 3) { if (r.lvl < max) r.lvl++; r.ok = 0; r.err = 0; } }
+  else { r.ok = 0; r.err++; if (r.err >= 2) { if (r.lvl > 0) r.lvl--; r.err = 0; } }
+  return r.lvl - before;
+}
+
+/* ----- Perguntas ----- */
+function phrasesOf(items){ return items.filter(isPhrase); }
+function wordsOf(items){ return items.filter(function(x){ return !isPhrase(x); }); }
+function suits(type, it){ return type === 2 ? isPhrase(it) : true; }
+function pickItem(type, prefer, all, used){
+  var lists = [prefer.filter(function(x){ return !used[x.id]; }), all.filter(function(x){ return !used[x.id]; }), prefer, all];
+  for (var k = 0; k < lists.length; k++) {
+    var c = lists[k].filter(function(x){ return suits(type, x); });
+    if (c.length) return c[Math.floor(Math.random() * c.length)];
+  }
+  return all[0];
+}
+/* Formas certas de uma palavra: «cher / chère» → cada uma; «Enchanté(e)» → com e sem «e».
+   Com noArt, junta também a forma sem artigo («fromage» para «le fromage»): é aceite, mas a app mostra a forma completa. */
+function variants(w, noArt){
+  var out = [w];
+  w.split(/\s*\/\s*/).forEach(function(p){ if (p && p !== w && !/^(le|la|les|l'|der|die|das)$/i.test(p.trim())) out.push(p); });
+  out.slice().forEach(function(p){ if (/\(e\)/.test(p)) { out.push(p.replace(/\(e\)/g, '')); out.push(p.replace(/\(e\)/g, 'e')); } });
+  if (noArt) out.slice().forEach(function(p){ var m = p.match(/^(le |la |les |l'|der |die |das )(.+)$/i); if (m) out.push(m[2]); });
+  return out;
+}
+function makeQ(type, it, all){
+  var q;
+  if (type === 0) q = {type:'img', item:it, options:optionItems(it, all, 3)};
+  else if (type === 1) q = {type:'word', item:it, options:optionItems(it, all, 3)};
+  else if (type === 2) q = qBuild(it);
+  else {
+    q = {type: type === 3 ? 'write' : 'dict', item:it, phrase:isPhrase(it)};
+    if (q.phrase) {
+      var tk = tokens(tw(it).w), cand = [];
+      tk.forEach(function(x, i){ if (core(x).length >= 2) cand.push(i); });
+      q.tokens = tk; q.bi = cand[Math.floor(Math.random() * cand.length)]; q.answer = core(tk[q.bi]); q.accept = q.full = [q.answer];
+    } else { q.answer = tw(it).w; q.accept = variants(q.answer, true); q.full = variants(q.answer, false); }
+  }
+  q.lv = type;
+  return q;
+}
+/* Tolerância a acentos: «cafe» = «café», «Kase» ou «Kaese» = «Käse», «strasse» = «Strasse». */
+function normA(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+    .replace(/[’‘`´]/g, "'").replace(/[.,!?¿¡«»:;"()]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+function normB(s){ return normA(String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')); }
+function clean(s){ return String(s).replace(/[’‘`´]/g, "'").replace(/[\s.,!?¿¡«»:;]+$/, '').trim().replace(/\s+/g, ' ').toLowerCase(); }
+function checkText(typed, q){
+  var a = normA(typed), b = normB(typed);
+  if (!a) return {ok:false, exact:false};
+  var ok = q.accept.some(function(v){ return normA(v) === a || normB(v) === b; });
+  var exact = ok && q.full.some(function(v){ return clean(v) === clean(typed); });
+  return {ok:ok, exact:exact};
+}
+
+/* ----- Sessões: treino adaptativo de um degrau, exame do tema, teste de nível ----- */
+function newRun(kind, th, step){
+  var R = {kind:kind, theme:th ? th.id : null, step:step || null, i:0, ok:0, answered:false, lastOk:false, exact:true, picked:null, msg:'',
+           typed:'', used:{}, q:null, qs:null, total:STEP_LEN, shift:0, res:[], result:null};
+  if (kind === 'exam') {
+    var used = {};
+    R.qs = EXAM_TYPES.map(function(ty){ if (ty > maxLvl()) ty = maxLvl(); var it = pickItem(ty, th.items, th.items, used); used[it.id] = 1; return makeQ(ty, it, th.items); });
+  } else if (kind === 'place') {
+    var usedP = {};
+    R.qs = PLACE.map(function(p){
+      var ty = Math.min(p[0], maxLvl()), tth = themeById(p[1]), it = pickItem(ty, ty < 2 ? wordsOf(tth.items) : tth.items, tth.items, usedP);
+      usedP[it.id] = 1; var q = makeQ(ty, it, tth.items); q.theme = tth.id; return q;
+    });
+  }
+  if (R.qs) R.total = R.qs.length;
+  nextQ(R);
+  return R;
+}
+function nextQ(R){
+  R.answered = false; R.picked = null; R.typed = ''; R.exact = true;
+  if (R.i >= R.total) { R.q = null; return; }
+  if (R.qs) { R.q = R.qs[R.i]; return; }
+  var th = themeById(R.theme), all = th.items, prefer = R.step === 'u' ? phrasesOf(all) : wordsOf(all), lv = curLvl();
+  var it = pickItem(lv, prefer, all, R.used);
+  R.used[it.id] = 1; R.q = makeQ(lv, it, all);
+}
+function answerRun(ok, exact){
+  var R = V.run, q = R.q;
+  R.answered = true; R.lastOk = ok; R.exact = exact !== false;
+  if (ok) { R.ok++; var r = t('right'); R.msg = r[Math.floor(Math.random() * r.length)]; }
+  R.res.push({ok:ok, lv:q.lv, theme:q.theme || R.theme});
+  if (R.kind !== 'place') grade(S.target, q.item.id, ok);
+  R.shift = R.kind === 'step' ? adapt(ok) : 0;
+  act(); save(); render();
+  var nb = document.getElementById('run-next'); if (nb) { try { nb.focus({preventScroll:true}); } catch (e) {} }
+}
+function finishRun(R){
+  var th = R.theme ? themeById(R.theme) : null;
+  if (R.kind === 'step') {
+    var s = thState(th.id), pass = R.ok >= STEP_PASS;
+    if (pass) s[R.step] = 'done';
+    R.result = {pass:pass};
+  } else if (R.kind === 'exam') {
+    var sx = thState(th.id), passE = R.ok >= EXAM_PASS;
+    sx.x = sx.x || {best:0, passed:false};
+    sx.x.best = Math.max(sx.x.best || 0, R.ok);
+    if (passE) {
+      sx.x.passed = true;
+      if (!sx.medal) sx.medal = {date:today(), a:R.ok, b:R.total};
+      else if (R.ok > sx.medal.a) { sx.medal.a = R.ok; sx.medal.b = R.total; }
+    }
+    R.result = {pass:passE};
+  } else {
+    /* Nível sugerido = pares de tipos (fácil → difícil) acertados por inteiro, a contar do início. */
+    var lead = 0;
+    for (var k = 0; k + 1 < R.res.length; k += 2) { if (R.res[k].ok && R.res[k + 1].ok) lead++; else break; }
+    var byTheme = {};
+    R.res.forEach(function(x){ if (byTheme[x.theme] === undefined) byTheme[x.theme] = true; if (!x.ok) byTheme[x.theme] = false; });
+    var skip = THEMES.filter(function(x){ return byTheme[x.id]; }).map(function(x){ return x.id; });
+    R.result = {lvl:Math.min(lead, maxLvl()), skip:skip, score:R.ok};
+  }
+  save();
+}
+function applyPlacement(accept){
+  var R = V.run, res = R.result, tr = TR();
+  tr.place = {date:today(), score:res.score, lvl:accept ? res.lvl : 0, skip:accept ? res.skip : []};
+  tr.placeLater = false;
+  if (accept) {
+    tr.lvl = res.lvl; tr.ok = 0; tr.err = 0;
+    res.skip.forEach(function(id){ var s = thState(id); if (!s.d) s.d = 'skip'; });
+  }
+  save();
+}
+
+/* ----- Ecrãs da trilha ----- */
+function lvlHTML(){
+  var lv = curLvl(), max = maxLvl();
+  return '<div class="lvl"><span>' + esc(t('lvlLabel')) + ':</span><span class="lv">' +
+    [0, 1, 2, 3, 4].map(function(i){ return '<i class="' + (i <= lv ? 'on' : (i > max ? 'off' : '')) + '"></i>'; }).join('') +
+    '</span><b>' + esc(t('types')[lv]) + '</b></div>' + (max < 4 ? '<p class="hint">' + esc(t('noVoice')) + '</p>' : '');
+}
+function paywallHTML(){ return '<div class="paywall">' + IC.lock + '<span>' + esc(t('paywall')) + '</span></div>'; }
+function pipsHTML(th){
+  var steps = missionOf(th.id) ? STEPS : STEPS.slice(0, 3);
+  return '<div class="pips" style="grid-template-columns:repeat(' + steps.length + ',minmax(0,1fr))">' + steps.map(function(st){
+    var s = stepStatus(th, st); return '<i class="' + (s === 'done' ? 'on' : s === 'skip' ? 'skip' : '') + '"></i>';
+  }).join('') + '</div>';
+}
+function medalLabel(th){ return 'A1 · ' + langName(S.target) + ' · ' + vr(th.name) + ' ✓'; }
+function fmtDate(k){ var p = String(k).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : k; }
+
+function trailView(th){
+  var m = missionOf(th.id), s = thState(th.id), h = '';
+  if (!podeUsar(th.id)) h += paywallHTML() + '<div style="height:14px"></div>';
+  h += '<ol class="path">';
+  STEPS.forEach(function(st){
+    var stat = stepStatus(th, st), name = t('stepNames')[st], desc = t('stepDesc')[st];
+    if (st === 'v') { if (m) name += ' · ' + vr(m.name); else desc += ' · ' + t('soon'); }
+    if (st === 'x' && s.x && s.x.best) desc = t('bestScore', {a:s.x.best, b:EXAM_TYPES.length});
+    var click = (stat === 'open' || stat === 'done' || stat === 'skip');
+    var icon = (stat === 'done' || stat === 'skip') ? IC.check : (stat === 'open' ? STEP_ICON[st] : IC.lock);
+    var lbl = stat === 'locked' ? t('st').locked : t('st')[stat];
+    var attrs = click ? ' data-act="open-step" data-v="' + st + '"' : ' aria-disabled="true"';
+    h += '<li class="stepn ' + (stat === 'skip' ? 'done' : stat) + (stat === 'paid' ? ' locked' : '') + '">' +
+      '<button class="node"' + attrs + ' aria-label="' + esc(name + ' · ' + lbl) + '">' + icon + '</button>' +
+      '<button class="step-txt"' + attrs + '><span class="st">' + esc(lbl) + '</span><b>' + esc(name) + '</b><span>' + esc(stat === 'locked' ? t('lockedHint') : desc) + '</span></button></li>';
+  });
+  h += '</ol>';
+  if (s.medal) h += '<button class="btn btn-soft wide" data-act="open-medal" data-id="' + th.id + '">🏅 ' + esc(t('seeMedal')) + '</button>';
+  h += '<div class="panel" style="margin-top:14px">' + lvlHTML() + '</div>';
+  return h;
+}
+
+function renderStep(){
+  var th = themeById(V.theme), st = V.step, s = thState(th.id), m = missionOf(th.id);
+  if (st === 'v' && m) { V.mission = m.id; V.back = 'theme'; return renderMission(); }
+  var h = '<div class="tone-' + th.tone + '"><div class="th-head"><button class="iconbtn" data-act="to-trail" aria-label="' + esc(t('back')) + '">' + IC.back + '</button>' +
+    '<div class="th-titles"><p class="eyebrow">' + esc(langName(S.target)) + ' · ' + esc(vr(th.name)) + '</p><h1>' + esc(t('stepNames')[st]) + '</h1></div>' +
+    '<div class="th-art">' + ART[th.art] + '</div></div><div class="stack">';
+  if (st === 'd') {
+    h += '<section class="panel trail-panel"><p>' + esc(t('dIntro')) + '</p><div style="margin-top:14px">' + lvlHTML() + '</div>' +
+      '<div class="row"><button class="btn btn-ghost" data-act="tab-from-step" data-v="cards">' + esc(t('seeCards')) + '</button>' +
+      '<button class="btn btn-primary" data-act="run-step">' + esc(t('startTrain')) + '</button></div></section>';
+  } else if (st === 'u') {
+    h += '<section class="panel trail-panel"><p>' + esc(t('uIntro')) + '</p><ul class="phr" style="margin-top:14px">' +
+      phrasesOf(th.items).map(function(it){ var w = tw(it); return '<li><div><b lang="' + S.target + '">' + esc(w.w) + '</b><span>' + esc(gloss(it)) + '</span></div>' + sayIcon(w.w) + '</li>'; }).join('') +
+      '</ul><div style="margin-top:14px">' + lvlHTML() + '</div><div class="row">' +
+      (th.dialog ? '<button class="btn btn-ghost" data-act="tab-from-step" data-v="dialog">' + esc(t('seeDialog')) + '</button>' : '') +
+      '<button class="btn btn-primary" data-act="run-step">' + esc(t('startTrain')) + '</button></div></section>';
+  } else if (st === 'x') {
+    h += '<section class="panel trail-panel"><p>' + esc(t('xIntro')) + '</p>' +
+      (s.x && s.x.best ? '<p><b>' + esc(t('bestScore', {a:s.x.best, b:EXAM_TYPES.length})) + '</b></p>' : '') +
+      (maxLvl() < 4 ? '<p class="hint">' + esc(t('noVoice')) + '</p>' : '') +
+      '<div class="row"><button class="btn btn-primary" data-act="run-exam">' + esc(t('startExam')) + '</button></div></section>';
+  } else {
+    h += '<section class="panel trail-panel"><p>' + esc(t('vNone')) + '</p>' +
+      (s.medal ? '<div class="row"><button class="btn btn-primary" data-act="open-medal" data-id="' + th.id + '">🏅 ' + esc(t('seeMedal')) + '</button></div>' : '') + '</section>';
+  }
+  $app.innerHTML = h + '</div></div>';
+}
+
+function runQHTML(R){
+  var q = R.q, it = q.item, w = tw(it), h = '';
+  var tag = '<span class="qtype' + (R.shift > 0 ? ' up' : R.shift < 0 ? ' down' : '') + '">' +
+    esc((R.shift > 0 ? t('upTo') + ' ↑ · ' : R.shift < 0 ? t('downTo') + ' ↓ · ' : '') + t('types')[q.lv]) + '</span>';
+  h += '<section class="qcard">' + tag;
+  if (q.type === 'word') {
+    h += '<h2>' + esc(t('qImg2Word')) + '</h2><div class="q-img">' + imgHTML(it.img, '') + '</div><div class="opts">' +
+      q.options.map(function(o){
+        var cls = ''; if (R.answered) { if (o.id === it.id) cls = ' is-right'; else if (R.picked === o.id) cls = ' is-wrong'; }
+        return '<button class="opt' + cls + '" lang="' + S.target + '" data-act="run-opt" data-v="' + o.id + '"' + (R.answered ? ' disabled' : '') + '>' + esc(tw(o).w) + '</button>';
+      }).join('') + '</div>';
+  } else if (q.type === 'img') {
+    h += '<h2>' + esc(t('qWord2Img')) + '</h2><div class="q-word" lang="' + S.target + '">' + wordHTML(w) + '</div>' + sayBtns(w.w) + '<div class="opts">' +
+      q.options.map(function(o){
+        var cls = ''; if (R.answered) { if (o.id === it.id) cls = ' is-right'; else if (R.picked === o.id) cls = ' is-wrong'; }
+        return '<button class="opt img' + cls + '" data-act="run-opt" data-v="' + o.id + '"' + (R.answered ? ' disabled' : '') + '>' + imgHTML(o.img, R.answered ? gloss(o) : '') + '</button>';
+      }).join('') + '</div>';
+  } else if (q.type === 'build') {
+    var usedIdx = {}; q.built.forEach(function(i){ usedIdx[i] = 1; });
+    h += '<h2>' + esc(t('qBuild')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p>' +
+      '<div class="built' + (R.answered ? (R.lastOk ? ' ok' : ' bad') : '') + '" lang="' + S.target + '">' +
+      q.built.map(function(ti, k){ return '<button class="blk" data-act="run-unbuild" data-i="' + k + '"' + (R.answered ? ' disabled' : '') + '>' + esc(q.tokens[ti]) + '</button>'; }).join('') + '</div>';
+    if (!R.answered) {
+      h += '<p class="q-hint" style="font-size:.85rem">' + esc(t('buildHint')) + '</p><div class="pool" lang="' + S.target + '">' +
+        q.pool.map(function(ti){ return '<button class="blk' + (usedIdx[ti] ? ' used' : '') + '" data-act="run-build" data-i="' + ti + '"' + (usedIdx[ti] ? ' tabindex="-1" aria-hidden="true"' : '') + '>' + esc(q.tokens[ti]) + '</button>'; }).join('') +
+        '</div><div class="row"><button class="btn btn-ghost" data-act="run-clear">' + esc(t('clear')) + '</button>' +
+        '<button class="btn btn-primary" data-act="run-check"' + (q.built.length === q.tokens.length ? '' : ' disabled') + '>' + esc(t('check')) + '</button></div>';
+    }
+  } else {
+    var dict = q.type === 'dict';
+    h += '<h2>' + esc(dict ? (q.phrase ? t('qDictBlank') : t('qDict')) : (q.phrase ? t('qWriteBlank') : t('qWrite'))) + '</h2>';
+    if (dict) h += sayBtns(w.w);
+    else if (!q.phrase) h += '<div class="q-img">' + imgHTML(it.img, '') + '</div>';
+    if (!dict || R.answered || q.phrase) h += '<p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p>';
+    if (q.phrase) {
+      h += '<p class="sentence" lang="' + S.target + '">' + q.tokens.map(function(tk, i){
+        if (i !== q.bi) return esc(tk);
+        var c = core(tk), lead = tk.slice(0, tk.indexOf(c)), tail = tk.slice(tk.indexOf(c) + c.length);
+        return esc(lead) + '<span class="blank">' + (R.answered ? esc(q.answer) : '&nbsp;') + '</span>' + esc(tail);
+      }).join(' ') + '</p>';
+    }
+    h += '<form id="ansform" class="stack" style="padding:0;gap:10px" autocomplete="off"><input class="ans' + (R.answered ? (R.lastOk ? ' ok' : ' bad') : '') + '" id="ans" type="text" lang="' + S.target + '"' +
+      ' autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="' + esc(t('typeHere')) + '" placeholder="' + esc(t('typeHere')) + '" value="' + esc(R.typed) + '"' + (R.answered ? ' disabled' : '') + '>' +
+      (R.answered ? '' : '<button class="btn btn-primary wide" type="submit">' + esc(t('check')) + '</button>') + '</form>';
+  }
+  if (!R.answered && R.kind === 'place') h += '<button class="btn btn-ghost wide" data-act="run-dunno">' + esc(t('dontKnow')) + '</button>';
+  if (R.answered) {
+    var head = R.lastOk ? (R.exact ? R.msg : t('accentOk')) : t('wrong');
+    var shown = (q.type === 'write' || q.type === 'dict') && q.phrase ? q.answer : w.w;
+    h += '<div class="feedback ' + (R.lastOk ? 'ok' : 'bad') + '"><h3>' + esc(head) + '</h3>' +
+      ((R.lastOk && R.exact) ? '' : '<p lang="' + S.target + '"><b>' + esc(shown) + '</b>' + (shown === w.w ? ' · ' + esc(gloss(it)) : '') + '</p>') +
+      (shown !== w.w ? '<p lang="' + S.target + '">' + esc(w.w) + '</p>' : '') +
+      '<p class="q-hint">[' + esc(w.p) + ']</p>' + sayBtns(w.w) +
+      '<button class="btn btn-primary wide" data-act="run-next" id="run-next">' + esc(t('cont')) + '</button></div>';
+  }
+  return h + '</section>';
+}
+function renderRun(){
+  var R = V.run, th = R.theme ? themeById(R.theme) : null;
+  var title = R.kind === 'place' ? t('placeTitle') : R.kind === 'exam' ? t('stepNames').x : t('stepNames')[R.step];
+  var h = '<div class="' + (th ? 'tone-' + th.tone : '') + '"><div class="th-head" style="grid-template-columns:auto 1fr"><button class="iconbtn" data-act="run-quit" aria-label="' + esc(t('back')) + '">' + IC.back + '</button>' +
+    '<div class="th-titles"><p class="eyebrow">' + esc(langName(S.target)) + (th ? ' · ' + esc(vr(th.name)) : ' · A1') + '</p><h1>' + esc(title) + '</h1></div></div>';
+  if (R.q) {
+    h += '<div class="quiz"><div class="qbar"><div class="bar"><i style="width:' + Math.round(R.i / R.total * 100) + '%"></i></div><span>' + (R.i + 1) + '/' + R.total + '</span></div>';
+    if (R.kind === 'place' && R.i === 0 && !R.answered) h += '<p class="q-hint">' + esc(t('placeIntro')) + '</p>';
+    h += runQHTML(R) + '</div>';
+  } else {
+    var res = R.result;
+    h += '<section class="qcard result">';
+    if (R.kind === 'place') {
+      var names = res.skip.map(function(id){ return vr(themeById(id).name); }).join(', ');
+      h += '<h2>' + esc(t('placeDoneTitle')) + '</h2><div class="big">' + R.ok + '/' + R.total + '</div>' +
+        '<p>' + esc(t('placeLevel', {lvl:t('types')[res.lvl]})) + '</p><p class="q-hint">' + esc(res.skip.length ? t('placeSkip', {list:names}) : t('placeNoSkip')) + '</p>' +
+        '<div class="row" style="width:100%"><button class="btn btn-primary" data-act="place-apply">' + esc(t('placeApply')) + '</button>' +
+        '<button class="btn btn-ghost" data-act="place-ignore">' + esc(t('placeIgnore')) + '</button></div>';
+    } else {
+      var pass = res.pass, exam = R.kind === 'exam';
+      h += '<h2>' + esc(exam ? (pass ? t('examPass') : t('examFail')) : (pass ? t('stepPass') : t('stepFail'))) + '</h2><div class="big">' + R.ok + '/' + R.total + '</div><p>' +
+        esc(exam ? (pass ? t('examPassTxt', {a:R.ok, b:R.total}) : t('examFailTxt', {a:R.ok, b:R.total})) : (pass ? t('stepPassTxt', {a:R.ok, b:R.total}) : t('stepFailTxt', {a:R.ok, b:R.total, m:STEP_PASS}))) + '</p>' +
+        '<div class="row" style="width:100%">' +
+        (exam && pass ? '<button class="btn btn-primary" data-act="open-medal" data-id="' + th.id + '">🏅 ' + esc(t('seeMedal')) + '</button>' : '') +
+        (!pass ? '<button class="btn btn-primary" data-act="' + (exam ? 'run-exam' : 'run-step') + '">' + esc(t('retry')) + '</button>' : '') +
+        '<button class="btn btn-ghost" data-act="to-trail">' + esc(t('toTrail')) + '</button></div>';
+    }
+    h += '</section>';
+  }
+  $app.innerHTML = h + '</div>';
+  if (R.q && !R.answered && (R.q.type === 'write' || R.q.type === 'dict')) {
+    var inp = document.getElementById('ans'); if (inp) { try { inp.focus({preventScroll:true}); } catch (e) {} }
+  }
+}
+
+/* ----- Medalha (cartão + imagem PNG gerada num canvas) ----- */
+function renderMedal(){
+  var th = themeById(V.theme), s = thState(th.id), md = s.medal;
+  var h = '<div class="tone-' + th.tone + '"><div class="th-head" style="grid-template-columns:auto 1fr"><button class="iconbtn" data-act="to-trail" aria-label="' + esc(t('back')) + '">' + IC.back + '</button>' +
+    '<div class="th-titles"><p class="eyebrow">' + esc(t('trailTitle')) + '</p><h1>' + esc(t('medalTitle')) + '</h1></div></div><div class="stack">';
+  if (!md) { $app.innerHTML = h + '</div></div>'; return; }
+  h += '<div class="medal" id="medal-card"><div class="disc">' + THEME_EMO[th.id] + '</div><div class="m1">A1 · ' + esc(langName(S.target)) + '</div>' +
+    '<div class="m2">' + esc(vr(th.name)) + ' ✓</div><div class="m3">' + esc(t('medalExam', {a:md.a, b:md.b})) + ' · ' + esc(fmtDate(md.date)) + '</div>' +
+    '<div class="brand2">Línguas 369 · Algo369</div></div>' +
+    '<button class="btn btn-primary wide" data-act="medal-dl" data-id="' + th.id + '">' + esc(t('medalDl')) + '</button>' +
+    '<p class="hint" style="text-align:center">' + esc(t('medalShareHint')) + '</p></div></div>';
+  $app.innerHTML = h;
+}
+function fitFont(g, text, weight, size, maxW){
+  do { g.font = weight + ' ' + size + 'px "Segoe UI",system-ui,-apple-system,Roboto,sans-serif'; size -= 4; } while (g.measureText(text).width > maxW && size > 24);
+}
+function medalPNG(th){
+  var md = thState(th.id).medal, c = document.createElement('canvas'), W = 1080, H = 1350;
+  c.width = W; c.height = H;
+  var g = c.getContext('2d');
+  var bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0C6D77'); bg.addColorStop(0.6, '#0A4F57'); bg.addColorStop(1, '#12232C');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,255,255,0.06)'; g.beginPath(); g.moveTo(0, 1150); g.lineTo(260, 880); g.lineTo(420, 1040); g.lineTo(680, 760); g.lineTo(1080, 1120); g.lineTo(1080, 1350); g.lineTo(0, 1350); g.closePath(); g.fill();
+  var rg = g.createRadialGradient(470, 380, 30, 540, 460, 240); rg.addColorStop(0, '#FFE3A6'); rg.addColorStop(0.55, '#EE9B22'); rg.addColorStop(1, '#BF7224');
+  g.beginPath(); g.arc(540, 460, 230, 0, Math.PI * 2); g.fillStyle = rg; g.fill();
+  g.lineWidth = 22; g.strokeStyle = 'rgba(255,255,255,0.22)'; g.stroke();
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '210px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; g.fillStyle = '#12232C';
+  g.fillText(THEME_EMO[th.id], 540, 475);
+  g.textBaseline = 'alphabetic'; g.fillStyle = '#FFFFFF';
+  var l1 = 'A1 · ' + langName(S.target), l2 = vr(th.name) + ' ✓';
+  fitFont(g, l1, '800', 110, 960); g.fillText(l1, 540, 860);
+  fitFont(g, l2, '700', 76, 960); g.fillText(l2, 540, 960);
+  g.globalAlpha = 0.8; fitFont(g, 'x', '600', 42, 960);
+  g.fillText(t('medalExam', {a:md.a, b:md.b}) + ' · ' + fmtDate(md.date), 540, 1040);
+  g.globalAlpha = 1; fitFont(g, 'x', '800', 50, 960);
+  g.fillText('Línguas 369 · Algo369', 540, 1260);
+  return c.toDataURL('image/png');
+}
+function downloadMedal(th){
+  try {
+    var a = document.createElement('a');
+    a.href = medalPNG(th); a.download = 'medalha-A1-' + S.target + '-' + th.id + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) {}
+}
+
+/* ----- Missões (foto opcional, só no aparelho) ----- */
+var FOTO_MAX = 60000;   /* cada miniatura fica com, no máximo, ~60 000 caracteres (base64, cerca de 45 KB) */
+var fotoMsg = '';
+function loadFotos(){ try { var o = JSON.parse(window.localStorage.getItem(KEY_FOTOS) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+function setFoto(key, data){
+  try { var f = loadFotos(); if (data) f[key] = data; else delete f[key]; window.localStorage.setItem(KEY_FOTOS, JSON.stringify(f)); return true; } catch (e) { return false; }
+}
+function shrinkPhoto(file, cb){
+  var url = null;
+  try { url = URL.createObjectURL(file); } catch (e) { cb(null); return; }
+  var img = new Image();
+  img.onload = function(){
+    var side = 360, qual = 0.7, out = '';
+    for (var k = 0; k < 6; k++) {
+      var sc = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight)), cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * sc)); cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      out = cv.toDataURL('image/jpeg', qual);
+      if (out.length <= FOTO_MAX) break;
+      side = Math.round(side * 0.8); qual = Math.max(0.4, qual - 0.1);
+    }
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    cb(out.length <= FOTO_MAX ? out : null);
+  };
+  img.onerror = function(){ try { URL.revokeObjectURL(url); } catch (e) {} cb(null); };
+  img.src = url;
+}
+function missionRows(){
+  return MISSIONS.map(function(m){
+    var th = themeById(m.theme), ms = TR().missions[m.id], paid = !podeUsar('missao', m.id);
+    var sub = paid ? t('st').paid : (ms && ms.done) ? t('misDone') + ' · ' + fmtDate(ms.date) : vr(th.name);
+    return '<button class="mis-row" data-act="open-mission" data-id="' + m.id + '"><span class="e" aria-hidden="true">' + m.emo + '</span>' +
+      '<span><b>' + esc(vr(m.name)) + '</b><span>' + esc(sub) + '</span></span>' +
+      '<span class="' + ((ms && ms.done) ? 'ok' : '') + '">' + (paid ? IC.lock : (ms && ms.done) ? IC.check : IC.next) + '</span></button>';
+  }).join('');
+}
+function renderMission(){
+  var m = missionById(V.mission), th = themeById(m.theme), ms = TR().missions[m.id], open = podeUsar('missao', m.id) && stepDone(th, 'x');
+  var foto = loadFotos()[S.target + ':' + m.id];
+  var h = '<div class="tone-' + th.tone + '"><div class="th-head" style="grid-template-columns:auto 1fr"><button class="iconbtn" data-act="mission-back" aria-label="' + esc(t('back')) + '">' + IC.back + '</button>' +
+    '<div class="th-titles"><p class="eyebrow">' + esc(t('missionsTitle')) + ' · ' + esc(langName(S.target)) + '</p><h1>' + m.emo + ' ' + esc(vr(m.name)) + '</h1></div></div><div class="stack">';
+  if (!podeUsar('missao', m.id)) h += paywallHTML();
+  h += '<section class="panel trail-panel"><p style="color:var(--ink);font-size:1.02rem;margin-top:0">' + esc(vr(m.text).replace('{lang}', langName(S.target).toLowerCase())) + '</p>' +
+    '<p class="lbl" style="margin-top:14px">' + esc(t('misUse')) + '</p><ul class="phr" style="margin-top:8px">' +
+    m.use.map(function(id){ var it = ITEMS[id], w = tw(it); return '<li><div><b lang="' + S.target + '">' + esc(w.w) + '</b><span>' + esc(gloss(it)) + '</span></div>' + sayIcon(w.w) + '</li>'; }).join('') + '</ul></section>';
+  if (podeUsar('missao', m.id) && !open) h += '<p class="hint">' + esc(t('misOpenAfter', {th:vr(th.name)})) + '</p>';
+  if (open) {
+    h += '<section class="panel trail-panel">';
+    if (ms && ms.done) {
+      h += '<h2 style="color:var(--leaf)">✓ ' + esc(t('misDone')) + '</h2><p>' + esc(fmtDate(ms.date)) + '</p>';
+      if (foto) h += '<img class="thumb" id="mis-foto" style="margin-top:12px" src="' + foto + '" alt="' + esc(vr(m.name)) + '">';
+      h += '<div class="row"><label class="btn btn-soft filebtn">' + esc(foto ? t('misPhotoChange') : t('misPhoto')) +
+        '<input type="file" id="foto-in" accept="image/*" capture="environment" aria-label="' + esc(t('misPhoto')) + '"></label>' +
+        (foto ? '<button class="btn btn-ghost" data-act="foto-del">' + esc(t('misPhotoDel')) + '</button>' : '') + '</div>' +
+        (fotoMsg ? '<p class="msg" style="margin-top:10px">' + esc(fotoMsg) + '</p>' : '') +
+        '<p class="hint">' + esc(t('misPhotoNote')) + '</p>' +
+        '<button class="btn btn-ghost wide" style="margin-top:12px" data-act="mis-unmark">' + esc(t('misUnmark')) + '</button>';
+    } else {
+      h += '<button class="btn btn-primary wide" data-act="mis-mark">' + esc(t('misMark')) + '</button>';
+    }
+    h += '</section>';
+  }
+  $app.innerHTML = h + '</div></div>';
+}
+
+/* ----- Revisão ----- */
+function renderReview(){
+  if (!V.review) V.review = {queue:shuffle(dueItems()).slice(0, 20), i:0, shown:false, ok:0, n:0, retry:{}};
+  var R = V.review, box = S.leitner[S.target] || {}, counts = [0, 0, 0, 0, 0];
+  Object.keys(box).forEach(function(id){ if (ITEMS[id]) counts[box[id].b - 1]++; });
+  var h = '<div class="stack"><div><p class="eyebrow">' + esc(t('reviewSub', {lang:langName(S.target)})) + '</p><h1 style="font-size:1.6rem;margin-top:4px">' + esc(t('reviewTitle')) + '</h1></div>';
+  if (!R.queue.length) {
+    h += '<section class="panel empty"><h2>' + esc(t('reviewEmptyTitle')) + '</h2><p>' + esc(t('reviewEmpty', {lang:langName(S.target)})) + '</p><button class="btn btn-primary" data-act="home">' + esc(t('goHome')) + '</button></section>';
+  } else if (R.i >= R.queue.length) {
+    h += '<section class="panel empty"><h2>' + esc(t('reviewDoneTitle')) + '</h2><p>' + esc(t('reviewDone', {a:R.ok, b:R.n})) + '</p><button class="btn btn-primary" data-act="home">' + esc(t('goHome')) + '</button></section>';
+  } else {
+    var it = R.queue[R.i], w = tw(it), th = themeById(it.theme);
+    h += '<div class="qbar"><div class="bar"><i style="width:' + Math.round(R.i / R.queue.length * 100) + '%"></i></div><span>' + (R.i + 1) + '/' + R.queue.length + '</span></div>';
+    h += '<article class="wordcard revcard tone-' + th.tone + (V.anim ? ' enter' : '') + '"><div class="wc-img">' + imgHTML(it.img, '') + '</div><div class="wc-body">' +
+      '<div class="wc-word" lang="' + S.target + '">' + wordHTML(w) + '</div><p class="pron"><span class="lbl">' + esc(t('pron')) + '</span><span class="pron-t">[' + esc(w.p) + ']</span></p>' + sayBtns(w.w);
+    if (!R.shown) h += '<button class="btn btn-soft wide" data-act="rev-show">' + esc(t('showTr')) + '</button>';
+    else h += '<div class="gloss"><span class="lbl">' + esc(nativeLabel()) + '</span><span class="gloss-t">' + esc(gloss(it)) + '</span></div>' +
+      '<div class="row"><button class="btn btn-ghost" data-act="rev-miss">' + esc(t('missed')) + '</button><button class="btn btn-primary" data-act="rev-ok">' + esc(t('knew')) + '</button></div>';
+    h += '</div></article>';
+  }
+  h += '<section class="panel"><h2 style="font-size:1.05rem">' + esc(t('boxes')) + '</h2><div class="boxes">' +
+    counts.map(function(c, i){ return '<div class="box"><b>' + c + '</b><span>' + esc(t('boxLbl', {n:i + 1})) + '</span></div>'; }).join('') +
+    '</div><p class="hint">' + esc(t('boxHint')) + '</p></section></div>';
+  $app.innerHTML = h;
+}
+
+/* ----- A minha semana ----- */
+function renderWeek(){
+  var days = [], k = addDays(today(), -6);
+  for (var i = 0; i < 7; i++) { days.push(k); k = addDays(k, 1); }
+  var mins = days.map(function(d){ var r = S.days[d]; return r ? Math.floor(r.sec / 60) : 0; });
+  var words = days.map(function(d){ var r = S.days[d]; if (!r || !r.words) return 0; return Object.keys(r.words).reduce(function(a, l){ return a + r.words[l]; }, 0); });
+  var totMin = mins.reduce(function(a, b){ return a + b; }, 0), totW = words.reduce(function(a, b){ return a + b; }, 0);
+  var scale = Math.max(S.goal * 1.25, Math.max.apply(null, mins), 1);
+  var h = '<div class="stack"><h1 style="font-size:1.6rem">' + esc(t('weekTitle')) + '</h1>' +
+    '<section class="panel stats"><div class="stat"><b>' + totMin + '</b><span>' + esc(t('minWeek')) + '</span></div><div class="stat"><b>' + totW + '</b><span>' + esc(t('wordsWeek')) + '</span></div></section>';
+  h += '<section class="panel"><h2 style="font-size:1.05rem">' + esc(t('minPerDay')) + '</h2>';
+  if (totMin === 0 && totW === 0) h += '<p class="hint">' + esc(t('weekEmpty')) + '</p>';
+  /* Escala única: 22px de margem + 18px do valor + 4px de espaço = topo da faixa de 110px das barras. */
+  h += '<div class="chart"><div class="goal-line" style="top:' + (44 + 110 * (1 - S.goal / scale)).toFixed(1) + 'px"><span>' + esc(t('goalLine')) + ' ' + S.goal + ' ' + esc(t('min')) + '</span></div>';
+  days.forEach(function(d, i){
+    var p = d.split('-'), wd = new Date(+p[0], +p[1] - 1, +p[2]).getDay();
+    h += '<div class="col' + (d === today() ? ' today' : '') + '"><span class="v">' + mins[i] + '</span><div class="track"><div class="b' + (mins[i] >= S.goal ? ' met' : '') + '" style="height:' + (mins[i] / scale * 100).toFixed(1) + '%"></div></div><span class="d">' + esc(t('days')[wd]) + '</span></div>';
+  });
+  h += '</div></section><section class="panel"><h2 style="font-size:1.05rem">' + esc(t('perLang')) + '</h2><div class="langrow">';
+  TARGETS.forEach(function(x){ if (!x.ready) return; var n = Object.keys(S.leitner[x.code] || {}).filter(function(id){ return ITEMS[id]; }).length;
+    h += '<span>' + esc(langName(x.code)) + ' · <b>' + n + '</b></span>'; });
+  h += '</div></section><p class="sig">Algo369</p></div>';
+  $app.innerHTML = h;
+}
+
+/* ================= Cabeçalho, separadores, definições ================= */
+function updateHeader(){
+  var rec = S.days[today()], mins = Math.floor(((rec && rec.sec) || 0) / 60), st = calcStreak();
+  var short = S.native === 'pt-BR' ? 'PT-BR' : S.native === 'pt-PT' ? 'PT-PT' : S.native.toUpperCase();
+  document.getElementById('hdr').innerHTML =
+    '<span class="pill streak" title="' + esc(st === 1 ? t('streak1') : t('streakN', {n:st})) + '">' + IC.flame + '<span>' + st + '</span></span>' +
+    '<button class="pill" data-act="settings" aria-label="' + esc(t('settings')) + '"><span class="ring' + (mins >= S.goal ? ' done' : '') + '" style="width:22px;height:22px">' + ringSVG(mins / S.goal, 22, 4) + '</span>' +
+    esc(short) + ' → ' + esc(S.target.toUpperCase()) + '</button>';
+}
+function updateTabs(){
+  var map = {home:['tab-home', IC.home, t('tabHome')], review:['tab-review', IC.cards, t('tabReview')], week:['tab-week', IC.week, t('tabWeek')]};
+  var cur = TRAIL_SCREENS.indexOf(V.screen) >= 0 ? 'home' : V.screen;
+  Object.keys(map).forEach(function(k){
+    var el = document.getElementById(map[k][0]);
+    el.innerHTML = map[k][1] + '<span>' + esc(map[k][2]) + '</span>';
+    if (k === cur) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
+  });
+  document.documentElement.lang = S.native;
+}
+function renderSheet(){
+  document.getElementById('sheet-title').textContent = t('settings');
+  document.getElementById('sheet-save').textContent = t('save');
+  document.getElementById('sheet-body').innerHTML = planControls();
+}
+function render(){
+  SAY = [];
+  document.getElementById('shell').classList.toggle('wide', V.screen === 'theme' && V.tab === 'dialog');
+  if (V.screen === 'theme' && V.theme) renderTheme();
+  else if (V.screen === 'step' && V.theme) renderStep();
+  else if (V.screen === 'run' && V.run) renderRun();
+  else if (V.screen === 'medal' && V.theme) renderMedal();
+  else if (V.screen === 'mission' && V.mission) renderMission();
+  else if (V.screen === 'review') renderReview();
+  else if (V.screen === 'week') renderWeek();
+  else { V.screen = 'home'; renderHome(); }
+  V.anim = false;
+  updateHeader(); updateTabs();
+  if (!document.getElementById('sheet').hidden) renderSheet();
+}
+
+/* ================= Eventos ================= */
+function moveCard(d){
+  var th = themeById(V.theme); if (!th) return;
+  V.idx = (V.idx + d + th.items.length) % th.items.length; V.anim = true; render();
+}
+function changeTarget(code){
+  if (S.target === code) return;
+  S.target = code; if (!S.leitner[code]) S.leitner[code] = {};
+  V.quiz = null; V.review = null; V.dlgHide = {};
+  if (V.screen === 'run') { V.run = null; V.screen = 'home'; }
+  save(); render();
+}
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  var a = el.getAttribute('data-act'), v = el.getAttribute('data-v'), i = parseInt(el.getAttribute('data-i'), 10);
+  var Q = V.quiz, q = Q && Q.qs[Q.i];
+  switch (a) {
+    case 'home': go('home'); break;
+    case 'review': go('review'); V.anim = true; break;
+    case 'week': go('week'); break;
+    case 'open-theme': go('theme', {theme:el.getAttribute('data-id'), tab:'trail', idx:0, anim:true, dlgHide:{}, dlgAll:false}); break;
+    /* v3 · Trilha 369 */
+    case 'place-start': V.run = newRun('place'); go('run'); break;
+    case 'place-later': TR().placeLater = true; save(); render(); break;
+    case 'place-apply': case 'place-ignore': applyPlacement(a === 'place-apply'); V.run = null; go('home'); break;
+    case 'open-step': go('step', {step:v}); break;
+    case 'to-trail': V.run = null; go('theme', {tab:'trail'}); break;
+    case 'tab-from-step': go('theme', {tab:v, idx:0, anim:true}); break;
+    case 'run-step': V.run = newRun('step', themeById(V.theme), V.step === 'u' ? 'u' : 'd'); go('run'); break;
+    case 'run-exam': V.run = newRun('exam', themeById(V.theme)); go('run'); break;
+    case 'run-quit':
+      var RQ = V.run; V.run = null;
+      if (RQ && RQ.kind === 'place') go('home'); else if (RQ && RQ.kind === 'exam') go('step', {step:'x'}); else go('step', {step:(RQ && RQ.step) || 'd'});
+      break;
+    case 'run-opt':
+      if (!V.run || V.run.answered) return; V.run.picked = v; answerRun(v === V.run.q.item.id); break;
+    case 'run-build': if (!V.run || V.run.answered) return; if (V.run.q.built.indexOf(i) < 0) V.run.q.built.push(i); render(); break;
+    case 'run-unbuild': if (!V.run || V.run.answered) return; V.run.q.built.splice(i, 1); render(); break;
+    case 'run-clear': if (!V.run || V.run.answered) return; V.run.q.built = []; render(); break;
+    case 'run-check':
+      if (!V.run || V.run.answered) return;
+      var bq = V.run.q; answerRun(bq.built.map(function(x){ return bq.tokens[x]; }).join(' ') === bq.tokens.join(' '));
+      break;
+    case 'run-dunno':
+      if (!V.run || V.run.answered) return;
+      if (V.run.q.type === 'build') V.run.q.built = []; answerRun(false); break;
+    case 'run-next':
+      var RN = V.run; if (!RN) return;
+      RN.i++; nextQ(RN); if (!RN.q) finishRun(RN);
+      render(); try { window.scrollTo(0, 0); } catch (err) {}
+      if (RN.q && RN.q.type === 'dict') speak(tw(RN.q.item).w, false);
+      break;
+    case 'open-medal': go('medal', {theme:el.getAttribute('data-id')}); break;
+    case 'medal-dl': downloadMedal(themeById(el.getAttribute('data-id'))); break;
+    case 'open-mission': fotoMsg = ''; go('mission', {mission:el.getAttribute('data-id'), back:V.screen === 'home' ? 'home' : 'theme'}); break;
+    case 'mission-back':
+      if (V.back === 'theme') { var mt = missionById(V.mission); go('theme', {theme:mt.theme, tab:'trail'}); } else go('home');
+      break;
+    case 'mis-mark': TR().missions[V.mission] = {done:true, date:today()}; act(); save(); render(); break;
+    case 'mis-unmark': delete TR().missions[V.mission]; setFoto(S.target + ':' + V.mission, null); fotoMsg = ''; save(); render(); break;
+    case 'foto-del': setFoto(S.target + ':' + V.mission, null); fotoMsg = ''; render(); break;
+    case 'tab': V.tab = v; if (v === 'cards') V.anim = true; render(); break;
+    case 'card-prev': moveCard(-1); break;
+    case 'card-next': moveCard(1); break;
+    case 'card-dot': V.idx = i; V.anim = true; render(); break;
+    case 'learn': learn(el.getAttribute('data-id')); render(); break;
+    case 'say': speak(SAY[i], false); break;
+    case 'say-slow': speak(SAY[i], true); break;
+    case 'dlg-all': V.dlgAll = !V.dlgAll; V.dlgHide = {}; render(); break;
+    case 'dlg-line':
+      var cur = (V.dlgHide[i] !== undefined) ? V.dlgHide[i] : V.dlgAll;
+      V.dlgHide[i] = !cur; render(); break;
+    case 'quiz-start': V.quiz = makeQuiz(themeById(V.theme)); render(); break;
+    case 'quiz-opt':
+      if (!Q || Q.answered) return;
+      if (q.type === 'cloze') { Q.picked = +v; answerQuiz(q.options[+v] === q.answer); }
+      else { Q.picked = v; answerQuiz(v === q.item.id); }
+      break;
+    case 'quiz-build': if (!Q || Q.answered) return; if (q.built.indexOf(i) < 0) q.built.push(i); render(); break;
+    case 'quiz-unbuild': if (!Q || Q.answered) return; q.built.splice(i, 1); render(); break;
+    case 'quiz-clear': if (!Q || Q.answered) return; q.built = []; render(); break;
+    case 'quiz-check':
+      if (!Q || Q.answered) return;
+      answerQuiz(q.built.map(function(x){ return q.tokens[x]; }).join(' ') === q.tokens.join(' '));
+      break;
+    case 'quiz-next': Q.i++; Q.answered = false; Q.picked = null; render(); try { window.scrollTo(0, 0); } catch (err) {} break;
+    case 'rev-show': V.review.shown = true; render(); break;
+    case 'rev-ok': case 'rev-miss':
+      var R = V.review, it = R.queue[R.i], ok = a === 'rev-ok';
+      grade(S.target, it.id, ok); act(); R.n++; if (ok) R.ok++;
+      if (!ok && !R.retry[it.id]) { R.retry[it.id] = 1; R.queue.push(it); }
+      R.i++; R.shown = false; V.anim = true; save(); render(); break;
+    case 'settings': document.getElementById('sheet').hidden = false; renderSheet(); break;
+    case 'close-settings': document.getElementById('sheet').hidden = true; break;
+    case 'set-native': if (UI[v]) { S.native = v; save(); render(); } break;
+    case 'set-target': changeTarget(v); break;
+    case 'set-goal': S.goal = +v; save(); render(); break;
+    case 'welcome-ok': S.welcomed = true; save(); render(); break;
+  }
+});
+/* v3: resposta escrita (Enter ou botão Verificar) */
+document.addEventListener('submit', function(e){
+  if (!e.target || e.target.id !== 'ansform') return;
+  e.preventDefault();
+  var R = V.run; if (!R || R.answered || !R.q) return;
+  var inp = document.getElementById('ans'), typed = inp ? inp.value : '';
+  if (!typed.trim()) { if (inp) inp.focus(); return; }
+  R.typed = typed;
+  var c = checkText(typed, R.q);
+  answerRun(c.ok, c.exact);
+});
+/* v3: foto da missão (comprimida, só neste aparelho) */
+document.addEventListener('change', function(e){
+  if (!e.target || e.target.id !== 'foto-in') return;
+  var f = e.target.files && e.target.files[0], key = S.target + ':' + V.mission;
+  if (!f) return;
+  shrinkPhoto(f, function(data){
+    fotoMsg = (data && setFoto(key, data)) ? '' : t('misPhotoErr');
+    render();
+  });
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && !document.getElementById('sheet').hidden) { document.getElementById('sheet').hidden = true; return; }
+  if (V.screen === 'theme' && V.tab === 'cards' && !/INPUT|TEXTAREA/.test((e.target && e.target.tagName) || '')) {
+    if (e.key === 'ArrowLeft') moveCard(-1);
+    if (e.key === 'ArrowRight') moveCard(1);
+  }
+});
+/* Deslizar o cartão para o lado */
+var sx = null, sy = null;
+document.addEventListener('touchstart', function(e){
+  var c = e.target.closest && e.target.closest('#wordcard'); if (!c) { sx = null; return; }
+  sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+}, {passive:true});
+document.addEventListener('touchend', function(e){
+  if (sx === null) return;
+  var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) moveCard(dx < 0 ? 1 : -1);
+}, {passive:true});
+
+/* ================= Minutos de estudo =================
+   Contam de 5 em 5 s enquanto a página está visível, num ecrã de estudo, e houve um toque no último minuto e meio. */
+var lastAct = Date.now();
+['pointerdown', 'keydown', 'touchstart'].forEach(function(ev){ document.addEventListener(ev, function(){ lastAct = Date.now(); }, {passive:true}); });
+setInterval(function(){
+  if (document.visibilityState !== 'visible') return;
+  if (['theme', 'review', 'step', 'run', 'mission'].indexOf(V.screen) < 0) return;
+  if (Date.now() - lastAct > 90000) return;
+  var r = dayRec(), before = Math.floor(r.sec / 60);
+  r.sec += 5; save();
+  if (Math.floor(r.sec / 60) !== before) updateHeader();
+}, 5000);
+
+/* ================= Arranque ================= */
+if (hasTTS()) {
+  refreshVoices();
+  var onVoices = function(){ var had = canSpeak(); refreshVoices(); if (had !== canSpeak()) render(); };
+  try { window.speechSynthesis.addEventListener('voiceschanged', onVoices); }
+  catch (e) { try { window.speechSynthesis.onvoiceschanged = onVoices; } catch (e2) {} }
+}
+render();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "972980df131245919653605cc031fd6a"}'></script><!-- End Cloudflare Web Analytics -->
