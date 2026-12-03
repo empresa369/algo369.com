@@ -52,6 +52,13 @@ h1{font-size:1.35rem}h2{font-size:1.02rem}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .bolinhas{display:flex;gap:5px;flex-wrap:wrap}.bolinhas span{width:16px;height:16px;border-radius:50%;border:2px solid var(--accent)}.bolinhas span.f{background:var(--accent)}.bolinhas span.x{border-color:var(--warn);background:var(--warn)}
 .bar{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}.bar i.over{background:var(--danger)}
+.desafio{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}.desafio p{margin:0}.desafio .sub{color:var(--muted);font-size:.84rem}
+.desafio .l{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.desafio .l b{min-width:0;overflow-wrap:anywhere}
+.selo{font:700 .76rem var(--f-ui);padding:3px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.desafio.ok{border-color:var(--accent)}.desafio.ok .selo{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.desafio.falhou .selo{color:var(--warn)}
+.desafio .row{align-items:flex-end}.desafio .row .btn{flex:0 1 auto}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;align-self:flex-start;padding:2px 0;font:600 .84rem var(--f-ui)}
+.medalhas{font:800 1.3rem var(--f-ui);margin:0}.atalho{text-align:left;cursor:pointer;font:inherit;color:var(--ink);width:100%}.atalho b{font-size:1rem}
 .cat{display:flex;flex-direction:column;gap:4px}.cat .l{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
 .lista{display:flex;flex-direction:column}
 .mov{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -123,6 +130,11 @@ como_se_chama:"Como se chama?",quem_familia:"Quem faz parte da família?",nota_s
 ph_seu_nome:"O seu nome",ph_nome_opc:"Nome (opcional)",nome_n:"Nome {n}",tirar_pessoa:"Tirar esta pessoa",mais_pessoa:"+ Mais uma pessoa",moeda:"Moeda",comecar:"Começar",bem_vindo:"Bem-vindo ao {app}",
 privacidade:"🔒 Os vossos números ficam só neste aparelho. Ninguém os vê, nem nós. Em breve: partilhar com a família, cifrado, para todos verem o mesmo mês em cada telemóvel.",
 tab_mes:"O mês",tab_casa:"Casa",tab_compras:"Compras",tab_plano:"Plano",tab_historico:"Mês a mês",
+tab_desafios:"Desafios",d_tit:"Desafios do mês",d_nota:"Até 3 desafios por mês. A app acompanha tudo sozinha, a partir dos registos.",d_vazio:"Ainda sem desafios neste mês. Há sugestões em baixo.",d_passado_vazio:"Neste mês não houve desafios.",d_futuro:"Os desafios escolhem-se no próprio mês.",d_escolher:"Escolher um desafio",d_max:"Já há 3 desafios este mês: é o máximo, para dar para cumprir.",d_aceitar:"Aceitar",d_tirar:"Tirar o desafio",
+d_poupar_tit:"Poupar {v} este mês",d_poupar_desc:"No fim do mês, as entradas menos os gastos têm de chegar a este valor.",d_poupar_prog:"Para já sobram {v} de {alvo}",d_comer_tit:"No máximo {n} refeições fora",d_comer_desc:"Cozinhar mais em casa. Contam os registos em «{cat}».",d_comer_prog:"{n} de {m} refeições fora",
+d_cat_tit:"Menos {p}% em «{cat}»",d_cat_desc:"No mês passado foram {v}. Este mês, o limite é {lim}.",d_cat_prog:"{v} de {lim}",d_semana_tit:"7 dias seguidos sem gastos extra",d_semana_desc:"Uma semana sem gastos em: {cats}.",d_semana_prog:"Melhor sequência: {n} de 7 dias",d_quantas:"Quantas",
+d_curso:"Em curso",d_ok:"Conseguido",d_falhou:"Fica para a próxima",t_d_aceite:"Desafio aceite. Força!",t_d_tirado:"Desafio tirado.",d_medalhas:"🏅 Medalhas",d_medalhas_n:"Desafios conseguidos: {n}",d_medalhas_vazio:"A primeira medalha chega com o primeiro desafio cumprido.",
+d_atalho:"🎯 Desafios do mês",d_atalho_n:"Em curso: {c} · Conseguidos: {o}",d_atalho_vazio:"Poupar mais, cozinhar mais em casa: há desafios à espera.",
 entradas:"Entradas",gastos:"Gastos",sobrou:"Sobrou",faltou:"Faltou",quem_gastou_oque:"Quem gastou o quê",
 do_comum:"{v} do dinheiro comum",do_proprio:"{v} do próprio dinheiro",do_de:"{v} do dinheiro de {nome}",
 pessoa_gastou:"{nome} gastou {gas}",pessoa_gastou_recebeu:"{nome} gastou {gas} e recebeu {ent}",sem_gastos_este:"Ainda sem gastos este mês.",
@@ -184,6 +196,11 @@ como_se_chama:"Qual é o seu nome?",quem_familia:"Quem faz parte da família?",n
 ph_seu_nome:"Seu nome",ph_nome_opc:"Nome (opcional)",nome_n:"Nome {n}",tirar_pessoa:"Remover esta pessoa",mais_pessoa:"+ Mais uma pessoa",moeda:"Moeda",comecar:"Começar",bem_vindo:"Bem-vindo ao {app}",
 privacidade:"🔒 Seus números ficam só neste aparelho. Ninguém vê, nem a gente. Em breve: compartilhar com a família, com criptografia, para todo mundo ver o mesmo mês no próprio celular.",
 tab_mes:"O mês",tab_casa:"Casa",tab_compras:"Compras",tab_plano:"Plano",tab_historico:"Mês a mês",
+tab_desafios:"Desafios",d_tit:"Desafios do mês",d_nota:"Até 3 desafios por mês. O app acompanha tudo sozinho, a partir dos registros.",d_vazio:"Ainda sem desafios neste mês. Tem sugestões aqui embaixo.",d_passado_vazio:"Neste mês não teve desafios.",d_futuro:"Os desafios são escolhidos no próprio mês.",d_escolher:"Escolher um desafio",d_max:"Já tem 3 desafios este mês: é o máximo, para dar para cumprir.",d_aceitar:"Aceitar",d_tirar:"Tirar o desafio",
+d_poupar_tit:"Economizar {v} este mês",d_poupar_desc:"No fim do mês, as entradas menos os gastos precisam chegar a esse valor.",d_poupar_prog:"Por enquanto sobram {v} de {alvo}",d_comer_tit:"No máximo {n} refeições fora",d_comer_desc:"Cozinhar mais em casa. Contam os registros em “{cat}”.",d_comer_prog:"{n} de {m} refeições fora",
+d_cat_tit:"{p}% a menos em “{cat}”",d_cat_desc:"No mês passado foram {v}. Este mês, o limite é {lim}.",d_cat_prog:"{v} de {lim}",d_semana_tit:"7 dias seguidos sem gastos extras",d_semana_desc:"Uma semana sem gastos em: {cats}.",d_semana_prog:"Melhor sequência: {n} de 7 dias",d_quantas:"Quantas",
+d_curso:"Em andamento",d_ok:"Cumprido",d_falhou:"Fica para a próxima",t_d_aceite:"Desafio aceito. Bora!",t_d_tirado:"Desafio removido.",d_medalhas:"🏅 Medalhas",d_medalhas_n:"Desafios cumpridos: {n}",d_medalhas_vazio:"A primeira medalha chega com o primeiro desafio cumprido.",
+d_atalho:"🎯 Desafios do mês",d_atalho_n:"Em andamento: {c} · Cumpridos: {o}",d_atalho_vazio:"Economizar mais, cozinhar mais em casa: tem desafios esperando.",
 entradas:"Entradas",gastos:"Gastos",sobrou:"Sobrou",faltou:"Faltou",quem_gastou_oque:"Quem gastou o quê",
 do_comum:"{v} do dinheiro comum",do_proprio:"{v} do próprio dinheiro",do_de:"{v} do dinheiro de {nome}",
 pessoa_gastou:"{nome} gastou {gas}",pessoa_gastou_recebeu:"{nome} gastou {gas} e recebeu {ent}",sem_gastos_este:"Nenhum gasto ainda este mês.",
@@ -245,6 +262,11 @@ como_se_chama:"What's your name?",quem_familia:"Who's in the family?",nota_so:"Y
 ph_seu_nome:"Your name",ph_nome_opc:"Name (optional)",nome_n:"Name {n}",tirar_pessoa:"Remove this person",mais_pessoa:"+ Add another person",moeda:"Currency",comecar:"Start",bem_vindo:"Welcome to {app}",
 privacidade:"🔒 Your numbers stay on this device only. Nobody sees them, not even us. Coming soon: encrypted sharing with your family, so everyone sees the same month on their own phone.",
 tab_mes:"Month",tab_casa:"Household",tab_compras:"Shopping",tab_plano:"Plan",tab_historico:"Month by month",
+tab_desafios:"Challenges",d_tit:"This month's challenges",d_nota:"Up to 3 challenges a month. The app keeps track on its own, from your entries.",d_vazio:"No challenges this month yet. There are suggestions below.",d_passado_vazio:"No challenges that month.",d_futuro:"Challenges are picked during the month itself.",d_escolher:"Pick a challenge",d_max:"There are already 3 challenges this month: that's the limit, so they stay doable.",d_aceitar:"Accept",d_tirar:"Remove challenge",
+d_poupar_tit:"Save {v} this month",d_poupar_desc:"At the end of the month, income minus spending must reach this amount.",d_poupar_prog:"So far {v} of {alvo} left over",d_comer_tit:"At most {n} meals out",d_comer_desc:"Cook at home more. Counts entries under “{cat}”.",d_comer_prog:"{n} of {m} meals out",
+d_cat_tit:"{p}% less on “{cat}”",d_cat_desc:"Last month it was {v}. This month the limit is {lim}.",d_cat_prog:"{v} of {lim}",d_semana_tit:"7 days in a row with no extras",d_semana_desc:"A week with no spending on: {cats}.",d_semana_prog:"Best streak: {n} of 7 days",d_quantas:"How many",
+d_curso:"In progress",d_ok:"Done",d_falhou:"Next time",t_d_aceite:"Challenge accepted. You've got this!",t_d_tirado:"Challenge removed.",d_medalhas:"🏅 Medals",d_medalhas_n:"Challenges completed: {n}",d_medalhas_vazio:"The first medal comes with the first challenge completed.",
+d_atalho:"🎯 This month's challenges",d_atalho_n:"In progress: {c} · Done: {o}",d_atalho_vazio:"Save more, cook at home more: there are challenges waiting.",
 entradas:"Income",gastos:"Spending",sobrou:"Left over",faltou:"Short by",quem_gastou_oque:"Who spent what",
 do_comum:"{v} from shared money",do_proprio:"{v} from their own money",do_de:"{v} from {nome}'s money",
 pessoa_gastou:"{nome} spent {gas}",pessoa_gastou_recebeu:"{nome} spent {gas} and received {ent}",sem_gastos_este:"No spending yet this month.",
@@ -306,6 +328,11 @@ como_se_chama:"Comment tu t'appelles ?",quem_familia:"Qui fait partie de la fam
 ph_seu_nome:"Ton prénom",ph_nome_opc:"Prénom (facultatif)",nome_n:"Prénom {n}",tirar_pessoa:"Retirer cette personne",mais_pessoa:"+ Une personne de plus",moeda:"Devise",comecar:"Commencer",bem_vindo:"Bienvenue dans {app}",
 privacidade:"🔒 Tes chiffres restent uniquement sur cet appareil. Personne ne les voit, pas même nous. Bientôt : le partage chiffré avec ta famille, pour que chacun voie le même mois sur son téléphone.",
 tab_mes:"Le mois",tab_casa:"Maison",tab_compras:"Courses",tab_plano:"Plan",tab_historico:"Historique",
+tab_desafios:"Défis",d_tit:"Défis du mois",d_nota:"Jusqu'à 3 défis par mois. L'app suit tout toute seule, à partir des saisies.",d_vazio:"Pas encore de défi ce mois-ci. Tu trouveras des suggestions plus bas.",d_passado_vazio:"Aucun défi ce mois-là.",d_futuro:"Les défis se choisissent pendant le mois même.",d_escolher:"Choisir un défi",d_max:"Il y a déjà 3 défis ce mois-ci : c'est le maximum, pour qu'ils restent faisables.",d_aceitar:"Accepter",d_tirar:"Retirer le défi",
+d_poupar_tit:"Épargner {v} ce mois-ci",d_poupar_desc:"À la fin du mois, les entrées moins les dépenses doivent atteindre ce montant.",d_poupar_prog:"Pour l'instant, il reste {v} sur {alvo}",d_comer_tit:"Au maximum {n} repas à l'extérieur",d_comer_desc:"Cuisiner davantage à la maison. Compte les saisies dans « {cat} ».",d_comer_prog:"{n} repas à l'extérieur sur {m}",
+d_cat_tit:"{p} % de moins en « {cat} »",d_cat_desc:"Le mois passé : {v}. Ce mois-ci, la limite est de {lim}.",d_cat_prog:"{v} sur {lim}",d_semana_tit:"7 jours de suite sans dépenses superflues",d_semana_desc:"Une semaine sans dépenses en : {cats}.",d_semana_prog:"Meilleure série : {n} jours sur 7",d_quantas:"Combien",
+d_curso:"En cours",d_ok:"Réussi",d_falhou:"La prochaine fois",t_d_aceite:"Défi accepté. Courage !",t_d_tirado:"Défi retiré.",d_medalhas:"🏅 Médailles",d_medalhas_n:"Défis réussis : {n}",d_medalhas_vazio:"La première médaille arrive avec le premier défi réussi.",
+d_atalho:"🎯 Défis du mois",d_atalho_n:"En cours : {c} · Réussis : {o}",d_atalho_vazio:"Épargner plus, cuisiner davantage à la maison : des défis t'attendent.",
 entradas:"Revenus",gastos:"Dépenses",sobrou:"Reste",faltou:"Déficit",quem_gastou_oque:"Qui a dépensé quoi",
 do_comum:"{v} de l'argent commun",do_proprio:"{v} de son propre argent",do_de:"{v} de l'argent de {nome}",
 pessoa_gastou:"{nome} a dépensé {gas}",pessoa_gastou_recebeu:"{nome} a dépensé {gas} et reçu {ent}",sem_gastos_este:"Pas encore de dépenses ce mois-ci.",
@@ -367,6 +394,11 @@ como_se_chama:"Wie heißt du?",quem_familia:"Wer gehört zur Familie?",nota_so:"
 ph_seu_nome:"Dein Name",ph_nome_opc:"Name (optional)",nome_n:"Name {n}",tirar_pessoa:"Diese Person entfernen",mais_pessoa:"+ Noch eine Person",moeda:"Währung",comecar:"Los geht’s",bem_vindo:"Willkommen bei {app}",
 privacidade:"🔒 Deine Zahlen bleiben nur auf diesem Gerät. Niemand sieht sie, auch wir nicht. Bald: verschlüsselt mit der Familie teilen, damit alle auf ihrem Handy denselben Monat sehen.",
 tab_mes:"Monat",tab_casa:"Zuhause",tab_compras:"Einkauf",tab_plano:"Plan",tab_historico:"Verlauf",
+tab_desafios:"Challenges",d_tit:"Challenges des Monats",d_nota:"Bis zu 3 Challenges pro Monat. Die App verfolgt alles selbst, anhand der Einträge.",d_vazio:"Diesen Monat noch keine Challenge. Vorschläge findest du weiter unten.",d_passado_vazio:"In diesem Monat gab es keine Challenges.",d_futuro:"Challenges wählt man im laufenden Monat.",d_escolher:"Challenge wählen",d_max:"Diesen Monat gibt es schon 3 Challenges: Das ist das Maximum, damit sie machbar bleiben.",d_aceitar:"Annehmen",d_tirar:"Challenge entfernen",
+d_poupar_tit:"Diesen Monat {v} sparen",d_poupar_desc:"Am Monatsende müssen die Einnahmen minus die Ausgaben diesen Betrag erreichen.",d_poupar_prog:"Bisher bleiben {v} von {alvo} übrig",d_comer_tit:"Höchstens {n}-mal auswärts essen",d_comer_desc:"Mehr zu Hause kochen. Gezählt werden die Einträge unter „{cat}“.",d_comer_prog:"Auswärts gegessen: {n} von {m}",
+d_cat_tit:"{p} % weniger für „{cat}“",d_cat_desc:"Letzten Monat waren es {v}. Diesen Monat liegt die Grenze bei {lim}.",d_cat_prog:"{v} von {lim}",d_semana_tit:"7 Tage am Stück ohne Extra-Ausgaben",d_semana_desc:"Eine Woche ohne Ausgaben für: {cats}.",d_semana_prog:"Beste Serie: {n} von 7 Tagen",d_quantas:"Wie oft",
+d_curso:"Läuft",d_ok:"Geschafft",d_falhou:"Nächstes Mal",t_d_aceite:"Challenge angenommen. Du schaffst das!",t_d_tirado:"Challenge entfernt.",d_medalhas:"🏅 Medaillen",d_medalhas_n:"Geschaffte Challenges: {n}",d_medalhas_vazio:"Die erste Medaille gibt es mit der ersten geschafften Challenge.",
+d_atalho:"🎯 Challenges des Monats",d_atalho_n:"Läuft: {c} · Geschafft: {o}",d_atalho_vazio:"Mehr sparen, öfter zu Hause kochen: Challenges warten auf dich.",
 entradas:"Einnahmen",gastos:"Ausgaben",sobrou:"Übrig",faltou:"Fehlt",quem_gastou_oque:"Wer was ausgegeben hat",
 do_comum:"{v} aus dem gemeinsamen Geld",do_proprio:"{v} aus eigenem Geld",do_de:"{v} aus dem Geld von {nome}",
 pessoa_gastou:"{nome} hat {gas} ausgegeben",pessoa_gastou_recebeu:"{nome} hat {gas} ausgegeben und {ent} erhalten",sem_gastos_este:"Diesen Monat noch keine Ausgaben.",
@@ -428,6 +460,11 @@ como_se_chama:"Come ti chiami?",quem_familia:"Chi fa parte della famiglia?",nota
 ph_seu_nome:"Il tuo nome",ph_nome_opc:"Nome (facoltativo)",nome_n:"Nome {n}",tirar_pessoa:"Togli questa persona",mais_pessoa:"+ Un'altra persona",moeda:"Valuta",comecar:"Inizia",bem_vindo:"Ti diamo il benvenuto in {app}",
 privacidade:"🔒 I tuoi numeri restano solo su questo dispositivo. Nessuno li vede, nemmeno noi. Prossimamente: condivisione cifrata con la famiglia, così ognuno vede lo stesso mese sul proprio telefono.",
 tab_mes:"Il mese",tab_casa:"Casa",tab_compras:"Acquisti",tab_plano:"Piano",tab_historico:"Mese per mese",
+tab_desafios:"Sfide",d_tit:"Sfide del mese",d_nota:"Fino a 3 sfide al mese. L'app tiene il conto da sola, in base alle registrazioni.",d_vazio:"Ancora nessuna sfida questo mese. Trovi dei suggerimenti qui sotto.",d_passado_vazio:"In questo mese non ci sono state sfide.",d_futuro:"Le sfide si scelgono nel mese stesso.",d_escolher:"Scegli una sfida",d_max:"Ci sono già 3 sfide questo mese: è il massimo, perché restino fattibili.",d_aceitar:"Accetta",d_tirar:"Togli la sfida",
+d_poupar_tit:"Risparmiare {v} questo mese",d_poupar_desc:"A fine mese, le entrate meno le spese devono arrivare a questo importo.",d_poupar_prog:"Per ora avanzano {v} su {alvo}",d_comer_tit:"Al massimo {n} pasti fuori",d_comer_desc:"Cucinare di più a casa. Contano le registrazioni in «{cat}».",d_comer_prog:"{n} pasti fuori su {m}",
+d_cat_tit:"Il {p}% in meno in «{cat}»",d_cat_desc:"Il mese scorso: {v}. Questo mese il limite è {lim}.",d_cat_prog:"{v} su {lim}",d_semana_tit:"7 giorni di fila senza spese extra",d_semana_desc:"Una settimana senza spese in: {cats}.",d_semana_prog:"Serie migliore: {n} giorni su 7",d_quantas:"Quanti",
+d_curso:"In corso",d_ok:"Riuscita",d_falhou:"Sarà per la prossima",t_d_aceite:"Sfida accettata. Forza!",t_d_tirado:"Sfida tolta.",d_medalhas:"🏅 Medaglie",d_medalhas_n:"Sfide riuscite: {n}",d_medalhas_vazio:"La prima medaglia arriva con la prima sfida riuscita.",
+d_atalho:"🎯 Sfide del mese",d_atalho_n:"In corso: {c} · Riuscite: {o}",d_atalho_vazio:"Risparmiare di più, cucinare di più a casa: ci sono sfide che ti aspettano.",
 entradas:"Entrate",gastos:"Spese",sobrou:"Avanzo",faltou:"Mancano",quem_gastou_oque:"Chi ha speso cosa",
 do_comum:"{v} dai soldi in comune",do_proprio:"{v} di tasca propria",do_de:"{v} dai soldi di {nome}",
 pessoa_gastou:"{nome} ha speso {gas}",pessoa_gastou_recebeu:"{nome} ha speso {gas} e ricevuto {ent}",sem_gastos_este:"Ancora nessuna spesa questo mese.",
@@ -489,6 +526,11 @@ como_se_chama:"¿Cómo te llamas?",quem_familia:"¿Quién forma parte de la fami
 ph_seu_nome:"Tu nombre",ph_nome_opc:"Nombre (opcional)",nome_n:"Nombre {n}",tirar_pessoa:"Quitar a esta persona",mais_pessoa:"+ Una persona más",moeda:"Moneda",comecar:"Empezar",bem_vindo:"Te damos la bienvenida a {app}",
 privacidade:"🔒 Tus datos se quedan solo en este dispositivo. Nadie los ve, ni siquiera nosotros. Próximamente: compartirlo con tu familia, cifrado, para que todos vean el mismo mes, cada uno en su teléfono.",
 tab_mes:"El mes",tab_casa:"Casa",tab_compras:"La compra",tab_plano:"Plan",tab_historico:"Mes a mes",
+tab_desafios:"Retos",d_tit:"Retos del mes",d_nota:"Hasta 3 retos al mes. La app lo sigue todo sola, a partir de los movimientos.",d_vazio:"Aún no hay retos este mes. Tienes sugerencias más abajo.",d_passado_vazio:"Ese mes no hubo retos.",d_futuro:"Los retos se eligen durante el propio mes.",d_escolher:"Elige un reto",d_max:"Ya hay 3 retos este mes: es el máximo, para que se puedan cumplir.",d_aceitar:"Aceptar",d_tirar:"Quitar el reto",
+d_poupar_tit:"Ahorrar {v} este mes",d_poupar_desc:"A final de mes, los ingresos menos los gastos tienen que llegar a este importe.",d_poupar_prog:"De momento sobran {v} de {alvo}",d_comer_tit:"Como máximo {n} comidas fuera",d_comer_desc:"Cocinar más en casa. Cuentan los movimientos en «{cat}».",d_comer_prog:"{n} de {m} comidas fuera",
+d_cat_tit:"Un {p} % menos en «{cat}»",d_cat_desc:"El mes pasado fueron {v}. Este mes, el límite es {lim}.",d_cat_prog:"{v} de {lim}",d_semana_tit:"7 días seguidos sin gastos extra",d_semana_desc:"Una semana sin gastos en: {cats}.",d_semana_prog:"Mejor racha: {n} de 7 días",d_quantas:"Cuántas",
+d_curso:"En curso",d_ok:"Conseguido",d_falhou:"Para la próxima",t_d_aceite:"Reto aceptado. ¡Ánimo!",t_d_tirado:"Reto quitado.",d_medalhas:"🏅 Medallas",d_medalhas_n:"Retos conseguidos: {n}",d_medalhas_vazio:"La primera medalla llega con el primer reto conseguido.",
+d_atalho:"🎯 Retos del mes",d_atalho_n:"En curso: {c} · Conseguidos: {o}",d_atalho_vazio:"Ahorrar más, cocinar más en casa: hay retos esperándote.",
 entradas:"Ingresos",gastos:"Gastos",sobrou:"Sobra",faltou:"Falta",quem_gastou_oque:"Quién gasta qué",
 do_comum:"{v} del dinero común",do_proprio:"{v} de su propio dinero",do_de:"{v} del dinero de {nome}",
 pessoa_gastou:"{nome} ha gastado {gas}",pessoa_gastou_recebeu:"{nome} ha gastado {gas} y ha recibido {ent}",sem_gastos_este:"Todavía no hay gastos este mes.",
@@ -566,7 +608,7 @@ const LOC=(()=>{try{return Intl.NumberFormat(navigator.language).resolvedOptions
 function lerJ(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
 function gravaJ(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function novoId(){try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2)}}
-function vazio(){return {movs:[],compras:[],tarefas:[],encomendas:[],mem:{compras:{},notas:{}}}}
+function vazio(){return {movs:[],compras:[],tarefas:[],encomendas:[],desafios:[],mem:{compras:{},notas:{}}}}
 const S={cfg:lerJ(K.cfg),d:Object.assign(vazio(),lerJ(K.dados)||{}),vista:"mes",mes:hojeMes(),eu:null,form:null,apagar:null,setup:null,repor:null,apagarTudo:false};
 S.eu=(()=>{try{return localStorage.getItem(K.eu)}catch(e){return null}})();
 S.d.mem=Object.assign({compras:{},notas:{}},S.d.mem||{});
@@ -631,7 +673,7 @@ function privacidade(){return el("p",{class:"privado"},t("privacidade"))}
 function desenhaTopo(){
   const eu=document.getElementById("eu"),ms=membros();
   eu.replaceChildren(...(ms.length>1?ms.map(m=>el("button",{type:"button",class:"pill cor"+(quemSou()===m.id?" on":""),style:"--cor:var(--c"+m.cor+")","aria-pressed":String(quemSou()===m.id),onclick:()=>{S.eu=m.id;try{localStorage.setItem(K.eu,m.id)}catch(e){}desenha()}},m.nome)):[]));
-  const tabs=S.cfg?["mes","casa","compras","plano","historico"]:[];
+  const tabs=S.cfg?["mes","desafios","casa","compras","plano","historico"]:[];
   document.getElementById("tabs").replaceChildren(...tabs.map(k=>el("button",{type:"button",role:"tab",class:"pill"+(S.vista===k?" on":""),"aria-selected":String(S.vista===k),onclick:()=>{S.vista=k;S.form=null;S.apagarTudo=false;S.repor=null;desenha()}},t("tab_"+k))));
   document.getElementById("mNome").textContent=nomeMes(S.mes)}
 
@@ -651,6 +693,8 @@ function vistaMes(){
     el("div",{},el("small",{},t("entradas")),el("b",{class:"num"},din(r.ent))),
     el("div",{},el("small",{},t("gastos")),el("b",{class:"num"},din(r.gas))),
     el("div",{},el("small",{},sob>=0?t("sobrou"):t("faltou")),el("b",{class:"num",style:"color:"+(sob>=0?"var(--accent)":"var(--danger)")},din(Math.abs(sob)))))));
+  if(S.mes===hojeMes()){const ds=S.d.desafios.filter(d=>d.mes===S.mes).map(estadoDesafio),o=ds.filter(e=>e.est==="ok").length,c=ds.filter(e=>e.est==="curso").length;
+    frag.push(el("button",{type:"button",class:"card atalho",onclick:()=>{S.vista="desafios";desenha()}},el("b",{},t("d_atalho")),el("span",{class:"nota"},ds.length?t("d_atalho_n",{c,o}):t("d_atalho_vazio"))))}
   if(membros().length>1){
     const pes=el("section",{class:"card"},el("h2",{},t("quem_gastou_oque")));
     for(const [id,q] of Object.entries(r.por)){
@@ -690,6 +734,63 @@ function fixos(){const agora=new Set(doMes(S.mes).map(x=>x.tipo+"|"+x.cat+"|"+ch
     for(const x of doMes(m)){if(!x.nota)continue;const k=x.tipo+"|"+x.cat+"|"+chave(x.nota);if(vistos.has(k))continue;vistos.add(k);
       const o=cont[k]||(cont[k]={n:0,x:null});o.n++;if(!o.x||x.mes>o.x.mes)o.x=x}}
   return Object.entries(cont).filter(([k,o])=>o.n>=2&&!agora.has(k)).map(([k,o])=>o.x).sort((a,b)=>(b.valor||0)-(a.valor||0)).slice(0,8)}
+/* ---------- desafios: até 3 por mês; a app avalia sozinha a partir dos registos ---------- */
+const D_TIPOS=["poupar","comer","categoria","semana"],D_MAX=3,D_EXTRA=["comer","lazer","roupa","presentes"],D_CATS=["mercado","comer","transporte","roupa","lazer","presentes","viagens","outros"];
+function arred(v){const p=v>=1000?50:v>=100?10:5;return Math.max(p,Math.round(v/p)*p)}
+function diasDoMes(m){const [a,b]=m.split("-").map(Number);return new Date(a,b,0).getDate()}
+function limCat(d){return Math.round(d.base*(1-d.pct/100)*100)/100}
+function sugestoes(){const ant=resumo(mudaMes(S.mes,-1)),s=[];
+  s.push({tipo:"poupar",alvo:ant.ent>0?arred(ant.ent*0.1):100});
+  s.push({tipo:"comer",alvo:Math.max(1,(ant.comer||(+S.cfg.refeicoesFora)||5)-1)});
+  let m=null;for(const c of D_CATS){const v=ant.cat[c]||0;if(v>0&&(!m||v>m[1]))m=[c,v]}
+  if(m)s.push({tipo:"categoria",cat:m[0],pct:10,base:Math.round(m[1]*100)/100});
+  if(diasDoMes(S.mes)-(+hojeDia().slice(8))+1>=7)s.push({tipo:"semana",alvo:7});
+  return s}
+function tituloDesafio(d){return d.tipo==="poupar"?t("d_poupar_tit",{v:din(d.alvo)}):d.tipo==="comer"?t("d_comer_tit",{n:d.alvo}):d.tipo==="categoria"?t("d_cat_tit",{p:d.pct,cat:catNome("gasto",d.cat)}):t("d_semana_tit")}
+function descDesafio(d){return d.tipo==="poupar"?t("d_poupar_desc"):d.tipo==="comer"?t("d_comer_desc",{cat:t("cat_comer")}):d.tipo==="categoria"?t("d_cat_desc",{v:din(d.base),lim:din(limCat(d))}):t("d_semana_desc",{cats:D_EXTRA.map(c=>t("cat_"+c)).join(", ")})}
+function estadoDesafio(d){const r=resumo(d.mes),passado=d.mes<hojeMes();
+  if(d.tipo==="poupar"){const v=r.ent-r.gas;return {pct:Math.max(0,Math.min(100,v/d.alvo*100)),prog:t("d_poupar_prog",{v:din(Math.max(0,v)),alvo:din(d.alvo)}),est:passado?(v>=d.alvo?"ok":"falhou"):"curso"}}
+  if(d.tipo==="comer"){const n=r.comer;return {pct:Math.min(100,n/d.alvo*100),limite:true,prog:t("d_comer_prog",{n,m:d.alvo}),est:n>d.alvo?"falhou":passado?"ok":"curso"}}
+  if(d.tipo==="categoria"){const lim=limCat(d),v=r.cat[d.cat]||0;return {pct:Math.min(100,v/Math.max(lim,0.01)*100),limite:true,prog:t("d_cat_prog",{v:din(v),lim:din(lim)}),est:v>lim?"falhou":passado?"ok":"curso"}}
+  /* semana: 7 dias seguidos sem gastos extra, contados a partir do dia em que aceitaram e só até hoje */
+  const ini=String(d.criado||"").slice(0,7)===d.mes?Math.min(31,Math.max(1,Math.floor(+String(d.criado).slice(8,10))||1)):1,fim=d.mes===hojeMes()?+hojeDia().slice(8):diasDoMes(d.mes);
+  const comExtra=new Set(doMes(d.mes).filter(x=>x.tipo==="gasto"&&D_EXTRA.includes(x.cat)).map(x=>+String(x.data).slice(8)));
+  let seq=0,melhor=0;for(let i=ini;i<=fim;i++){seq=comExtra.has(i)?0:seq+1;if(seq>melhor)melhor=seq}
+  const n=Math.min(7,melhor);return {pct:n/7*100,prog:t("d_semana_prog",{n}),est:melhor>=7?"ok":passado?"falhou":"curso"}}
+function aceitaDesafio(g,inp){const d={id:novoId(),tipo:g.tipo,mes:hojeMes(),criado:new Date().toISOString(),por:quemSou()};
+  if(S.d.desafios.filter(x=>x.mes===d.mes).length>=D_MAX){toast(t("d_max"));return}
+  if(g.tipo==="poupar"){const v=numero(inp.value);if(!(v>0)||v>1e9){toast(t("t_valor"));return}d.alvo=Math.round(v*100)/100}
+  else if(g.tipo==="comer"){const v=Math.round(numero(inp.value));if(!(v>=1)||v>99){toast(t("t_valor"));return}d.alvo=v}
+  else if(g.tipo==="categoria"){d.cat=g.cat;d.pct=g.pct;d.base=g.base}
+  else d.alvo=7;
+  S.d.desafios.push(d);guarda();toast(t("t_d_aceite"));desenha()}
+function vistaDesafios(){
+  const atual=S.mes===hojeMes(),futuro=S.mes>hojeMes(),deste=S.d.desafios.filter(d=>d.mes===S.mes),frag=[];
+  const c=el("section",{class:"card"},el("h2",{},t("d_tit")),el("p",{class:"nota"},t("d_nota")));
+  if(!deste.length)c.append(el("p",{class:"vazio"},futuro?t("d_futuro"):atual?t("d_vazio"):t("d_passado_vazio")));
+  for(const d of deste){const e=estadoDesafio(d);
+    c.append(el("div",{class:"desafio "+e.est},
+      el("div",{class:"l"},el("b",{},tituloDesafio(d)),el("span",{class:"selo"},e.est==="ok"?"🏅 "+t("d_ok"):e.est==="falhou"?t("d_falhou"):t("d_curso"))),
+      el("p",{class:"sub"},descDesafio(d)),
+      el("div",{class:"bar"},el("i",{class:e.limite&&e.est==="falhou"?"over":"",style:"width:"+e.pct.toFixed(1)+"%"})),
+      el("p",{class:"sub num"},e.prog),
+      atual&&e.est!=="ok"?el("button",{type:"button",class:"link",onclick:()=>{S.d.desafios=S.d.desafios.filter(y=>y.id!==d.id);guarda();toast(t("t_d_tirado"));desenha()}},t("d_tirar")):null))}
+  frag.push(c);
+  if(atual){const s=el("section",{class:"card"},el("h2",{},t("d_escolher")));
+    if(deste.length>=D_MAX)s.append(el("p",{class:"nota"},t("d_max")));
+    else{const tem=new Set(deste.map(d=>d.tipo));
+      for(const g of sugestoes().filter(g=>!tem.has(g.tipo))){
+        const tit=el("b",{},tituloDesafio(g)),editavel=g.tipo==="poupar"||g.tipo==="comer",rot=g.tipo==="poupar"?t("valor_m",{m:S.cfg.moeda}):t("d_quantas");
+        const inp=editavel?el("input",{id:"dAlvo_"+g.tipo,class:"num",inputmode:g.tipo==="poupar"?"decimal":"numeric",value:String(g.alvo),oninput:e=>{const v=numero(e.target.value);tit.textContent=tituloDesafio(Object.assign({},g,{alvo:v>0?(g.tipo==="comer"?Math.round(v):v):0}))}}):null;
+        s.append(el("div",{class:"desafio sug","data-tipo":g.tipo},tit,el("p",{class:"sub"},descDesafio(g)),
+          el("div",{class:"row"},editavel?el("label",{class:"f"},rot,inp):null,el("button",{type:"button",class:"btn",onclick:()=>aceitaDesafio(g,inp)},t("d_aceitar")))))}}
+    frag.push(s)}
+  const ganhos=S.d.desafios.filter(d=>d.mes<=hojeMes()&&estadoDesafio(d).est==="ok").sort((a,b)=>b.mes.localeCompare(a.mes));
+  const md=el("section",{class:"card"},el("h2",{},t("d_medalhas")));
+  if(!ganhos.length)md.append(el("p",{class:"vazio"},t("d_medalhas_vazio")));
+  else md.append(el("p",{class:"medalhas num"},t("d_medalhas_n",{n:ganhos.length})),el("div",{class:"lista"},...ganhos.slice(0,12).map(d=>el("div",{class:"mov"},el("span",{"aria-hidden":"true"},"🏅"),el("div",{class:"t"},el("p",{},tituloDesafio(d)),el("p",{class:"sub"},nomeMes(d.mes)))))));
+  frag.push(md);
+  return frag}
 /* ---------- registar gasto ou entrada ---------- */
 function abreForm(extra){const eu=quemSou();S.form=Object.assign({tipo:"gasto",valor:"",quem:eu,dinheiro:membros().length>1?"comum":eu,cat:"mercado",data:hojeDia(),nota:""},extra||{});S.vista="form";desenha();setTimeout(()=>document.getElementById("fValor")?.focus(),50)}
 function vistaForm(){
@@ -785,7 +886,10 @@ function limpaCopia(j){
   const M=j.dados.mem&&typeof j.dados.mem==="object"?j.dados.mem:{},mem={compras:{},notas:{}},ok=(k,v)=>/^k:/.test(k)&&v&&typeof v==="object";
   for(const [k,v] of Object.entries(M.compras||{}).slice(0,300))if(ok(k,v)&&txt(v.nome,80).trim())mem.compras[txt(k,82)]={nome:txt(v.nome,80),preco:num(v.preco,1e7),vezes:Math.round(num(v.vezes,1e6)),ult:txt(v.ult,30)};
   for(const [k,v] of Object.entries(M.notas||{}).slice(0,300))if(ok(k,v)&&(v.tipo==="gasto"||v.tipo==="entrada")&&txt(v.nota,80).trim())mem.notas[txt(k,82)]={nota:txt(v.nota,80),cat:txt(v.cat,20),tipo:v.tipo,valor:num(v.valor,1e9),vezes:Math.round(num(v.vezes,1e6)),ult:txt(v.ult,30)};
-  return {cfg,dados:{movs,compras,tarefas,encomendas,mem}}}
+  const desafios=L("desafios").filter(x=>D_TIPOS.includes(x.tipo)&&/^\d{4}-\d{2}$/.test(String(x.mes))).slice(0,600).map(x=>{const d={id:ident(x.id)||novoId(),tipo:x.tipo,mes:String(x.mes),criado:/^\d{4}-\d{2}-\d{2}T[\d:.]+Z?$/.test(String(x.criado))?txt(x.criado,30):"",por:ident(x.por)};
+    if(x.tipo==="categoria"){if(!D_CATS.includes(x.cat))return null;d.cat=x.cat;d.pct=[10,20].includes(+x.pct)?+x.pct:10;d.base=num(x.base,1e9);return d.base>0?d:null}
+    d.alvo=x.tipo==="semana"?7:x.tipo==="comer"?Math.round(num(x.alvo,99)):num(x.alvo,1e9);return d.alvo>0?d:null}).filter(Boolean).filter((d,i,arr)=>arr.slice(0,i).filter(y=>y.mes===d.mes).length<D_MAX);
+  return {cfg,dados:{movs,compras,tarefas,encomendas,desafios,mem}}}
 document.getElementById("reporIn").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
   if(f.size>20*1048576){toast(t("t_grande"));return}
   f.text().then(s=>{const j=JSON.parse(s);
@@ -926,10 +1030,10 @@ function vistaHistorico(){
 
 /* ---------- desenhar ---------- */
 function desenha(){desenhaTopo();const v=document.getElementById("vista");
-  const partes=!S.cfg?vistaSetup():S.vista==="form"?vistaForm():S.vista==="casa"?vistaCasa():S.vista==="compras"?vistaCompras():S.vista==="plano"?vistaPlano():S.vista==="historico"?vistaHistorico():vistaMes();
+  const partes=!S.cfg?vistaSetup():S.vista==="form"?vistaForm():S.vista==="casa"?vistaCasa():S.vista==="compras"?vistaCompras():S.vista==="plano"?vistaPlano():S.vista==="desafios"?vistaDesafios():S.vista==="historico"?vistaHistorico():vistaMes();
   v.replaceChildren(el("div",{style:"display:flex;flex-direction:column;gap:14px"},...partes));
   document.getElementById("fab").hidden=!S.cfg||S.vista!=="mes";
-  document.querySelector(".mes").hidden=!S.cfg||!["mes","compras","historico"].includes(S.vista)}
+  document.querySelector(".mes").hidden=!S.cfg||!["mes","desafios","compras","historico"].includes(S.vista)}
 document.getElementById("mAnt").onclick=()=>{S.mes=mudaMes(S.mes,-1);S.apagar=null;desenha()};
 document.getElementById("mSeg").onclick=()=>{S.mes=mudaMes(S.mes,1);S.apagar=null;desenha()};
 document.getElementById("fab").onclick=()=>abreForm();
