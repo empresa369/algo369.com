@@ -1,0 +1,12 @@
+# Cloudflare Pages · algo369.com (site estático na raiz, sem build) + Functions em functions/ (Família369)
+# Com este ficheiro no repositório, o Cloudflare usa ESTAS ligações (bindings) e não as do painel.
+name = "algo369"
+pages_build_output_dir = "."
+compatibility_date = "2025-11-01"
+
+# Família369: base D1 com as mudanças CIFRADAS das famílias (o servidor nunca vê os dados)
+[[d1_databases]]
+binding = "DB"
+database_name = "familia369"
+# ID da base: criar com «npx wrangler d1 create familia369» (ou no painel) e colar aqui o ID, no lugar do exemplo
+database_id = "00000000-0000-0000-0000-000000000000"
