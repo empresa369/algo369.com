@@ -2,11 +2,17 @@
    POST /api/familia/<fid>/criar          {token_hash}  → regista a família (uma vez)
    POST /api/familia/<fid>/mudancas       {blobs: [...]} → guarda blobs cifrados, devolve a última seq
    GET  /api/familia/<fid>/mudancas?desde=N              → blobs com seq > N (até 500 de cada vez)
+   DELETE /api/familia/<fid>                             → apaga a família e todas as mudanças (com o token)
+   GET  /api/familia/estado                              → {servidor: true}; no GitHub Pages responde o ficheiro
+                                                           estático api/familia/estado ({servidor: false})
    <fid> = SHA-256 (hex) do familiaId. Pedidos de mudanças levam «Authorization: Bearer <token>»;
    o servidor compara o SHA-256 do token com o guardado.
    O servidor nunca vê os dados: só recebe blobs cifrados nos aparelhos. Não escreve logs com conteúdo
-   (não há console.log em lado nenhum deste ficheiro). */
+   (não há console.log em lado nenhum deste ficheiro).
+   Criar famílias tem limite por IP e por hora. O IP nunca é guardado: só um SHA-256 do IP + hora + um sal
+   aleatório dessa hora, que é apagado ao fim de 2 horas (depois disso o código já não volta a dar o IP). */
 
+const LIMITE_CRIAR_HORA = 10;             // famílias novas por IP e por hora (muda-se com a variável LIMITE_CRIAR_HORA)
 const LIMITE_BLOB = 64 * 1024;            // caracteres por blob (base64url, por isso = bytes)
 const LIMITE_POR_PEDIDO = 500;            // blobs por pedido (enviar e receber)
 const LIMITE_FAMILIA = 50 * 1024 * 1024;  // bytes guardados por família
@@ -63,7 +69,26 @@ async function autorizar(request, db, fid) {
   return iguais(await sha256Hex(m[1]), fam.token_hash) ? fam : null;
 }
 
-async function criar(request, db, fid, origem) {
+// conta quantas famílias este IP criou nesta hora; devolve true se ainda pode criar
+async function dentroDoLimite(request, db, limite) {
+  const ip = request.headers.get("CF-Connecting-IP") || "sem-ip";
+  const agora = Date.now(), hora = Math.floor(agora / 3600000);
+  // sal aleatório desta hora (o primeiro pedido da hora cria-o; os sais com mais de 2 horas apagam-se)
+  await db.prepare("INSERT OR IGNORE INTO sais (hora, sal) VALUES (?, ?)").bind(hora, crypto.randomUUID()).run();
+  const linha = await db.prepare("SELECT sal FROM sais WHERE hora = ?").bind(hora).first();
+  const chave = await sha256Hex(ip + "|" + hora + "|" + linha.sal);
+  const conta = await db.prepare(
+    "INSERT INTO limites (chave, n, expira) VALUES (?, 1, ?) ON CONFLICT(chave) DO UPDATE SET n = n + 1 RETURNING n")
+    .bind(chave, (hora + 1) * 3600000).first();
+  await db.batch([
+    db.prepare("DELETE FROM limites WHERE expira < ?").bind(agora),
+    db.prepare("DELETE FROM sais WHERE hora < ?").bind(hora - 1),
+  ]);
+  return conta.n <= limite;
+}
+
+async function criar(request, env, fid, origem) {
+  const db = env.DB;
   // criar só a partir do nosso site (ou do próprio endereço, p. ex. pré-visualização do Pages)
   const doProprio = origem && new URL(request.url).origin === origem;
   if (!origem || !(origemPermitida(origem) || doProprio)) return respostaJson({ ok: false, erro: "origem" }, 403, origem);
@@ -71,6 +96,8 @@ async function criar(request, db, fid, origem) {
   if (r.erro) return respostaJson({ ok: false, erro: r.erro }, r.estado, origem);
   const th = r.dados && r.dados.token_hash;
   if (typeof th !== "string" || !HEX64.test(th)) return respostaJson({ ok: false, erro: "token_hash" }, 400, origem);
+  const limite = parseInt(env.LIMITE_CRIAR_HORA || "", 10) || LIMITE_CRIAR_HORA;
+  if (!(await dentroDoLimite(request, db, limite))) return respostaJson({ ok: false, erro: "limite" }, 429, origem);
   const res = await db.prepare("INSERT OR IGNORE INTO familias (fid, token_hash, bytes, criada) VALUES (?, ?, 0, ?)")
     .bind(fid, th, Date.now()).run();
   if (!res.meta || res.meta.changes !== 1) {
@@ -134,6 +161,17 @@ async function lerMudancas(request, db, fid, origem) {
   return respostaJson({ ok: true, mudancas: results.slice(0, LIMITE_POR_PEDIDO), mais }, 200, origem);
 }
 
+// apaga tudo o que o servidor tem desta família (usado ao renovar a chave); só com o token
+async function apagarFamilia(request, db, fid, origem) {
+  const fam = await autorizar(request, db, fid);
+  if (!fam) return respostaJson({ ok: false, erro: "nao_autorizado" }, 401, origem);
+  await db.batch([
+    db.prepare("DELETE FROM mudancas WHERE fid = ?").bind(fid),
+    db.prepare("DELETE FROM familias WHERE fid = ?").bind(fid),
+  ]);
+  return respostaJson({ ok: true }, 200, origem);
+}
+
 export async function onRequest({ request, env, params }) {
   const origem = request.headers.get("Origin");
   if (request.method === "OPTIONS") {
@@ -142,7 +180,7 @@ export async function onRequest({ request, env, params }) {
       status: 204,
       headers: {
         "access-control-allow-origin": origem,
-        "access-control-allow-methods": "GET, POST, OPTIONS",
+        "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
         "access-control-allow-headers": "authorization, content-type",
         "access-control-max-age": "86400",
         "vary": "Origin",
@@ -151,10 +189,12 @@ export async function onRequest({ request, env, params }) {
   }
   if (!env.DB) return respostaJson({ ok: false, erro: "sem_base" }, 503, origem);
   const rota = Array.isArray(params.rota) ? params.rota : [];
+  if (rota.length === 1 && rota[0] === "estado") return respostaJson({ ok: true, servidor: true }, 200, origem);
   const [fid, acao] = rota;
-  if (rota.length !== 2 || !HEX64.test(fid || "")) return respostaJson({ ok: false, erro: "rota" }, 404, origem);
+  if (rota.length < 1 || rota.length > 2 || !HEX64.test(fid || "")) return respostaJson({ ok: false, erro: "rota" }, 404, origem);
   try {
-    if (acao === "criar" && request.method === "POST") return await criar(request, env.DB, fid, origem);
+    if (rota.length === 1 && request.method === "DELETE") return await apagarFamilia(request, env.DB, fid, origem);
+    if (acao === "criar" && request.method === "POST") return await criar(request, env, fid, origem);
     if (acao === "mudancas" && request.method === "POST") return await guardarMudancas(request, env.DB, fid, origem);
     if (acao === "mudancas" && request.method === "GET") return await lerMudancas(request, env.DB, fid, origem);
   } catch {

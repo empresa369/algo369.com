@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mês 369</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="As contas da casa, sozinho ou em família: quem gastou o quê, a lista das compras, as tarefas e as encomendas. Os números ficam só no teu aparelho.">
+<meta name="description" content="As contas da casa, sozinho ou em família: quem gastou o quê, a lista das compras, as tarefas e as encomendas. Os números ficam só no seu aparelho.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mês 369">
@@ -37,7 +37,7 @@ h1{font-size:1.35rem}h2{font-size:1.02rem}
 .pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem var(--f-ui);cursor:pointer}
 .pill.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .pill.cor.on{background:var(--cor);border-color:var(--cor);color:#fff}
-.tabs{display:flex;gap:6px;overflow-x:auto}
+.tabs{display:flex;gap:6px;overflow-x:auto}.tabs .pill{white-space:nowrap;flex:0 0 auto}
 .mes{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mes button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.1rem;cursor:pointer}
 .mes strong{font-family:var(--f-head);font-size:1.15rem}
@@ -77,6 +77,7 @@ input.grande{font:800 1.6rem var(--f-head);text-align:center}
 .btn.perigo{background:var(--danger);color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 140px;min-width:0}
 .membro{display:flex;gap:8px;align-items:center}.membro input{flex:1;min-width:0}.membro .dot{margin-top:0}
+.lingua{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-weight:600;font-size:.88rem}.lingua select{width:auto;max-width:65%}
 .membro button{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:10px;width:40px;height:40px;cursor:pointer;flex:0 0 40px}
 .aviso{border-left:4px solid var(--warn);background:var(--surface2);padding:10px 12px;border-radius:10px;font-size:.9rem}
 .privado{border-left:4px solid var(--accent);background:var(--surface2);padding:10px 12px;border-radius:10px;font-size:.88rem;margin:0}
@@ -93,7 +94,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <body>
 <div class="app" id="app">
   <div class="top">
-    <h1>Mês 369</h1>
+    <h1 id="titulo">Mês 369</h1>
     <div class="eu" id="eu" aria-label="Quem está a usar"></div>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
@@ -104,25 +105,485 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <button class="fab" id="fab" type="button">+ Registar</button>
 <div id="toast" class="toast" role="status" hidden></div>
 <input type="file" id="reporIn" accept="application/json,.json" hidden>
+<script src="/familia369/familia369.js"></script>
+<script>
+/* ---------- textos: 7 línguas (PT de Portugal é a base; ptbr = português do Brasil). Chaves iguais em todas; {n}, {nome}… são substituídos por t() ---------- */
+const TXT={
+pt:{
+lingua_nome:"Português (Portugal)",lingua:"Língua",app:"Mês 369",
+meta_desc:"As contas da casa, sozinho ou em família: quem gastou o quê, a lista das compras, as tarefas e as encomendas. Os números ficam só no seu aparelho.",
+intro:"As contas da casa, sozinho ou em família: quem gastou o quê, a lista das compras, as tarefas e as encomendas.",
+quem_usa:"Quem está a usar",mes_ant:"Mês anterior",mes_seg:"Mês seguinte",fab:"+ Registar",registar_min:"registar",
+aviso_sem_guardar:"Este navegador não está a deixar guardar (modo privado?). O que registar pode perder-se ao fechar.",
+cat_casa:"Casa e contas",cat_mercado:"Supermercado",cat_comer:"Comer fora",cat_transporte:"Transportes e carro",cat_saude:"Saúde",cat_educacao:"Escola e estudos",cat_filhos:"Filhos",cat_animais:"Animais",cat_roupa:"Roupa e beleza",cat_lazer:"Lazer e passeios",cat_presentes:"Presentes",cat_viagens:"Viagens",cat_outros:"Outros",
+cat_salario:"Salário",cat_extra:"Extra",cat_apoios:"Apoios e abonos",cat_outras:"Outras entradas",
+moeda_EUR:"Euro (€)",moeda_CHF:"Franco suíço (CHF)",moeda_BRL:"Real (R$)",moeda_USD:"Dólar dos EUA ($)",moeda_GBP:"Libra (£)",moeda_CAD:"Dólar canadiano",moeda_AUD:"Dólar australiano",moeda_AOA:"Kwanza (Angola)",moeda_MZN:"Metical (Moçambique)",moeda_CVE:"Escudo (Cabo Verde)",moeda_MXN:"Peso mexicano",moeda_JPY:"Iene (¥)",
+comum:"Comum",todos:"Todos",saiu:"(saiu da família)",
+t_um_nome:"Escreva pelo menos um nome.",t_pronto:"Pronto. Bom mês!",para_quem:"Para quem",so_eu:"Só eu",familia_modo:"A dois ou em família",
+como_se_chama:"Como se chama?",quem_familia:"Quem faz parte da família?",nota_so:"Pode juntar a família mais tarde, no Plano.",nota_familia:"Um casal ou a casa toda, até {n} pessoas.",
+ph_seu_nome:"O seu nome",ph_nome_opc:"Nome (opcional)",nome_n:"Nome {n}",tirar_pessoa:"Tirar esta pessoa",mais_pessoa:"+ Mais uma pessoa",moeda:"Moeda",comecar:"Começar",bem_vindo:"Bem-vindo ao {app}",
+privacidade:"🔒 Os vossos números ficam só neste aparelho. Ninguém os vê, nem nós. Em breve: partilhar com a família, cifrado, para todos verem o mesmo mês em cada telemóvel.",
+tab_mes:"O mês",tab_casa:"Casa",tab_compras:"Compras",tab_plano:"Plano",tab_historico:"Mês a mês",
+entradas:"Entradas",gastos:"Gastos",sobrou:"Sobrou",faltou:"Faltou",quem_gastou_oque:"Quem gastou o quê",
+do_comum:"{v} do dinheiro comum",do_proprio:"{v} do próprio dinheiro",do_de:"{v} do dinheiro de {nome}",
+pessoa_gastou:"{nome} gastou {gas}",pessoa_gastou_recebeu:"{nome} gastou {gas} e recebeu {ent}",sem_gastos_este:"Ainda sem gastos este mês.",
+no_mes_passado:"no mês passado {v}",repetem_tit:"🔁 Costumam repetir-se todos os meses",repetem_nota:"A app lembra-se dos registos com a mesma nota nos últimos meses. Confirme o valor e registe com um toque.",
+refeicoes_aria:"{n} de {m} refeições fora",refeicoes_fora:"Refeições fora",combinadas:"{n} de {m} combinadas",passou_combinado:"passou do combinado",
+para_onde:"Para onde foi o dinheiro",sem_gastos_neste:"Ainda sem gastos neste mês.",v_de_lim:"{v} de {lim}",registos_mes:"Registos do mês ({n})",
+nada_registado:"Nada registado neste mês. Toque em «{b}» para pôr o primeiro gasto ou entrada.",
+apagar:"Apagar",nao:"Não",apagar_registo:"Apagar registo",t_apagado:"Apagado.",dinheiro_comum:"dinheiro comum",dinheiro_de:"dinheiro de {nome}",
+tipo:"Tipo",gasto:"Gasto",entrada:"Entrada",valor_m:"Valor ({m})",quem_gastou:"Quem gastou",quem_recebeu:"Quem recebeu",saiu_de_quem:"Saiu do dinheiro de quem",
+categoria:"Categoria",data:"Data",nota_opc:"Nota (opcional)",ph_nota:"ex.: renda, pizza com amigos",cancelar:"Cancelar",guardar:"Guardar",novo_registo:"Novo registo",
+t_valor:"Escreva um valor maior que zero.",t_data:"Escolha a data.",t_guardado:"Guardado.",
+combinado_tit:"O vosso combinado",combinado_nota:"Estas metas valem para todos os meses. Deixe vazio o que não quiser controlar.",t_plano:"Plano guardado.",
+rf_mes:"Refeições fora por mês",ph_sem_meta:"sem meta",limite_cat:"Limite por categoria ({m} por mês)",ph_sem_limite:"sem limite",guardar_plano:"Guardar o plano",
+familia_tit:"A família",nome:"Nome",tirar_nome:"Tirar {nome}",tem_registos_tit:"Tem registos: fica no histórico",tirar:"Tirar",
+t_tem_registos:"{nome} tem registos. Mude só o nome, para o histórico não se perder.",juntar_pessoa:"Juntar uma pessoa",
+moeda_nota:"Mudar a moeda não converte os valores já registados.",guardar_familia:"Guardar a família",
+copia_tit:"Cópia de segurança",copia_nota:"Como os números ficam só neste aparelho, guarde uma cópia de vez em quando (por exemplo, no fim de cada mês). Serve também para passar tudo para um telemóvel novo.",
+guardar_copia:"Guardar cópia",repor_copia:"Repor uma cópia",folha_csv:"Folha para o Excel (CSV)",
+repor_aviso:"A cópia de {quando} tem {n} registos e substitui TUDO o que está neste aparelho.",repor:"Repor",t_reposta:"Cópia reposta.",
+memoria_tit:"A memória da app",memoria_nota:"O {app} lembra-se de tudo o que registam, mês após mês, e aprende o que costumam comprar e os gastos que se repetem (renda, luz, escola…), para pôr tudo com um toque. Fica só neste aparelho e na vossa cópia de segurança.",
+esquecer:"Esquecer as sugestões",t_esquecidas:"Sugestões esquecidas. Os registos ficam.",
+apagar_tudo_tit:"Apagar tudo neste aparelho",apagar_tudo:"Apagar tudo…",apagar_tudo_aviso:"Apaga a família, o plano e todos os registos deste aparelho. Não dá para desfazer sem uma cópia.",sim_apagar_tudo:"Sim, apagar tudo",
+t_copia:"Cópia guardada nas transferências.",t_folha:"Folha guardada nas transferências.",fich_copia:"mes369-copia",fich_folha:"mes369",
+csv_data:"data",csv_tipo:"tipo",csv_quem:"quem",csv_dinheiro:"dinheiro de",csv_categoria:"categoria",csv_valor:"valor {m}",csv_nota:"nota",csv_gasto:"gasto",csv_entrada:"entrada",
+pessoa_n:"Pessoa {n}",t_grande:"Ficheiro grande demais.",data_desconhecida:"data desconhecida",t_nao_copia:"Este ficheiro não é uma cópia do {app}.",
+como_entradas:"entradas do mês menos o que já gastaram",como_limites:"soma dos limites do Plano menos o que já gastaram",
+ainda_ha_nota:"«Ainda há» = {como} ({mes}).",lista_passa:"A lista passa o que há: escolham o que pode esperar.",
+quanto_podemos:"Quanto ainda podemos gastar",ainda_ha:"Ainda há",lista:"Lista",sobra_depois:"Sobra depois",falta:"Falta",
+lista_sem_pg:"Lista por comprar: {v}. Para saber quanto ainda podem gastar, registem as entradas do mês (salários) ou ponham limites no Plano.",
+t_oque_comprar:"Escreva o que é preciso comprar.",t_preco:"Preço inválido.",t_na_lista:"Na lista.",t_nome_na_lista:"{nome} na lista.",
+juntar_lista:"Juntar à lista",o_que_e:"O que é",ph_compra:"ex.: leite, detergente, ténis",preco_aprox:"Preço aprox. ({m})",quantos:"Quantos",mais_juntar:"+ Juntar",
+costumam_comprar:"Costumam comprar",costumam_nota:"Um toque junta à lista, com o último preço.",por_comprar:"Por comprar ({n})",lista_vazia:"A lista está vazia.",
+marcar_comprado:"Marcar {nome} como comprado",comprado:"Comprado",t_comprado:"Comprado ✔ · toque em «{b}» para contar no mês.",posto_por:"posto por {nome}",
+tirar_da_lista:"Tirar {nome} da lista",comprados:"Comprados ({n})",comprados_nota:"Para o gasto contar no mês, toque em «{b}» e confirme o valor real.",
+registado_mes:"registado no mês",ainda_nao_registado:"ainda não registado",apagar_nome:"Apagar {nome}",
+hoje:"{p} hoje",amanha:"{p} amanhã",atrasado:"atrasado {n} d",
+tarefas_tit:"Tarefas da casa ({n})",tarefas_nota:"Coisas para fazer, hoje ou daqui a semanas: pôr a prateleira, levar o carro à revisão, marcar o dentista…",
+t_tarefa:"Escreva a tarefa.",t_tarefa_ok:"Tarefa guardada.",ph_tarefa:"O que é preciso fazer?",tarefa:"Tarefa",quem:"Quem",para_quando:"Para quando (opcional)",
+ph_tarefa_nota:"Nota (opcional): medidas, o que comprar, link…",nota:"Nota",juntar_tarefa:"+ Juntar tarefa",nada_fazer:"Nada por fazer. 🎉",
+marcar_feita:"Marcar «{titulo}» como feita",feito:"Feito",t_feito:"Feito ✓",apagar_tarefa:"Apagar tarefa",feita_em:"feita {d}",repor_por_fazer:"Voltar a pôr por fazer",feitas_tit:"Feitas (últimas 10)",
+encomendas_tit:"📦 Encomendas a caminho ({n})",encomendas_nota:"O que encomendaram e quando chega.",t_encomenda:"Escreva o que foi encomendado.",t_encomenda_ok:"Encomenda guardada.",
+ph_oque:"O quê (ex.: prateleira)",oque:"O quê",ph_loja:"Loja (opcional)",loja:"Loja",chega:"Chega (previsto)",valor_opc:"Valor {m} (opcional)",
+ph_seguimento:"Link de seguimento (opcional, https://…)",seguimento:"Link de seguimento",juntar_encomenda:"+ Juntar encomenda",nenhuma_encomenda:"Nenhuma encomenda a caminho.",
+seguir:"seguir",chegou_btn:"Chegou ✔",apagar_encomenda:"Apagar encomenda",chegou_em:"chegou {d}",nao_nas_contas:"ainda não está nas contas",chegaram_tit:"Chegaram (últimas 8)",
+svg_aria:"Gastos dos últimos 6 meses",max:"máx. {v}",por_mes:"por mês",mes:"Mês",nome_gastou:"{nome} gastou",ultimos6:"Últimos 6 meses",
+privacidade_partilha:"🔒 Os vossos números ficam só neste aparelho. Se criarem uma família no Plano, seguem cifrados para os telemóveis da família: mais ninguém os lê, nem nós.",privacidade_familia:"🔒 Partilhado com a família e cifrado neste aparelho antes de sair. O servidor só guarda caixas fechadas: ninguém as abre, nem nós.",fam_tit:"Partilhar com a família",fam_breve:"A partilha com a família chega em breve: cada um no seu telemóvel, todos a ver o mesmo mês, tudo cifrado. Por agora, os números ficam só neste aparelho.",fam_nota:"Cada telemóvel da família passa a ver e a mudar o mesmo mês. Tudo é cifrado neste aparelho antes de sair: o servidor guarda caixas fechadas que ninguém consegue abrir, nem nós.",fam_criar:"Criar a família",fam_juntar_codigo:"Juntar-me com um código",fam_codigo_campo:"Link de convite ou código de recuperação",fam_juntar:"Juntar-me",fam_sinc:"Sincronizado {quando}.",fam_a_sinc:"A sincronizar…",fam_sem_net:"Sem internet: as mudanças ficam guardadas e seguem depois.",fam_erro_srv:"O servidor não respondeu. Tentamos outra vez daqui a pouco.",fam_mudou:"Esta família já não existe no servidor (alguém renovou a chave). Peça o convite novo e saia desta.",fam_mostrar_link:"Mostrar o link de convite",fam_link_nota:"Envie este link só a quem é da família: quem o tiver vê e muda os vossos números.",fam_copiar:"Copiar",fam_mostrar_codigo:"Mostrar o código de recuperação",fam_codigo_nota:"Imprima-o ou escreva-o num papel e guarde-o em casa. Se perderem todos os telemóveis, é a única forma de recuperar os números: nós não os conseguimos abrir.",fam_sair:"Sair da família",fam_sair_aviso:"Este telemóvel deixa de enviar e receber. Os números que já cá estão ficam. Para deixar de partilhar com quem sai, alguém que fica renova a chave.",fam_sim_sair:"Sim, sair",fam_renovar:"Renovar a chave",fam_renovar_aviso:"Para quando alguém sai da família ou perde o telemóvel: cria uma chave nova, volta a enviar tudo cifrado e apaga a família antiga do servidor. Depois, envie o novo link só a quem fica.",fam_sim_renovar:"Sim, renovar",conv_tit:"Convite para a família",conv_txt:"Abriu um convite para partilhar o {app} com a família. Quer juntar-se? Vai ver e mudar os mesmos números que os outros.",conv_sim:"Juntar-me à família",conv_nao:"Agora não",conv_outra:"Este telemóvel já está noutra família. Saia dela no Plano antes de usar este convite.",t_copiado:"Copiado.",t_criada:"Família criada. Envie o convite.",t_juntou:"Já está na família. Toque no seu nome, lá em cima.",t_saiu:"Saiu da família. Os números ficam neste aparelho.",t_renovada:"Chave nova. Envie o novo link só a quem fica.",t_codigo_mau:"O código está incompleto ou tem uma letra trocada. Confirme letra a letra.",t_codigo_errado:"Código errado, ou a família ainda não chegou ao servidor.",t_sem_net:"Sem internet. Tente outra vez quando houver ligação.",t_fam_limite:"Foram criadas muitas famílias a partir desta ligação. Tente daqui a uma hora.",t_fam_breve:"A partilha com a família chega em breve.",fam_link:"Link de convite",fam_codigo_rec:"Código de recuperação"
+},
+ptbr:{
+lingua_nome:"Português (Brasil)",lingua:"Idioma",app:"Mês 369",
+meta_desc:"As contas da casa, sozinho ou em família: quem gastou o quê, a lista de compras, as tarefas e os pedidos. Seus números ficam só no seu aparelho.",
+intro:"As contas da casa, sozinho ou em família: quem gastou o quê, a lista de compras, as tarefas e os pedidos.",
+quem_usa:"Quem está usando",mes_ant:"Mês anterior",mes_seg:"Próximo mês",fab:"+ Registrar",registar_min:"registrar",
+aviso_sem_guardar:"Este navegador não está deixando salvar (modo anônimo?). O que você registrar pode se perder quando fechar.",
+cat_casa:"Casa e contas",cat_mercado:"Mercado",cat_comer:"Comer fora",cat_transporte:"Transporte e carro",cat_saude:"Saúde",cat_educacao:"Escola e estudos",cat_filhos:"Filhos",cat_animais:"Pets",cat_roupa:"Roupa e beleza",cat_lazer:"Lazer e passeios",cat_presentes:"Presentes",cat_viagens:"Viagens",cat_outros:"Outros",
+cat_salario:"Salário",cat_extra:"Extra",cat_apoios:"Benefícios e auxílios",cat_outras:"Outras entradas",
+moeda_EUR:"Euro (€)",moeda_CHF:"Franco suíço (CHF)",moeda_BRL:"Real (R$)",moeda_USD:"Dólar americano ($)",moeda_GBP:"Libra (£)",moeda_CAD:"Dólar canadense",moeda_AUD:"Dólar australiano",moeda_AOA:"Kwanza (Angola)",moeda_MZN:"Metical (Moçambique)",moeda_CVE:"Escudo (Cabo Verde)",moeda_MXN:"Peso mexicano",moeda_JPY:"Iene (¥)",
+comum:"Comum",todos:"Todos",saiu:"(saiu da família)",
+t_um_nome:"Escreva pelo menos um nome.",t_pronto:"Pronto. Bom mês!",para_quem:"Para quem",so_eu:"Só eu",familia_modo:"A dois ou em família",
+como_se_chama:"Qual é o seu nome?",quem_familia:"Quem faz parte da família?",nota_so:"Você pode adicionar a família depois, no Plano.",nota_familia:"Um casal ou a casa toda, até {n} pessoas.",
+ph_seu_nome:"Seu nome",ph_nome_opc:"Nome (opcional)",nome_n:"Nome {n}",tirar_pessoa:"Remover esta pessoa",mais_pessoa:"+ Mais uma pessoa",moeda:"Moeda",comecar:"Começar",bem_vindo:"Bem-vindo ao {app}",
+privacidade:"🔒 Seus números ficam só neste aparelho. Ninguém vê, nem a gente. Em breve: compartilhar com a família, com criptografia, para todo mundo ver o mesmo mês no próprio celular.",
+tab_mes:"O mês",tab_casa:"Casa",tab_compras:"Compras",tab_plano:"Plano",tab_historico:"Mês a mês",
+entradas:"Entradas",gastos:"Gastos",sobrou:"Sobrou",faltou:"Faltou",quem_gastou_oque:"Quem gastou o quê",
+do_comum:"{v} do dinheiro comum",do_proprio:"{v} do próprio dinheiro",do_de:"{v} do dinheiro de {nome}",
+pessoa_gastou:"{nome} gastou {gas}",pessoa_gastou_recebeu:"{nome} gastou {gas} e recebeu {ent}",sem_gastos_este:"Nenhum gasto ainda este mês.",
+no_mes_passado:"no mês passado {v}",repetem_tit:"🔁 Costumam se repetir todo mês",repetem_nota:"O app lembra dos registros com a mesma nota nos últimos meses. Confira o valor e registre com um toque.",
+refeicoes_aria:"{n} de {m} refeições fora",refeicoes_fora:"Refeições fora",combinadas:"{n} de {m} combinadas",passou_combinado:"passou do combinado",
+para_onde:"Para onde foi o dinheiro",sem_gastos_neste:"Nenhum gasto ainda neste mês.",v_de_lim:"{v} de {lim}",registos_mes:"Registros do mês ({n})",
+nada_registado:"Nada registrado neste mês. Toque em “{b}” para adicionar o primeiro gasto ou entrada.",
+apagar:"Apagar",nao:"Não",apagar_registo:"Apagar registro",t_apagado:"Apagado.",dinheiro_comum:"dinheiro comum",dinheiro_de:"dinheiro de {nome}",
+tipo:"Tipo",gasto:"Gasto",entrada:"Entrada",valor_m:"Valor ({m})",quem_gastou:"Quem gastou",quem_recebeu:"Quem recebeu",saiu_de_quem:"Saiu do dinheiro de quem",
+categoria:"Categoria",data:"Data",nota_opc:"Nota (opcional)",ph_nota:"ex.: aluguel, pizza com os amigos",cancelar:"Cancelar",guardar:"Salvar",novo_registo:"Novo registro",
+t_valor:"Digite um valor maior que zero.",t_data:"Escolha a data.",t_guardado:"Salvo.",
+combinado_tit:"O combinado de vocês",combinado_nota:"Essas metas valem para todos os meses. Deixe em branco o que você não quiser controlar.",t_plano:"Plano salvo.",
+rf_mes:"Refeições fora por mês",ph_sem_meta:"sem meta",limite_cat:"Limite por categoria ({m} por mês)",ph_sem_limite:"sem limite",guardar_plano:"Salvar o plano",
+familia_tit:"A família",nome:"Nome",tirar_nome:"Remover {nome}",tem_registos_tit:"Tem registros: continua no histórico",tirar:"Remover",
+t_tem_registos:"{nome} tem registros. Mude só o nome, para o histórico não se perder.",juntar_pessoa:"Adicionar uma pessoa",
+moeda_nota:"Mudar a moeda não converte os valores já registrados.",guardar_familia:"Salvar a família",
+copia_tit:"Backup",copia_nota:"Como os números ficam só neste aparelho, faça um backup de vez em quando (por exemplo, no fim de cada mês). Ele também serve para passar tudo para um celular novo.",
+guardar_copia:"Fazer backup",repor_copia:"Restaurar um backup",folha_csv:"Planilha para o Excel (CSV)",
+repor_aviso:"Backup ({quando}): {n} registros. Ele substitui TUDO o que está neste aparelho.",repor:"Restaurar",t_reposta:"Backup restaurado.",
+memoria_tit:"A memória do app",memoria_nota:"O {app} lembra de tudo o que você registra, mês após mês, e vai aprendendo o que você costuma comprar e os gastos que se repetem (aluguel, conta de luz, escola…), para você colocar tudo com um toque. Fica só neste aparelho e no seu backup.",
+esquecer:"Esquecer as sugestões",t_esquecidas:"Sugestões esquecidas. Os registros continuam.",
+apagar_tudo_tit:"Apagar tudo neste aparelho",apagar_tudo:"Apagar tudo…",apagar_tudo_aviso:"Apaga a família, o plano e todos os registros deste aparelho. Não dá para desfazer sem um backup.",sim_apagar_tudo:"Sim, apagar tudo",
+t_copia:"Backup salvo nos downloads.",t_folha:"Planilha salva nos downloads.",fich_copia:"mes369-backup",fich_folha:"mes369",
+csv_data:"data",csv_tipo:"tipo",csv_quem:"quem",csv_dinheiro:"dinheiro de",csv_categoria:"categoria",csv_valor:"valor {m}",csv_nota:"nota",csv_gasto:"gasto",csv_entrada:"entrada",
+pessoa_n:"Pessoa {n}",t_grande:"Arquivo grande demais.",data_desconhecida:"data desconhecida",t_nao_copia:"Este arquivo não é um backup do {app}.",
+como_entradas:"entradas do mês menos o que já foi gasto",como_limites:"soma dos limites do Plano menos o que já foi gasto",
+ainda_ha_nota:"“Ainda tem” = {como} ({mes}).",lista_passa:"A lista passa do que ainda tem: escolha o que pode esperar.",
+quanto_podemos:"Quanto ainda dá para gastar",ainda_ha:"Ainda tem",lista:"Lista",sobra_depois:"Sobra depois",falta:"Falta",
+lista_sem_pg:"Lista de compras: {v}. Para saber quanto ainda dá para gastar, registre as entradas do mês (salários) ou coloque limites no Plano.",
+t_oque_comprar:"Escreva o que precisa comprar.",t_preco:"Preço inválido.",t_na_lista:"Na lista.",t_nome_na_lista:"{nome} na lista.",
+juntar_lista:"Adicionar à lista",o_que_e:"O que é",ph_compra:"ex.: leite, detergente, tênis",preco_aprox:"Preço aprox. ({m})",quantos:"Quantos",mais_juntar:"+ Adicionar",
+costumam_comprar:"Compras frequentes",costumam_nota:"Um toque coloca na lista, com o último preço.",por_comprar:"Para comprar ({n})",lista_vazia:"A lista está vazia.",
+marcar_comprado:"Marcar {nome} como comprado",comprado:"Comprado",t_comprado:"Comprado ✔ · toque em “{b}” para contar no mês.",posto_por:"adicionado por {nome}",
+tirar_da_lista:"Tirar {nome} da lista",comprados:"Comprados ({n})",comprados_nota:"Para o gasto contar no mês, toque em “{b}” e confirme o valor real.",
+registado_mes:"registrado no mês",ainda_nao_registado:"ainda não registrado",apagar_nome:"Apagar {nome}",
+hoje:"{p} hoje",amanha:"{p} amanhã",atrasado:"atrasado {n} d",
+tarefas_tit:"Tarefas da casa ({n})",tarefas_nota:"Coisas para fazer, hoje ou daqui a algumas semanas: instalar a prateleira, levar o carro para a revisão, marcar o dentista…",
+t_tarefa:"Escreva a tarefa.",t_tarefa_ok:"Tarefa salva.",ph_tarefa:"O que precisa ser feito?",tarefa:"Tarefa",quem:"Quem",para_quando:"Para quando (opcional)",
+ph_tarefa_nota:"Nota (opcional): medidas, o que comprar, link…",nota:"Nota",juntar_tarefa:"+ Adicionar tarefa",nada_fazer:"Nada para fazer. 🎉",
+marcar_feita:"Marcar “{titulo}” como feita",feito:"Feito",t_feito:"Feito ✓",apagar_tarefa:"Apagar tarefa",feita_em:"feita em {d}",repor_por_fazer:"Voltar para as tarefas a fazer",feitas_tit:"Feitas (últimas 10)",
+encomendas_tit:"📦 Pedidos a caminho ({n})",encomendas_nota:"O que você pediu e quando chega.",t_encomenda:"Escreva o que foi pedido.",t_encomenda_ok:"Pedido salvo.",
+ph_oque:"O quê (ex.: prateleira)",oque:"O quê",ph_loja:"Loja (opcional)",loja:"Loja",chega:"Previsão de chegada",valor_opc:"Valor {m} (opcional)",
+ph_seguimento:"Link de rastreio (opcional, https://…)",seguimento:"Link de rastreio",juntar_encomenda:"+ Adicionar pedido",nenhuma_encomenda:"Nenhum pedido a caminho.",
+seguir:"rastrear",chegou_btn:"Chegou ✔",apagar_encomenda:"Apagar pedido",chegou_em:"chegou em {d}",nao_nas_contas:"ainda não está nas contas",chegaram_tit:"Chegaram (últimos 8)",
+svg_aria:"Gastos dos últimos 6 meses",max:"máx. {v}",por_mes:"por mês",mes:"Mês",nome_gastou:"{nome} gastou",ultimos6:"Últimos 6 meses",
+privacidade_partilha:"🔒 Seus números ficam só neste aparelho. Se vocês criarem uma família no Plano, eles vão criptografados para os celulares da família: mais ninguém lê, nem a gente.",privacidade_familia:"🔒 Compartilhado com a família e criptografado neste aparelho antes de sair. O servidor só guarda caixas fechadas: ninguém abre, nem a gente.",fam_tit:"Compartilhar com a família",fam_breve:"O compartilhamento com a família chega em breve: cada um no seu celular, todos vendo o mesmo mês, tudo criptografado. Por enquanto, os números ficam só neste aparelho.",fam_nota:"Cada celular da família passa a ver e mudar o mesmo mês. Tudo é criptografado neste aparelho antes de sair: o servidor guarda caixas fechadas que ninguém consegue abrir, nem a gente.",fam_criar:"Criar a família",fam_juntar_codigo:"Entrar com um código",fam_codigo_campo:"Link de convite ou código de recuperação",fam_juntar:"Entrar",fam_sinc:"Sincronizado {quando}.",fam_a_sinc:"Sincronizando…",fam_sem_net:"Sem internet: as mudanças ficam guardadas e vão depois.",fam_erro_srv:"O servidor não respondeu. A gente tenta de novo daqui a pouco.",fam_mudou:"Esta família não existe mais no servidor (alguém renovou a chave). Peça o convite novo e saia desta.",fam_mostrar_link:"Mostrar o link de convite",fam_link_nota:"Mande este link só para quem é da família: quem tiver o link vê e muda os seus números.",fam_copiar:"Copiar",fam_mostrar_codigo:"Mostrar o código de recuperação",fam_codigo_nota:"Imprima ou anote num papel e guarde em casa. Se vocês perderem todos os celulares, é o único jeito de recuperar os números: a gente não consegue abrir.",fam_sair:"Sair da família",fam_sair_aviso:"Este celular para de enviar e receber. Os números que já estão aqui continuam. Para parar de compartilhar com quem sai, alguém que fica renova a chave.",fam_sim_sair:"Sim, sair",fam_renovar:"Renovar a chave",fam_renovar_aviso:"Para quando alguém sai da família ou perde o celular: cria uma chave nova, envia tudo de novo criptografado e apaga a família antiga do servidor. Depois, mande o novo link só para quem fica.",fam_sim_renovar:"Sim, renovar",conv_tit:"Convite para a família",conv_txt:"Você abriu um convite para compartilhar o {app} com a família. Quer entrar? Você vai ver e mudar os mesmos números que os outros.",conv_sim:"Entrar na família",conv_nao:"Agora não",conv_outra:"Este celular já está em outra família. Saia dela no Plano antes de usar este convite.",t_copiado:"Copiado.",t_criada:"Família criada. Mande o convite.",t_juntou:"Você entrou na família. Toque no seu nome, lá em cima.",t_saiu:"Você saiu da família. Os números ficam neste aparelho.",t_renovada:"Chave nova. Mande o novo link só para quem fica.",t_codigo_mau:"O código está incompleto ou tem uma letra trocada. Confira letra por letra.",t_codigo_errado:"Código errado, ou a família ainda não chegou ao servidor.",t_sem_net:"Sem internet. Tente de novo quando tiver conexão.",t_fam_limite:"Muitas famílias foram criadas a partir desta conexão. Tente daqui a uma hora.",t_fam_breve:"O compartilhamento com a família chega em breve.",fam_link:"Link de convite",fam_codigo_rec:"Código de recuperação"
+},
+en:{
+lingua_nome:"English",lingua:"Language",app:"Month 369",
+meta_desc:"Your household money, on your own or as a family: who spent what, the shopping list, household tasks and deliveries. Your numbers stay on your device only.",
+intro:"Your household money, on your own or as a family: who spent what, the shopping list, household tasks and deliveries.",
+quem_usa:"Who's using the app",mes_ant:"Previous month",mes_seg:"Next month",fab:"+ Add",registar_min:"add",
+aviso_sem_guardar:"This browser isn't letting the app save (private mode?). Anything you add may be lost when you close it.",
+cat_casa:"Home & bills",cat_mercado:"Groceries",cat_comer:"Eating out",cat_transporte:"Transport & car",cat_saude:"Health",cat_educacao:"School & studies",cat_filhos:"Children",cat_animais:"Pets",cat_roupa:"Clothes & beauty",cat_lazer:"Leisure & days out",cat_presentes:"Gifts",cat_viagens:"Travel",cat_outros:"Other",
+cat_salario:"Salary",cat_extra:"Extra",cat_apoios:"Benefits & allowances",cat_outras:"Other income",
+moeda_EUR:"Euro (€)",moeda_CHF:"Swiss franc (CHF)",moeda_BRL:"Real (R$)",moeda_USD:"US dollar ($)",moeda_GBP:"Pound sterling (£)",moeda_CAD:"Canadian dollar",moeda_AUD:"Australian dollar",moeda_AOA:"Kwanza (Angola)",moeda_MZN:"Metical (Mozambique)",moeda_CVE:"Escudo (Cape Verde)",moeda_MXN:"Mexican peso",moeda_JPY:"Yen (¥)",
+comum:"Shared",todos:"Everyone",saiu:"(no longer in the family)",
+t_um_nome:"Type at least one name.",t_pronto:"All set. Have a good month!",para_quem:"Who it's for",so_eu:"Just me",familia_modo:"Couple or family",
+como_se_chama:"What's your name?",quem_familia:"Who's in the family?",nota_so:"You can add your family later, in Plan.",nota_familia:"A couple or the whole household, up to {n} people.",
+ph_seu_nome:"Your name",ph_nome_opc:"Name (optional)",nome_n:"Name {n}",tirar_pessoa:"Remove this person",mais_pessoa:"+ Add another person",moeda:"Currency",comecar:"Start",bem_vindo:"Welcome to {app}",
+privacidade:"🔒 Your numbers stay on this device only. Nobody sees them, not even us. Coming soon: encrypted sharing with your family, so everyone sees the same month on their own phone.",
+tab_mes:"Month",tab_casa:"Household",tab_compras:"Shopping",tab_plano:"Plan",tab_historico:"Month by month",
+entradas:"Income",gastos:"Spending",sobrou:"Left over",faltou:"Short by",quem_gastou_oque:"Who spent what",
+do_comum:"{v} from shared money",do_proprio:"{v} from their own money",do_de:"{v} from {nome}'s money",
+pessoa_gastou:"{nome} spent {gas}",pessoa_gastou_recebeu:"{nome} spent {gas} and received {ent}",sem_gastos_este:"No spending yet this month.",
+no_mes_passado:"last month {v}",repetem_tit:"🔁 These usually repeat every month",repetem_nota:"The app remembers entries with the same note from recent months. Check the amount and add it with one tap.",
+refeicoes_aria:"{n} of {m} meals out",refeicoes_fora:"Meals out",combinadas:"{n} of {m} planned",passou_combinado:"more than planned",
+para_onde:"Where the money went",sem_gastos_neste:"No spending in this month yet.",v_de_lim:"{v} of {lim}",registos_mes:"Entries for the month ({n})",
+nada_registado:"Nothing added this month yet. Tap “{b}” to add your first expense or income.",
+apagar:"Delete",nao:"No",apagar_registo:"Delete entry",t_apagado:"Deleted.",dinheiro_comum:"shared money",dinheiro_de:"{nome}'s money",
+tipo:"Type",gasto:"Expense",entrada:"Income",valor_m:"Amount ({m})",quem_gastou:"Who spent it",quem_recebeu:"Who received it",saiu_de_quem:"Whose money",
+categoria:"Category",data:"Date",nota_opc:"Note (optional)",ph_nota:"e.g. rent, pizza with friends",cancelar:"Cancel",guardar:"Save",novo_registo:"New entry",
+t_valor:"Enter an amount greater than zero.",t_data:"Choose a date.",t_guardado:"Saved.",
+combinado_tit:"Your monthly goals",combinado_nota:"These goals apply to every month. Leave blank anything you don't want to track.",t_plano:"Plan saved.",
+rf_mes:"Meals out per month",ph_sem_meta:"no goal",limite_cat:"Limit per category ({m} per month)",ph_sem_limite:"no limit",guardar_plano:"Save plan",
+familia_tit:"Family",nome:"Name",tirar_nome:"Remove {nome}",tem_registos_tit:"Has entries: stays in the history",tirar:"Remove",
+t_tem_registos:"{nome} has entries. Only the name can be changed, so the history is not lost.",juntar_pessoa:"Add a person",
+moeda_nota:"Changing the currency doesn't convert amounts already added.",guardar_familia:"Save family",
+copia_tit:"Backup",copia_nota:"As your numbers are only on this device, save a backup now and then (for example, at the end of each month). You can also use it to move everything to a new phone.",
+guardar_copia:"Save backup",repor_copia:"Restore a backup",folha_csv:"Spreadsheet for Excel (CSV)",
+repor_aviso:"This backup ({quando}) has {n} entries and will replace EVERYTHING on this device.",repor:"Restore",t_reposta:"Backup restored.",
+memoria_tit:"The app's memory",memoria_nota:"{app} remembers everything you add, month after month, and learns what you usually buy and which costs repeat (rent, electricity, school…), so you can add it all with one tap. It stays only on this device and in your backup.",
+esquecer:"Forget suggestions",t_esquecidas:"Suggestions forgotten. Your entries stay.",
+apagar_tudo_tit:"Delete everything on this device",apagar_tudo:"Delete everything…",apagar_tudo_aviso:"This deletes the family, the plan and all entries on this device. It can't be undone without a backup.",sim_apagar_tudo:"Yes, delete everything",
+t_copia:"Backup saved to your downloads.",t_folha:"Spreadsheet saved to your downloads.",fich_copia:"month369-backup",fich_folha:"month369",
+csv_data:"date",csv_tipo:"type",csv_quem:"who",csv_dinheiro:"money from",csv_categoria:"category",csv_valor:"amount {m}",csv_nota:"note",csv_gasto:"expense",csv_entrada:"income",
+pessoa_n:"Person {n}",t_grande:"File too large.",data_desconhecida:"unknown date",t_nao_copia:"This file isn't a {app} backup.",
+como_entradas:"this month's income minus what's already been spent",como_limites:"your Plan limits added up, minus what's already been spent",
+ainda_ha_nota:"“Available” = {como} ({mes}).",lista_passa:"The list costs more than you have: pick what can wait.",
+quanto_podemos:"How much is left to spend",ainda_ha:"Available",lista:"List",sobra_depois:"Left after",falta:"Short by",
+lista_sem_pg:"Shopping list: {v}. To see how much you can still spend, add this month's income (salaries) or set limits in Plan.",
+t_oque_comprar:"Type what you need to buy.",t_preco:"Invalid price.",t_na_lista:"Added to the list.",t_nome_na_lista:"{nome} added to the list.",
+juntar_lista:"Add to the list",o_que_e:"What",ph_compra:"e.g. milk, washing-up liquid, trainers",preco_aprox:"Approx. price ({m})",quantos:"How many",mais_juntar:"+ Add",
+costumam_comprar:"You often buy",costumam_nota:"One tap adds it to the list, with the last price.",por_comprar:"To buy ({n})",lista_vazia:"The list is empty.",
+marcar_comprado:"Mark {nome} as bought",comprado:"Bought",t_comprado:"Bought ✔ · tap “{b}” to count it this month.",posto_por:"added by {nome}",
+tirar_da_lista:"Remove {nome} from the list",comprados:"Bought ({n})",comprados_nota:"For the cost to count this month, tap “{b}” and confirm the actual amount.",
+registado_mes:"added to the month",ainda_nao_registado:"not added yet",apagar_nome:"Delete {nome}",
+hoje:"{p} today",amanha:"{p} tomorrow",atrasado:"{n}d late",
+tarefas_tit:"Household tasks ({n})",tarefas_nota:"Things to do, today or weeks from now: put up a shelf, take the car in for a service, book the dentist…",
+t_tarefa:"Type the task.",t_tarefa_ok:"Task saved.",ph_tarefa:"What needs doing?",tarefa:"Task",quem:"Who",para_quando:"By when (optional)",
+ph_tarefa_nota:"Note (optional): measurements, what to buy, link…",nota:"Note",juntar_tarefa:"+ Add task",nada_fazer:"Nothing left to do. 🎉",
+marcar_feita:"Mark “{titulo}” as done",feito:"Done",t_feito:"Done ✓",apagar_tarefa:"Delete task",feita_em:"done {d}",repor_por_fazer:"Mark as not done",feitas_tit:"Done (last 10)",
+encomendas_tit:"📦 Deliveries on the way ({n})",encomendas_nota:"What you ordered and when it arrives.",t_encomenda:"Type what you ordered.",t_encomenda_ok:"Delivery saved.",
+ph_oque:"What (e.g. shelf)",oque:"What",ph_loja:"Shop (optional)",loja:"Shop",chega:"Expected on",valor_opc:"Amount {m} (optional)",
+ph_seguimento:"Tracking link (optional, https://…)",seguimento:"Tracking link",juntar_encomenda:"+ Add delivery",nenhuma_encomenda:"No deliveries on the way.",
+seguir:"track",chegou_btn:"Arrived ✔",apagar_encomenda:"Delete delivery",chegou_em:"arrived {d}",nao_nas_contas:"not added yet",chegaram_tit:"Arrived (last 8)",
+svg_aria:"Spending over the last 6 months",max:"max {v}",por_mes:"per month",mes:"Month",nome_gastou:"{nome} spent",ultimos6:"Last 6 months",
+privacidade_partilha:"🔒 Your numbers stay only on this device. If you create a family in Plan, they travel encrypted to the family's phones: nobody else can read them, not even us.",privacidade_familia:"🔒 Shared with your family and encrypted on this device before it leaves. The server only keeps sealed boxes: nobody can open them, not even us.",fam_tit:"Share with your family",fam_breve:"Sharing with your family is coming soon: everyone on their own phone, all seeing the same month, all encrypted. For now, your numbers stay only on this device.",fam_nota:"Every phone in the family sees and changes the same month. Everything is encrypted on this device before it leaves: the server keeps sealed boxes that nobody can open, not even us.",fam_criar:"Create the family",fam_juntar_codigo:"Join with a code",fam_codigo_campo:"Invitation link or recovery code",fam_juntar:"Join",fam_sinc:"Synced {quando}.",fam_a_sinc:"Syncing…",fam_sem_net:"No internet: your changes are saved and will be sent later.",fam_erro_srv:"The server didn't respond. We'll try again shortly.",fam_mudou:"This family no longer exists on the server (someone renewed the key). Ask for the new invitation and leave this one.",fam_mostrar_link:"Show the invitation link",fam_link_nota:"Only send this link to your family: anyone who has it can see and change your numbers.",fam_copiar:"Copy",fam_mostrar_codigo:"Show the recovery code",fam_codigo_nota:"Print it or write it down and keep it at home. If you lose every phone, it's the only way to get your numbers back: we can't open them.",fam_sair:"Leave the family",fam_sair_aviso:"This phone stops sending and receiving. The numbers already here stay. To stop sharing with whoever leaves, someone who stays renews the key.",fam_sim_sair:"Yes, leave",fam_renovar:"Renew the key",fam_renovar_aviso:"For when someone leaves the family or loses their phone: it creates a new key, sends everything again encrypted and deletes the old family from the server. Then send the new link only to those who stay.",fam_sim_renovar:"Yes, renew",conv_tit:"Family invitation",conv_txt:"You've opened an invitation to share {app} with your family. Would you like to join? You'll see and change the same numbers as everyone else.",conv_sim:"Join the family",conv_nao:"Not now",conv_outra:"This phone is already in another family. Leave it in Plan before using this invitation.",t_copiado:"Copied.",t_criada:"Family created. Send the invitation.",t_juntou:"You're in the family. Tap your name at the top.",t_saiu:"You've left the family. The numbers stay on this device.",t_renovada:"New key. Send the new link only to those who stay.",t_codigo_mau:"The code is incomplete or has a wrong character. Check it character by character.",t_codigo_errado:"Wrong code, or the family hasn't reached the server yet.",t_sem_net:"No internet. Try again when you're connected.",t_fam_limite:"Too many families have been created from this connection. Try again in an hour.",t_fam_breve:"Sharing with your family is coming soon.",fam_link:"Invitation link",fam_codigo_rec:"Recovery code"
+},
+fr:{
+lingua_nome:"Français",lingua:"Langue",app:"Mois 369",
+meta_desc:"Les comptes de la maison, seul ou en famille : qui a dépensé quoi, la liste de courses, les tâches et les commandes. Tes chiffres restent uniquement sur ton appareil.",
+intro:"Les comptes de la maison, seul ou en famille : qui a dépensé quoi, la liste de courses, les tâches et les commandes.",
+quem_usa:"Qui utilise l'app",mes_ant:"Mois précédent",mes_seg:"Mois suivant",fab:"+ Ajouter",registar_min:"compter",
+aviso_sem_guardar:"Ce navigateur ne permet pas d'enregistrer (mode privé ?). Ce que tu saisis peut être perdu à la fermeture.",
+cat_casa:"Logement et factures",cat_mercado:"Supermarché",cat_comer:"Repas à l'extérieur",cat_transporte:"Transports et voiture",cat_saude:"Santé",cat_educacao:"École et études",cat_filhos:"Enfants",cat_animais:"Animaux",cat_roupa:"Vêtements et beauté",cat_lazer:"Loisirs et sorties",cat_presentes:"Cadeaux",cat_viagens:"Voyages",cat_outros:"Autres",
+cat_salario:"Salaire",cat_extra:"Extra",cat_apoios:"Aides et allocations",cat_outras:"Autres revenus",
+moeda_EUR:"Euro (€)",moeda_CHF:"Franc suisse (CHF)",moeda_BRL:"Réal (R$)",moeda_USD:"Dollar américain ($)",moeda_GBP:"Livre sterling (£)",moeda_CAD:"Dollar canadien",moeda_AUD:"Dollar australien",moeda_AOA:"Kwanza (Angola)",moeda_MZN:"Metical (Mozambique)",moeda_CVE:"Escudo (Cap-Vert)",moeda_MXN:"Peso mexicain",moeda_JPY:"Yen (¥)",
+comum:"Commun",todos:"Tous",saiu:"(a quitté la famille)",
+t_um_nome:"Écris au moins un prénom.",t_pronto:"C'est prêt. Bon mois !",para_quem:"Pour qui",so_eu:"Juste moi",familia_modo:"À deux ou en famille",
+como_se_chama:"Comment tu t'appelles ?",quem_familia:"Qui fait partie de la famille ?",nota_so:"Tu pourras ajouter ta famille plus tard, dans l'onglet Plan.",nota_familia:"Un couple ou toute la maison, jusqu'à {n} personnes.",
+ph_seu_nome:"Ton prénom",ph_nome_opc:"Prénom (facultatif)",nome_n:"Prénom {n}",tirar_pessoa:"Retirer cette personne",mais_pessoa:"+ Une personne de plus",moeda:"Devise",comecar:"Commencer",bem_vindo:"Bienvenue dans {app}",
+privacidade:"🔒 Tes chiffres restent uniquement sur cet appareil. Personne ne les voit, pas même nous. Bientôt : le partage chiffré avec ta famille, pour que chacun voie le même mois sur son téléphone.",
+tab_mes:"Le mois",tab_casa:"Maison",tab_compras:"Courses",tab_plano:"Plan",tab_historico:"Historique",
+entradas:"Revenus",gastos:"Dépenses",sobrou:"Reste",faltou:"Déficit",quem_gastou_oque:"Qui a dépensé quoi",
+do_comum:"{v} de l'argent commun",do_proprio:"{v} de son propre argent",do_de:"{v} de l'argent de {nome}",
+pessoa_gastou:"{nome} a dépensé {gas}",pessoa_gastou_recebeu:"{nome} a dépensé {gas} et reçu {ent}",sem_gastos_este:"Pas encore de dépenses ce mois-ci.",
+no_mes_passado:"le mois dernier : {v}",repetem_tit:"🔁 Ce qui revient chaque mois",repetem_nota:"L'app se souvient des saisies qui reviennent avec la même note ces derniers mois. Vérifie le montant et ajoute-le d'un seul geste.",
+refeicoes_aria:"{n} repas à l'extérieur sur {m}",refeicoes_fora:"Repas à l'extérieur",combinadas:"{n} sur {m} prévus",passou_combinado:"objectif dépassé",
+para_onde:"Où est passé l'argent",sem_gastos_neste:"Pas encore de dépenses ce mois-ci.",v_de_lim:"{v} sur {lim}",registos_mes:"Saisies du mois ({n})",
+nada_registado:"Rien de saisi ce mois-ci. Touche « {b} » pour ajouter ta première dépense ou ton premier revenu.",
+apagar:"Supprimer",nao:"Non",apagar_registo:"Supprimer la saisie",t_apagado:"Supprimé.",dinheiro_comum:"argent commun",dinheiro_de:"argent de {nome}",
+tipo:"Type",gasto:"Dépense",entrada:"Revenu",valor_m:"Montant ({m})",quem_gastou:"Qui a dépensé",quem_recebeu:"Qui a reçu",saiu_de_quem:"Avec l'argent de qui",
+categoria:"Catégorie",data:"Date",nota_opc:"Note (facultatif)",ph_nota:"ex. : loyer, pizza entre amis",cancelar:"Annuler",guardar:"Enregistrer",novo_registo:"Nouvelle saisie",
+t_valor:"Indique un montant supérieur à zéro.",t_data:"Choisis la date.",t_guardado:"Enregistré.",
+combinado_tit:"Objectifs mensuels",combinado_nota:"Ces objectifs valent pour tous les mois. Laisse vide ce que tu ne veux pas suivre.",t_plano:"Plan enregistré.",
+rf_mes:"Repas à l'extérieur par mois",ph_sem_meta:"pas d'objectif",limite_cat:"Limite par catégorie ({m} par mois)",ph_sem_limite:"pas de limite",guardar_plano:"Enregistrer le plan",
+familia_tit:"La famille",nome:"Prénom",tirar_nome:"Retirer {nome}",tem_registos_tit:"A des saisies : reste dans l'historique",tirar:"Retirer",
+t_tem_registos:"{nome} a des saisies. Change seulement le prénom, pour ne pas perdre l'historique.",juntar_pessoa:"Ajouter une personne",
+moeda_nota:"Changer de devise ne convertit pas les montants déjà saisis.",guardar_familia:"Enregistrer la famille",
+copia_tit:"Sauvegarde",copia_nota:"Comme les chiffres restent uniquement sur cet appareil, fais une sauvegarde de temps en temps (par exemple, à la fin de chaque mois). Elle sert aussi à tout transférer sur un nouveau téléphone.",
+guardar_copia:"Faire une sauvegarde",repor_copia:"Restaurer une sauvegarde",folha_csv:"Tableau pour Excel (CSV)",
+repor_aviso:"Sauvegarde ({quando}) : {n} saisies. Elle remplace TOUT ce qui se trouve sur cet appareil.",repor:"Restaurer",t_reposta:"Sauvegarde restaurée.",
+memoria_tit:"La mémoire de l'app",memoria_nota:"{app} se souvient de tout ce que tu saisis, mois après mois, et apprend ce que tu achètes souvent et les dépenses qui reviennent (loyer, électricité, école…), pour tout ajouter d'un seul geste. Tout reste uniquement sur cet appareil et dans ta sauvegarde.",
+esquecer:"Oublier les suggestions",t_esquecidas:"Suggestions oubliées. Les saisies restent.",
+apagar_tudo_tit:"Tout supprimer sur cet appareil",apagar_tudo:"Tout supprimer…",apagar_tudo_aviso:"Cela supprime la famille, le plan et toutes les saisies de cet appareil. Impossible de revenir en arrière sans sauvegarde.",sim_apagar_tudo:"Oui, tout supprimer",
+t_copia:"Sauvegarde enregistrée dans les téléchargements.",t_folha:"Tableau enregistré dans les téléchargements.",fich_copia:"mois369-sauvegarde",fich_folha:"mois369",
+csv_data:"date",csv_tipo:"type",csv_quem:"qui",csv_dinheiro:"argent de",csv_categoria:"catégorie",csv_valor:"montant {m}",csv_nota:"note",csv_gasto:"dépense",csv_entrada:"revenu",
+pessoa_n:"Personne {n}",t_grande:"Fichier trop volumineux.",data_desconhecida:"date inconnue",t_nao_copia:"Ce fichier n'est pas une sauvegarde de {app}.",
+como_entradas:"revenus du mois moins ce qui a déjà été dépensé",como_limites:"total des limites du Plan moins ce qui a déjà été dépensé",
+ainda_ha_nota:"« Disponible » = {como} ({mes}).",lista_passa:"La liste dépasse ce qui reste : choisis ce qui peut attendre.",
+quanto_podemos:"Combien on peut encore dépenser",ainda_ha:"Disponible",lista:"Liste",sobra_depois:"Restera",falta:"Il manque",
+lista_sem_pg:"Liste de courses\u00a0: {v}. Pour savoir combien tu peux encore dépenser, saisis les revenus du mois (salaires) ou fixe des limites dans l'onglet Plan.",
+t_oque_comprar:"Écris ce qu'il faut acheter.",t_preco:"Prix non valable.",t_na_lista:"Ajouté à la liste.",t_nome_na_lista:"Ajouté à la liste : {nome}.",
+juntar_lista:"Ajouter à la liste",o_que_e:"Quoi",ph_compra:"ex. : lait, lessive, baskets",preco_aprox:"Prix approx. ({m})",quantos:"Quantité",mais_juntar:"+ Ajouter",
+costumam_comprar:"Achats habituels",costumam_nota:"Touche un article pour l'ajouter à la liste, avec le dernier prix.",por_comprar:"À acheter ({n})",lista_vazia:"La liste est vide.",
+marcar_comprado:"Marquer {nome} comme acheté",comprado:"Acheté",t_comprado:"Acheté ✔ · touche «\u00a0{b}\u00a0» pour l'inclure dans le mois.",posto_por:"ajouté par {nome}",
+tirar_da_lista:"Retirer {nome} de la liste",comprados:"Achetés ({n})",comprados_nota:"Pour que la dépense compte dans le mois, touche « {b} » et confirme le montant réel.",
+registado_mes:"compté dans le mois",ainda_nao_registado:"pas encore compté",apagar_nome:"Supprimer {nome}",
+hoje:"{p} aujourd'hui",amanha:"{p} demain",atrasado:"{n}\u00a0j de retard",
+tarefas_tit:"Tâches de la maison ({n})",tarefas_nota:"Ce qu'il y a à faire, aujourd'hui ou dans quelques semaines\u00a0: poser l'étagère, faire réviser la voiture, prendre rendez-vous chez le dentiste…",
+t_tarefa:"Écris la tâche.",t_tarefa_ok:"Tâche enregistrée.",ph_tarefa:"Qu'est-ce qu'il faut faire ?",tarefa:"Tâche",quem:"Qui",para_quando:"Pour quand (facultatif)",
+ph_tarefa_nota:"Note (facultatif) : mesures, quoi acheter, lien…",nota:"Note",juntar_tarefa:"+ Ajouter la tâche",nada_fazer:"Rien à faire. 🎉",
+marcar_feita:"Marquer « {titulo} » comme faite",feito:"Fait",t_feito:"Fait ✓",apagar_tarefa:"Supprimer la tâche",feita_em:"faite le {d}",repor_por_fazer:"Remettre à faire",feitas_tit:"Faites (10 dernières)",
+encomendas_tit:"📦 Commandes en route ({n})",encomendas_nota:"Ce qui a été commandé et quand ça arrive.",t_encomenda:"Écris ce qui a été commandé.",t_encomenda_ok:"Commande enregistrée.",
+ph_oque:"Quoi (ex. : étagère)",oque:"Quoi",ph_loja:"Magasin (facultatif)",loja:"Magasin",chega:"Arrivée prévue",valor_opc:"Montant {m} (facultatif)",
+ph_seguimento:"Lien de suivi (facultatif, https://…)",seguimento:"Lien de suivi",juntar_encomenda:"+ Ajouter la commande",nenhuma_encomenda:"Aucune commande en route.",
+seguir:"suivre",chegou_btn:"Arrivée ✔",apagar_encomenda:"Supprimer la commande",chegou_em:"arrivée le {d}",nao_nas_contas:"pas encore dans les comptes",chegaram_tit:"Arrivées (8 dernières)",
+svg_aria:"Dépenses des 6 derniers mois",max:"max. {v}",por_mes:"par mois",mes:"Mois",nome_gastou:"{nome} a dépensé",ultimos6:"6 derniers mois",
+privacidade_partilha:"🔒 Vos chiffres restent uniquement sur cet appareil. Si vous créez une famille dans Plan, ils sont envoyés chiffrés aux téléphones de la famille : personne d'autre ne peut les lire, pas même nous.",privacidade_familia:"🔒 Partagé avec la famille et chiffré sur cet appareil avant de partir. Le serveur ne garde que des boîtes fermées : personne ne peut les ouvrir, pas même nous.",fam_tit:"Partager avec la famille",fam_breve:"Le partage avec la famille arrive bientôt : chacun sur son téléphone, tous voient le même mois, tout est chiffré. Pour l'instant, les chiffres restent uniquement sur cet appareil.",fam_nota:"Chaque téléphone de la famille voit et modifie le même mois. Tout est chiffré sur cet appareil avant de partir : le serveur garde des boîtes fermées que personne ne peut ouvrir, pas même nous.",fam_criar:"Créer la famille",fam_juntar_codigo:"Rejoindre avec un code",fam_codigo_campo:"Lien d'invitation ou code de récupération",fam_juntar:"Rejoindre",fam_sinc:"Synchronisé {quando}.",fam_a_sinc:"Synchronisation…",fam_sem_net:"Pas d'internet : les modifications sont gardées et partiront plus tard.",fam_erro_srv:"Le serveur n'a pas répondu. On réessaie dans un instant.",fam_mudou:"Cette famille n'existe plus sur le serveur (quelqu'un a renouvelé la clé). Demande la nouvelle invitation et quitte celle-ci.",fam_mostrar_link:"Afficher le lien d'invitation",fam_link_nota:"N'envoie ce lien qu'aux membres de la famille : qui l'a peut voir et modifier vos chiffres.",fam_copiar:"Copier",fam_mostrar_codigo:"Afficher le code de récupération",fam_codigo_nota:"Imprime-le ou note-le sur papier et garde-le à la maison. Si vous perdez tous les téléphones, c'est le seul moyen de récupérer les chiffres : nous ne pouvons pas les ouvrir.",fam_sair:"Quitter la famille",fam_sair_aviso:"Ce téléphone n'envoie et ne reçoit plus rien. Les chiffres déjà présents restent. Pour ne plus partager avec la personne qui part, quelqu'un qui reste renouvelle la clé.",fam_sim_sair:"Oui, quitter",fam_renovar:"Renouveler la clé",fam_renovar_aviso:"Quand quelqu'un quitte la famille ou perd son téléphone : cela crée une nouvelle clé, renvoie tout chiffré et supprime l'ancienne famille du serveur. Ensuite, envoie le nouveau lien uniquement à ceux qui restent.",fam_sim_renovar:"Oui, renouveler",conv_tit:"Invitation à la famille",conv_txt:"Tu as ouvert une invitation pour partager {app} avec la famille. Tu veux la rejoindre ? Tu verras et modifieras les mêmes chiffres que les autres.",conv_sim:"Rejoindre la famille",conv_nao:"Pas maintenant",conv_outra:"Ce téléphone est déjà dans une autre famille. Quitte-la dans Plan avant d'utiliser cette invitation.",t_copiado:"Copié.",t_criada:"Famille créée. Envoie l'invitation.",t_juntou:"Tu fais partie de la famille. Touche ton prénom, en haut.",t_saiu:"Tu as quitté la famille. Les chiffres restent sur cet appareil.",t_renovada:"Nouvelle clé. Envoie le nouveau lien uniquement à ceux qui restent.",t_codigo_mau:"Le code est incomplet ou contient une erreur. Vérifie-le caractère par caractère.",t_codigo_errado:"Code erroné, ou la famille n'est pas encore arrivée sur le serveur.",t_sem_net:"Pas d'internet. Réessaie quand la connexion sera revenue.",t_fam_limite:"Trop de familles ont été créées depuis cette connexion. Réessaie dans une heure.",t_fam_breve:"Le partage avec la famille arrive bientôt.",fam_link:"Lien d'invitation",fam_codigo_rec:"Code de récupération"
+},
+de:{
+lingua_nome:"Deutsch",lingua:"Sprache",app:"Monat 369",
+meta_desc:"Die Haushaltsfinanzen, allein oder als Familie: wer was ausgegeben hat, die Einkaufsliste, Aufgaben und Bestellungen. Deine Zahlen bleiben nur auf deinem Gerät.",
+intro:"Die Haushaltsfinanzen, allein oder als Familie: wer was ausgegeben hat, die Einkaufsliste, Aufgaben und Bestellungen.",
+quem_usa:"Wer die App gerade nutzt",mes_ant:"Vorheriger Monat",mes_seg:"Nächster Monat",fab:"+ Eintragen",registar_min:"eintragen",
+aviso_sem_guardar:"Dieser Browser lässt kein Speichern zu (privater Modus?). Was du einträgst, kann beim Schließen verloren gehen.",
+cat_casa:"Wohnen und Rechnungen",cat_mercado:"Lebensmittel",cat_comer:"Auswärts essen",cat_transporte:"Mobilität und Auto",cat_saude:"Gesundheit",cat_educacao:"Schule und Bildung",cat_filhos:"Kinder",cat_animais:"Haustiere",cat_roupa:"Kleidung und Pflege",cat_lazer:"Freizeit und Ausflüge",cat_presentes:"Geschenke",cat_viagens:"Reisen",cat_outros:"Sonstiges",
+cat_salario:"Lohn/Gehalt",cat_extra:"Nebeneinnahmen",cat_apoios:"Zuschüsse und Zulagen",cat_outras:"Sonstige Einnahmen",
+moeda_EUR:"Euro (€)",moeda_CHF:"Schweizer Franken (CHF)",moeda_BRL:"Real (R$)",moeda_USD:"US-Dollar ($)",moeda_GBP:"Pfund Sterling (£)",moeda_CAD:"Kanadischer Dollar",moeda_AUD:"Australischer Dollar",moeda_AOA:"Kwanza (Angola)",moeda_MZN:"Metical (Mosambik)",moeda_CVE:"Escudo (Kap Verde)",moeda_MXN:"Mexikanischer Peso",moeda_JPY:"Yen (¥)",
+comum:"Gemeinsam",todos:"Alle",saiu:"(nicht mehr dabei)",
+t_um_nome:"Gib mindestens einen Namen ein.",t_pronto:"Fertig. Einen schönen Monat!",para_quem:"Für wen",so_eu:"Nur ich",familia_modo:"Zu zweit oder als Familie",
+como_se_chama:"Wie heißt du?",quem_familia:"Wer gehört zur Familie?",nota_so:"Du kannst deine Familie später unter „Plan“ hinzufügen.",nota_familia:"Ein Paar oder der ganze Haushalt, bis zu {n} Personen.",
+ph_seu_nome:"Dein Name",ph_nome_opc:"Name (optional)",nome_n:"Name {n}",tirar_pessoa:"Diese Person entfernen",mais_pessoa:"+ Noch eine Person",moeda:"Währung",comecar:"Los geht’s",bem_vindo:"Willkommen bei {app}",
+privacidade:"🔒 Deine Zahlen bleiben nur auf diesem Gerät. Niemand sieht sie, auch wir nicht. Bald: verschlüsselt mit der Familie teilen, damit alle auf ihrem Handy denselben Monat sehen.",
+tab_mes:"Monat",tab_casa:"Zuhause",tab_compras:"Einkauf",tab_plano:"Plan",tab_historico:"Verlauf",
+entradas:"Einnahmen",gastos:"Ausgaben",sobrou:"Übrig",faltou:"Fehlt",quem_gastou_oque:"Wer was ausgegeben hat",
+do_comum:"{v} aus dem gemeinsamen Geld",do_proprio:"{v} aus eigenem Geld",do_de:"{v} aus dem Geld von {nome}",
+pessoa_gastou:"{nome} hat {gas} ausgegeben",pessoa_gastou_recebeu:"{nome} hat {gas} ausgegeben und {ent} erhalten",sem_gastos_este:"Diesen Monat noch keine Ausgaben.",
+no_mes_passado:"letzten Monat {v}",repetem_tit:"🔁 Was meist jeden Monat wiederkommt",repetem_nota:"Die App merkt sich Einträge mit derselben Notiz aus den letzten Monaten. Prüf den Betrag und trag ihn mit einem Fingertipp ein.",
+refeicoes_aria:"{n} von {m} Mal auswärts gegessen",refeicoes_fora:"Auswärts essen",combinadas:"{n} von {m} geplant",passou_combinado:"mehr als geplant",
+para_onde:"Wohin das Geld ging",sem_gastos_neste:"In diesem Monat noch keine Ausgaben.",v_de_lim:"{v} von {lim}",registos_mes:"Einträge des Monats ({n})",
+nada_registado:"In diesem Monat noch nichts eingetragen. Tippe auf „{b}“, um die erste Ausgabe oder Einnahme einzutragen.",
+apagar:"Löschen",nao:"Nein",apagar_registo:"Eintrag löschen",t_apagado:"Gelöscht.",dinheiro_comum:"gemeinsames Geld",dinheiro_de:"Geld von {nome}",
+tipo:"Art",gasto:"Ausgabe",entrada:"Einnahme",valor_m:"Betrag ({m})",quem_gastou:"Wer hat bezahlt",quem_recebeu:"Wer hat das Geld bekommen",saiu_de_quem:"Wessen Geld war es",
+categoria:"Kategorie",data:"Datum",nota_opc:"Notiz (optional)",ph_nota:"z. B. Miete, Pizza mit Freunden",cancelar:"Abbrechen",guardar:"Speichern",novo_registo:"Neuer Eintrag",
+t_valor:"Gib einen Betrag über null ein.",t_data:"Wähle das Datum.",t_guardado:"Gespeichert.",
+combinado_tit:"Monatsziele",combinado_nota:"Diese Ziele gelten für jeden Monat. Lass leer, was du nicht verfolgen willst.",t_plano:"Plan gespeichert.",
+rf_mes:"Auswärts essen pro Monat",ph_sem_meta:"kein Ziel",limite_cat:"Limit pro Kategorie ({m} pro Monat)",ph_sem_limite:"kein Limit",guardar_plano:"Plan speichern",
+familia_tit:"Familie",nome:"Name",tirar_nome:"{nome} entfernen",tem_registos_tit:"Hat Einträge: bleibt im Verlauf",tirar:"Entfernen",
+t_tem_registos:"{nome} hat Einträge. Ändere nur den Namen, damit der Verlauf erhalten bleibt.",juntar_pessoa:"Person hinzufügen",
+moeda_nota:"Ein Währungswechsel rechnet bereits eingetragene Beträge nicht um.",guardar_familia:"Familie speichern",
+copia_tit:"Sicherungskopie",copia_nota:"Da die Zahlen nur auf diesem Gerät gespeichert sind, speichere ab und zu eine Kopie (zum Beispiel am Monatsende). So kannst du auch alles auf ein neues Handy übertragen.",
+guardar_copia:"Kopie speichern",repor_copia:"Kopie wiederherstellen",folha_csv:"Tabelle für Excel (CSV)",
+repor_aviso:"Kopie ({quando}): {n} Einträge. Sie ersetzt ALLES auf diesem Gerät.",repor:"Wiederherstellen",t_reposta:"Kopie wiederhergestellt.",
+memoria_tit:"Das Gedächtnis der App",memoria_nota:"{app} merkt sich alles, was du einträgst, Monat für Monat, und lernt, was du oft kaufst und welche Ausgaben sich wiederholen (Miete, Strom, Schule…), damit du alles mit einem Fingertipp eintragen kannst. Das bleibt nur auf diesem Gerät und in deiner Sicherungskopie.",
+esquecer:"Vorschläge vergessen",t_esquecidas:"Vorschläge vergessen. Die Einträge bleiben.",
+apagar_tudo_tit:"Alles auf diesem Gerät löschen",apagar_tudo:"Alles löschen…",apagar_tudo_aviso:"Löscht die Familie, den Plan und alle Einträge auf diesem Gerät. Ohne Kopie lässt sich das nicht rückgängig machen.",sim_apagar_tudo:"Ja, alles löschen",
+t_copia:"Kopie in den Downloads gespeichert.",t_folha:"Tabelle in den Downloads gespeichert.",fich_copia:"monat369-kopie",fich_folha:"monat369",
+csv_data:"Datum",csv_tipo:"Art",csv_quem:"Wer",csv_dinheiro:"Geld von",csv_categoria:"Kategorie",csv_valor:"Betrag {m}",csv_nota:"Notiz",csv_gasto:"Ausgabe",csv_entrada:"Einnahme",
+pessoa_n:"Person {n}",t_grande:"Datei zu groß.",data_desconhecida:"unbekanntes Datum",t_nao_copia:"Diese Datei ist keine Kopie von {app}.",
+como_entradas:"Einnahmen des Monats minus bisherige Ausgaben",como_limites:"Summe der Limits im Plan minus bisherige Ausgaben",
+ainda_ha_nota:"„Verfügbar“ = {como} ({mes}).",lista_passa:"Die Liste kostet mehr, als noch verfügbar ist: Wähle aus, was warten kann.",
+quanto_podemos:"Wie viel du noch ausgeben kannst",ainda_ha:"Verfügbar",lista:"Liste",sobra_depois:"Danach übrig",falta:"Fehlt",
+lista_sem_pg:"Noch zu kaufen: {v}. Um zu sehen, wie viel du noch ausgeben kannst, trag die Einnahmen des Monats (Lohn/Gehalt) ein oder setz Limits im Plan.",
+t_oque_comprar:"Schreib auf, was gekauft werden muss.",t_preco:"Ungültiger Preis.",t_na_lista:"Auf der Liste.",t_nome_na_lista:"Auf der Liste: {nome}.",
+juntar_lista:"Zur Liste hinzufügen",o_que_e:"Was",ph_compra:"z. B. Milch, Waschmittel, Turnschuhe",preco_aprox:"Preis ca. ({m})",quantos:"Wie viele",mais_juntar:"+ Hinzufügen",
+costumam_comprar:"Oft gekauft",costumam_nota:"Antippen setzt es mit dem letzten Preis auf die Liste.",por_comprar:"Noch zu kaufen ({n})",lista_vazia:"Die Liste ist leer.",
+marcar_comprado:"{nome} als gekauft markieren",comprado:"Gekauft",t_comprado:"Gekauft ✔ · tippe auf „{b}“, damit es im Monat zählt.",posto_por:"von {nome} hinzugefügt",
+tirar_da_lista:"{nome} von der Liste nehmen",comprados:"Gekauft ({n})",comprados_nota:"Damit die Ausgabe im Monat zählt, tippe auf „{b}“ und bestätige den tatsächlichen Betrag.",
+registado_mes:"im Monat eingetragen",ainda_nao_registado:"noch nicht eingetragen",apagar_nome:"{nome} löschen",
+hoje:"{p} heute",amanha:"{p} morgen",atrasado:"{n}\u00a0Tg. überfällig",
+tarefas_tit:"Aufgaben im Haushalt ({n})",tarefas_nota:"Was zu tun ist, heute oder in ein paar Wochen: das Regal aufhängen, das Auto in die Werkstatt bringen, einen Zahnarzttermin machen…",
+t_tarefa:"Schreib die Aufgabe auf.",t_tarefa_ok:"Aufgabe gespeichert.",ph_tarefa:"Was ist zu tun?",tarefa:"Aufgabe",quem:"Wer",para_quando:"Bis wann (optional)",
+ph_tarefa_nota:"Notiz (optional): Maße, was zu kaufen ist, Link…",nota:"Notiz",juntar_tarefa:"+ Aufgabe hinzufügen",nada_fazer:"Alles erledigt. 🎉",
+marcar_feita:"„{titulo}“ als erledigt markieren",feito:"Erledigt",t_feito:"Erledigt ✓",apagar_tarefa:"Aufgabe löschen",feita_em:"erledigt am {d}",repor_por_fazer:"Wieder als offen markieren",feitas_tit:"Erledigt (letzte 10)",
+encomendas_tit:"📦 Bestellungen unterwegs ({n})",encomendas_nota:"Was bestellt wurde und wann es ankommt.",t_encomenda:"Schreib auf, was bestellt wurde.",t_encomenda_ok:"Bestellung gespeichert.",
+ph_oque:"Was (z. B. Regal)",oque:"Was",ph_loja:"Shop (optional)",loja:"Shop",chega:"Lieferung (voraussichtlich)",valor_opc:"Betrag {m} (optional)",
+ph_seguimento:"Sendungsverfolgung (optional, https://…)",seguimento:"Link zur Sendungsverfolgung",juntar_encomenda:"+ Bestellung hinzufügen",nenhuma_encomenda:"Keine Bestellung unterwegs.",
+seguir:"verfolgen",chegou_btn:"Angekommen ✔",apagar_encomenda:"Bestellung löschen",chegou_em:"angekommen am {d}",nao_nas_contas:"noch nicht eingetragen",chegaram_tit:"Angekommen (letzte 8)",
+svg_aria:"Ausgaben der letzten 6 Monate",max:"max. {v}",por_mes:"pro Monat",mes:"Monat",nome_gastou:"Ausgaben {nome}",ultimos6:"Letzte 6 Monate",
+privacidade_partilha:"🔒 Eure Zahlen bleiben nur auf diesem Gerät. Wenn ihr unter Plan eine Familie anlegt, gehen sie verschlüsselt an die Handys der Familie: Sonst kann sie niemand lesen, nicht einmal wir.",privacidade_familia:"🔒 Mit der Familie geteilt und auf diesem Gerät verschlüsselt, bevor etwas rausgeht. Der Server speichert nur verschlossene Kisten: Niemand kann sie öffnen, nicht einmal wir.",fam_tit:"Mit der Familie teilen",fam_breve:"Das Teilen mit der Familie kommt bald: jede Person auf dem eigenen Handy, alle sehen denselben Monat, alles verschlüsselt. Vorerst bleiben die Zahlen nur auf diesem Gerät.",fam_nota:"Jedes Handy der Familie sieht und ändert denselben Monat. Alles wird auf diesem Gerät verschlüsselt, bevor es rausgeht: Der Server speichert verschlossene Kisten, die niemand öffnen kann, nicht einmal wir.",fam_criar:"Familie anlegen",fam_juntar_codigo:"Mit einem Code beitreten",fam_codigo_campo:"Einladungslink oder Wiederherstellungscode",fam_juntar:"Beitreten",fam_sinc:"Synchronisiert {quando}.",fam_a_sinc:"Wird synchronisiert…",fam_sem_net:"Kein Internet: Die Änderungen sind gespeichert und werden später gesendet.",fam_erro_srv:"Der Server hat nicht geantwortet. Wir versuchen es gleich noch einmal.",fam_mudou:"Diese Familie gibt es auf dem Server nicht mehr (jemand hat den Schlüssel erneuert). Bitte um die neue Einladung und verlasse diese hier.",fam_mostrar_link:"Einladungslink anzeigen",fam_link_nota:"Schick diesen Link nur an die Familie: Wer ihn hat, sieht und ändert eure Zahlen.",fam_copiar:"Kopieren",fam_mostrar_codigo:"Wiederherstellungscode anzeigen",fam_codigo_nota:"Druck ihn aus oder schreib ihn auf Papier und bewahre ihn zu Hause auf. Wenn ihr alle Handys verliert, ist das der einzige Weg, die Zahlen zurückzubekommen: Wir können sie nicht öffnen.",fam_sair:"Familie verlassen",fam_sair_aviso:"Dieses Handy sendet und empfängt nichts mehr. Die Zahlen, die schon hier sind, bleiben. Damit nicht mehr mit der Person geteilt wird, die geht, erneuert jemand, der bleibt, den Schlüssel.",fam_sim_sair:"Ja, verlassen",fam_renovar:"Schlüssel erneuern",fam_renovar_aviso:"Wenn jemand die Familie verlässt oder sein Handy verliert: Das erstellt einen neuen Schlüssel, sendet alles neu verschlüsselt und löscht die alte Familie vom Server. Schick danach den neuen Link nur an alle, die bleiben.",fam_sim_renovar:"Ja, erneuern",conv_tit:"Einladung in die Familie",conv_txt:"Du hast eine Einladung geöffnet, {app} mit der Familie zu teilen. Möchtest du beitreten? Du siehst und änderst dieselben Zahlen wie die anderen.",conv_sim:"Der Familie beitreten",conv_nao:"Jetzt nicht",conv_outra:"Dieses Handy ist schon in einer anderen Familie. Verlasse sie unter Plan, bevor du diese Einladung nutzt.",t_copiado:"Kopiert.",t_criada:"Familie angelegt. Schick die Einladung.",t_juntou:"Du bist jetzt in der Familie. Tippe oben auf deinen Namen.",t_saiu:"Du hast die Familie verlassen. Die Zahlen bleiben auf diesem Gerät.",t_renovada:"Neuer Schlüssel. Schick den neuen Link nur an alle, die bleiben.",t_codigo_mau:"Der Code ist unvollständig oder ein Zeichen ist falsch. Prüf ihn Zeichen für Zeichen.",t_codigo_errado:"Falscher Code, oder die Familie ist noch nicht auf dem Server angekommen.",t_sem_net:"Kein Internet. Versuch es noch einmal, wenn du verbunden bist.",t_fam_limite:"Über diese Verbindung wurden zu viele Familien angelegt. Versuch es in einer Stunde noch einmal.",t_fam_breve:"Das Teilen mit der Familie kommt bald.",fam_link:"Einladungslink",fam_codigo_rec:"Wiederherstellungscode"
+},
+it:{
+lingua_nome:"Italiano",lingua:"Lingua",app:"Mese 369",
+meta_desc:"I conti di casa, da solo o in famiglia: chi ha speso cosa, la lista della spesa, le cose da fare e gli ordini. I tuoi numeri restano solo sul tuo dispositivo.",
+intro:"I conti di casa, da solo o in famiglia: chi ha speso cosa, la lista della spesa, le cose da fare e gli ordini.",
+quem_usa:"Chi sta usando l'app",mes_ant:"Mese precedente",mes_seg:"Mese successivo",fab:"+ Registra",registar_min:"registra",
+aviso_sem_guardar:"Questo browser non permette di salvare (modalità privata?). Quello che registri potrebbe andare perso alla chiusura.",
+cat_casa:"Casa e bollette",cat_mercado:"Supermercato",cat_comer:"Mangiare fuori",cat_transporte:"Trasporti e auto",cat_saude:"Salute",cat_educacao:"Scuola e studio",cat_filhos:"Figli",cat_animais:"Animali",cat_roupa:"Abbigliamento e bellezza",cat_lazer:"Tempo libero e uscite",cat_presentes:"Regali",cat_viagens:"Viaggi",cat_outros:"Altro",
+cat_salario:"Stipendio",cat_extra:"Extra",cat_apoios:"Sussidi e assegni",cat_outras:"Altre entrate",
+moeda_EUR:"Euro (€)",moeda_CHF:"Franco svizzero (CHF)",moeda_BRL:"Real (R$)",moeda_USD:"Dollaro USA ($)",moeda_GBP:"Sterlina (£)",moeda_CAD:"Dollaro canadese",moeda_AUD:"Dollaro australiano",moeda_AOA:"Kwanza (Angola)",moeda_MZN:"Metical (Mozambico)",moeda_CVE:"Escudo (Capo Verde)",moeda_MXN:"Peso messicano",moeda_JPY:"Yen (¥)",
+comum:"In comune",todos:"Tutti",saiu:"(non è più in famiglia)",
+t_um_nome:"Scrivi almeno un nome.",t_pronto:"Fatto. Buon mese!",para_quem:"Per chi",so_eu:"Solo io",familia_modo:"In due o in famiglia",
+como_se_chama:"Come ti chiami?",quem_familia:"Chi fa parte della famiglia?",nota_so:"Puoi aggiungere la famiglia più tardi, nel Piano.",nota_familia:"Una coppia o tutta la casa, fino a {n} persone.",
+ph_seu_nome:"Il tuo nome",ph_nome_opc:"Nome (facoltativo)",nome_n:"Nome {n}",tirar_pessoa:"Togli questa persona",mais_pessoa:"+ Un'altra persona",moeda:"Valuta",comecar:"Inizia",bem_vindo:"Ti diamo il benvenuto in {app}",
+privacidade:"🔒 I tuoi numeri restano solo su questo dispositivo. Nessuno li vede, nemmeno noi. Prossimamente: condivisione cifrata con la famiglia, così ognuno vede lo stesso mese sul proprio telefono.",
+tab_mes:"Il mese",tab_casa:"Casa",tab_compras:"Acquisti",tab_plano:"Piano",tab_historico:"Mese per mese",
+entradas:"Entrate",gastos:"Spese",sobrou:"Avanzo",faltou:"Mancano",quem_gastou_oque:"Chi ha speso cosa",
+do_comum:"{v} dai soldi in comune",do_proprio:"{v} di tasca propria",do_de:"{v} dai soldi di {nome}",
+pessoa_gastou:"{nome} ha speso {gas}",pessoa_gastou_recebeu:"{nome} ha speso {gas} e ricevuto {ent}",sem_gastos_este:"Ancora nessuna spesa questo mese.",
+no_mes_passado:"il mese scorso {v}",repetem_tit:"🔁 Di solito si ripetono ogni mese",repetem_nota:"L'app ricorda i movimenti che negli ultimi mesi avevano la stessa nota. Conferma l'importo e registra con un tocco.",
+refeicoes_aria:"{n} pasti fuori su {m}",refeicoes_fora:"Pasti fuori",combinadas:"{n} su {m} previsti",passou_combinado:"oltre il previsto",
+para_onde:"Dove sono finiti i soldi",sem_gastos_neste:"Ancora nessuna spesa in questo mese.",v_de_lim:"{v} su {lim}",registos_mes:"Movimenti del mese ({n})",
+nada_registado:"Nessun movimento in questo mese. Tocca «{b}» per inserire la prima spesa o entrata.",
+apagar:"Elimina",nao:"No",apagar_registo:"Elimina movimento",t_apagado:"Eliminato.",dinheiro_comum:"soldi in comune",dinheiro_de:"soldi di {nome}",
+tipo:"Tipo",gasto:"Spesa",entrada:"Entrata",valor_m:"Importo ({m})",quem_gastou:"Chi ha speso",quem_recebeu:"Chi ha ricevuto",saiu_de_quem:"Di chi erano i soldi",
+categoria:"Categoria",data:"Data",nota_opc:"Nota (facoltativa)",ph_nota:"es.: affitto, pizza con gli amici",cancelar:"Annulla",guardar:"Salva",novo_registo:"Nuovo movimento",
+t_valor:"Scrivi un importo maggiore di zero.",t_data:"Scegli la data.",t_guardado:"Salvato.",
+combinado_tit:"Obiettivi mensili",combinado_nota:"Questi obiettivi valgono per tutti i mesi. Lascia vuoto ciò che non vuoi tenere sotto controllo.",t_plano:"Piano salvato.",
+rf_mes:"Pasti fuori al mese",ph_sem_meta:"nessun obiettivo",limite_cat:"Limite per categoria ({m} al mese)",ph_sem_limite:"nessun limite",guardar_plano:"Salva il piano",
+familia_tit:"La famiglia",nome:"Nome",tirar_nome:"Togli {nome}",tem_registos_tit:"Ha movimenti: resta nello storico",tirar:"Togli",
+t_tem_registos:"{nome} ha dei movimenti. Cambia solo il nome, così lo storico non si perde.",juntar_pessoa:"Aggiungi una persona",
+moeda_nota:"Cambiare valuta non converte gli importi già registrati.",guardar_familia:"Salva la famiglia",
+copia_tit:"Copia di sicurezza",copia_nota:"Visto che i numeri restano solo su questo dispositivo, salva una copia ogni tanto (per esempio, alla fine di ogni mese). Serve anche per passare tutto su un telefono nuovo.",
+guardar_copia:"Salva copia",repor_copia:"Ripristina una copia",folha_csv:"Foglio per Excel (CSV)",
+repor_aviso:"Copia ({quando}): {n} movimenti. Sostituisce TUTTO ciò che c'è su questo dispositivo.",repor:"Ripristina",t_reposta:"Copia ripristinata.",
+memoria_tit:"La memoria dell'app",memoria_nota:"{app} ricorda tutto ciò che registri, mese dopo mese, e impara cosa compri di solito e quali spese si ripetono (affitto, luce, scuola…), così inserisci tutto con un tocco. Resta solo su questo dispositivo e nella tua copia di sicurezza.",
+esquecer:"Dimentica i suggerimenti",t_esquecidas:"Suggerimenti dimenticati. I movimenti restano.",
+apagar_tudo_tit:"Elimina tutto su questo dispositivo",apagar_tudo:"Elimina tutto…",apagar_tudo_aviso:"Elimina la famiglia, il piano e tutti i movimenti di questo dispositivo. Senza una copia non si può annullare.",sim_apagar_tudo:"Sì, elimina tutto",
+t_copia:"Copia salvata nei download.",t_folha:"Foglio salvato nei download.",fich_copia:"mese369-copia",fich_folha:"mese369",
+csv_data:"data",csv_tipo:"tipo",csv_quem:"chi",csv_dinheiro:"soldi di",csv_categoria:"categoria",csv_valor:"importo {m}",csv_nota:"nota",csv_gasto:"spesa",csv_entrada:"entrata",
+pessoa_n:"Persona {n}",t_grande:"File troppo grande.",data_desconhecida:"data sconosciuta",t_nao_copia:"Questo file non è una copia di {app}.",
+como_entradas:"entrate del mese meno le spese già fatte",como_limites:"somma dei limiti del Piano meno le spese già fatte",
+ainda_ha_nota:"«Disponibili» = {como} ({mes}).",lista_passa:"La lista supera quanto è ancora disponibile: scegli cosa può aspettare.",
+quanto_podemos:"Quanto si può ancora spendere",ainda_ha:"Disponibili",lista:"Lista",sobra_depois:"Resta dopo",falta:"Mancano",
+lista_sem_pg:"Lista della spesa: {v}. Per sapere quanto puoi ancora spendere, registra le entrate del mese (stipendi) o metti dei limiti nel Piano.",
+t_oque_comprar:"Scrivi cosa bisogna comprare.",t_preco:"Prezzo non valido.",t_na_lista:"Aggiunto alla lista.",t_nome_na_lista:"In lista: {nome}.",
+juntar_lista:"Aggiungi alla lista",o_que_e:"Cosa",ph_compra:"es.: latte, detersivo, scarpe",preco_aprox:"Prezzo stimato ({m})",quantos:"Quantità",mais_juntar:"+ Aggiungi",
+costumam_comprar:"Acquisti abituali",costumam_nota:"Un tocco lo aggiunge alla lista, con l'ultimo prezzo.",por_comprar:"Da comprare ({n})",lista_vazia:"La lista è vuota.",
+marcar_comprado:"Segna come comprato: {nome}",comprado:"Comprato",t_comprado:"Comprato ✔ · tocca «{b}» per contarlo nel mese.",posto_por:"aggiunto da {nome}",
+tirar_da_lista:"Togli {nome} dalla lista",comprados:"Comprati ({n})",comprados_nota:"Perché la spesa conti nel mese, tocca «{b}» e conferma l'importo reale.",
+registado_mes:"registrato nel mese",ainda_nao_registado:"non ancora registrato",apagar_nome:"Elimina {nome}",
+hoje:"{p} oggi",amanha:"{p} domani",atrasado:"in ritardo di {n} gg",
+tarefas_tit:"Cose da fare in casa ({n})",tarefas_nota:"Cose da fare, oggi o tra qualche settimana: montare la mensola, portare l'auto al tagliando, prenotare il dentista…",
+t_tarefa:"Scrivi cosa c'è da fare.",t_tarefa_ok:"Attività salvata.",ph_tarefa:"Cosa c'è da fare?",tarefa:"Attività",quem:"Chi",para_quando:"Entro quando (facoltativo)",
+ph_tarefa_nota:"Nota (facoltativa): misure, cosa comprare, link…",nota:"Nota",juntar_tarefa:"+ Aggiungi attività",nada_fazer:"Tutto fatto. 🎉",
+marcar_feita:"Segna «{titulo}» come fatta",feito:"Fatto",t_feito:"Fatto ✓",apagar_tarefa:"Elimina attività",feita_em:"fatta il {d}",repor_por_fazer:"Rimetti tra le cose da fare",feitas_tit:"Fatte (ultime 10)",
+encomendas_tit:"📦 Ordini in arrivo ({n})",encomendas_nota:"Cosa hai ordinato e quando arriva.",t_encomenda:"Scrivi cosa hai ordinato.",t_encomenda_ok:"Ordine salvato.",
+ph_oque:"Cosa (es.: mensola)",oque:"Cosa",ph_loja:"Negozio (facoltativo)",loja:"Negozio",chega:"Arrivo previsto",valor_opc:"Importo {m} (facoltativo)",
+ph_seguimento:"Link di tracciamento (facoltativo, https://…)",seguimento:"Link di tracciamento",juntar_encomenda:"+ Aggiungi ordine",nenhuma_encomenda:"Nessun ordine in arrivo.",
+seguir:"traccia",chegou_btn:"Arrivato ✔",apagar_encomenda:"Elimina ordine",chegou_em:"arrivato il {d}",nao_nas_contas:"non ancora nei conti",chegaram_tit:"Arrivati (ultimi 8)",
+svg_aria:"Spese degli ultimi 6 mesi",max:"max {v}",por_mes:"al mese",mes:"Mese",nome_gastou:"{nome} ha speso",ultimos6:"Ultimi 6 mesi",
+privacidade_partilha:"🔒 I vostri numeri restano solo su questo dispositivo. Se create una famiglia in Piano, partono cifrati verso i telefoni della famiglia: nessun altro può leggerli, nemmeno noi.",privacidade_familia:"🔒 Condiviso con la famiglia e cifrato su questo dispositivo prima di partire. Il server conserva solo scatole chiuse: nessuno può aprirle, nemmeno noi.",fam_tit:"Condividi con la famiglia",fam_breve:"La condivisione con la famiglia arriva presto: ognuno sul proprio telefono, tutti vedono lo stesso mese, tutto cifrato. Per ora i numeri restano solo su questo dispositivo.",fam_nota:"Ogni telefono della famiglia vede e modifica lo stesso mese. Tutto viene cifrato su questo dispositivo prima di partire: il server conserva scatole chiuse che nessuno può aprire, nemmeno noi.",fam_criar:"Crea la famiglia",fam_juntar_codigo:"Entra con un codice",fam_codigo_campo:"Link di invito o codice di recupero",fam_juntar:"Entra",fam_sinc:"Sincronizzato {quando}.",fam_a_sinc:"Sincronizzazione…",fam_sem_net:"Niente internet: le modifiche restano salvate e partono dopo.",fam_erro_srv:"Il server non ha risposto. Riproviamo tra poco.",fam_mudou:"Questa famiglia non esiste più sul server (qualcuno ha rinnovato la chiave). Chiedi il nuovo invito ed esci da questa.",fam_mostrar_link:"Mostra il link di invito",fam_link_nota:"Manda questo link solo a chi è della famiglia: chi lo ha vede e modifica i vostri numeri.",fam_copiar:"Copia",fam_mostrar_codigo:"Mostra il codice di recupero",fam_codigo_nota:"Stampalo o scrivilo su un foglio e tienilo a casa. Se perdete tutti i telefoni, è l'unico modo per recuperare i numeri: noi non possiamo aprirli.",fam_sair:"Esci dalla famiglia",fam_sair_aviso:"Questo telefono smette di inviare e ricevere. I numeri già presenti restano. Per smettere di condividere con chi esce, qualcuno che resta rinnova la chiave.",fam_sim_sair:"Sì, esci",fam_renovar:"Rinnova la chiave",fam_renovar_aviso:"Per quando qualcuno esce dalla famiglia o perde il telefono: crea una chiave nuova, rimanda tutto cifrato e cancella la vecchia famiglia dal server. Poi manda il nuovo link solo a chi resta.",fam_sim_renovar:"Sì, rinnova",conv_tit:"Invito in famiglia",conv_txt:"Hai aperto un invito a condividere {app} con la famiglia. Vuoi entrare? Vedrai e modificherai gli stessi numeri degli altri.",conv_sim:"Entra nella famiglia",conv_nao:"Non ora",conv_outra:"Questo telefono è già in un'altra famiglia. Esci da quella in Piano prima di usare questo invito.",t_copiado:"Copiato.",t_criada:"Famiglia creata. Manda l'invito.",t_juntou:"Sei nella famiglia. Tocca il tuo nome in alto.",t_saiu:"Hai lasciato la famiglia. I numeri restano su questo dispositivo.",t_renovada:"Chiave nuova. Manda il nuovo link solo a chi resta.",t_codigo_mau:"Il codice è incompleto o ha un carattere sbagliato. Controllalo carattere per carattere.",t_codigo_errado:"Codice sbagliato, oppure la famiglia non è ancora arrivata sul server.",t_sem_net:"Niente internet. Riprova quando c'è connessione.",t_fam_limite:"Da questa connessione sono state create troppe famiglie. Riprova tra un'ora.",t_fam_breve:"La condivisione con la famiglia arriva presto.",fam_link:"Link di invito",fam_codigo_rec:"Codice di recupero"
+},
+es:{
+lingua_nome:"Español",lingua:"Idioma",app:"Mes 369",
+meta_desc:"Las cuentas de casa, solo o en familia: quién gasta qué, la lista de la compra, las tareas y los pedidos. Tus números se quedan solo en tu dispositivo.",
+intro:"Las cuentas de casa, solo o en familia: quién gasta qué, la lista de la compra, las tareas y los pedidos.",
+quem_usa:"Quién está usando la app",mes_ant:"Mes anterior",mes_seg:"Mes siguiente",fab:"+ Anotar",registar_min:"anotar",
+aviso_sem_guardar:"Este navegador no deja guardar (¿modo privado?). Lo que anotes puede perderse al cerrarlo.",
+cat_casa:"Casa y facturas",cat_mercado:"Supermercado",cat_comer:"Comer fuera",cat_transporte:"Transporte y coche",cat_saude:"Salud",cat_educacao:"Colegio y estudios",cat_filhos:"Hijos",cat_animais:"Mascotas",cat_roupa:"Ropa y belleza",cat_lazer:"Ocio y salidas",cat_presentes:"Regalos",cat_viagens:"Viajes",cat_outros:"Otros",
+cat_salario:"Sueldo",cat_extra:"Extra",cat_apoios:"Ayudas y subsidios",cat_outras:"Otros ingresos",
+moeda_EUR:"Euro (€)",moeda_CHF:"Franco suizo (CHF)",moeda_BRL:"Real (R$)",moeda_USD:"Dólar estadounidense ($)",moeda_GBP:"Libra esterlina (£)",moeda_CAD:"Dólar canadiense",moeda_AUD:"Dólar australiano",moeda_AOA:"Kwanza (Angola)",moeda_MZN:"Metical (Mozambique)",moeda_CVE:"Escudo (Cabo Verde)",moeda_MXN:"Peso mexicano",moeda_JPY:"Yen (¥)",
+comum:"Común",todos:"Todos",saiu:"(ya no está en la familia)",
+t_um_nome:"Escribe al menos un nombre.",t_pronto:"¡Listo! ¡Buen mes!",para_quem:"Para quién",so_eu:"Solo yo",familia_modo:"En pareja o en familia",
+como_se_chama:"¿Cómo te llamas?",quem_familia:"¿Quién forma parte de la familia?",nota_so:"Puedes añadir a tu familia más tarde, en el Plan.",nota_familia:"Una pareja o toda la casa, hasta {n} personas.",
+ph_seu_nome:"Tu nombre",ph_nome_opc:"Nombre (opcional)",nome_n:"Nombre {n}",tirar_pessoa:"Quitar a esta persona",mais_pessoa:"+ Una persona más",moeda:"Moneda",comecar:"Empezar",bem_vindo:"Te damos la bienvenida a {app}",
+privacidade:"🔒 Tus datos se quedan solo en este dispositivo. Nadie los ve, ni siquiera nosotros. Próximamente: compartirlo con tu familia, cifrado, para que todos vean el mismo mes, cada uno en su teléfono.",
+tab_mes:"El mes",tab_casa:"Casa",tab_compras:"La compra",tab_plano:"Plan",tab_historico:"Mes a mes",
+entradas:"Ingresos",gastos:"Gastos",sobrou:"Sobra",faltou:"Falta",quem_gastou_oque:"Quién gasta qué",
+do_comum:"{v} del dinero común",do_proprio:"{v} de su propio dinero",do_de:"{v} del dinero de {nome}",
+pessoa_gastou:"{nome} ha gastado {gas}",pessoa_gastou_recebeu:"{nome} ha gastado {gas} y ha recibido {ent}",sem_gastos_este:"Todavía no hay gastos este mes.",
+no_mes_passado:"el mes pasado {v}",repetem_tit:"🔁 Suelen repetirse cada mes",repetem_nota:"La app recuerda los movimientos con la misma nota de los últimos meses. Comprueba el importe y anótalo con un toque.",
+refeicoes_aria:"{n} de {m} comidas fuera",refeicoes_fora:"Comidas fuera",combinadas:"{n} de {m} acordadas",passou_combinado:"por encima de lo acordado",
+para_onde:"Adónde se ha ido el dinero",sem_gastos_neste:"Todavía no hay gastos en este mes.",v_de_lim:"{v} de {lim}",registos_mes:"Movimientos del mes ({n})",
+nada_registado:"Nada anotado este mes. Toca «{b}» para añadir el primer gasto o ingreso.",
+apagar:"Borrar",nao:"No",apagar_registo:"Borrar movimiento",t_apagado:"Borrado.",dinheiro_comum:"dinero común",dinheiro_de:"dinero de {nome}",
+tipo:"Tipo",gasto:"Gasto",entrada:"Ingreso",valor_m:"Importe ({m})",quem_gastou:"Quién ha gastado",quem_recebeu:"Quién lo ha recibido",saiu_de_quem:"De quién era el dinero",
+categoria:"Categoría",data:"Fecha",nota_opc:"Nota (opcional)",ph_nota:"Ej.: alquiler, pizza con amigos",cancelar:"Cancelar",guardar:"Guardar",novo_registo:"Nuevo movimiento",
+t_valor:"Escribe un importe mayor que cero.",t_data:"Elige la fecha.",t_guardado:"Guardado.",
+combinado_tit:"Lo acordado",combinado_nota:"Estos objetivos valen para todos los meses. Deja en blanco lo que no quieras controlar.",t_plano:"Plan guardado.",
+rf_mes:"Comidas fuera al mes",ph_sem_meta:"sin objetivo",limite_cat:"Límite por categoría ({m} al mes)",ph_sem_limite:"sin límite",guardar_plano:"Guardar el plan",
+familia_tit:"La familia",nome:"Nombre",tirar_nome:"Quitar a {nome}",tem_registos_tit:"Tiene movimientos: se queda en el historial",tirar:"Quitar",
+t_tem_registos:"{nome} tiene movimientos. Cambia solo el nombre para no perder el historial.",juntar_pessoa:"Añadir a una persona",
+moeda_nota:"Cambiar de moneda no convierte los importes ya anotados.",guardar_familia:"Guardar la familia",
+copia_tit:"Copia de seguridad",copia_nota:"Como los números solo están en este dispositivo, guarda una copia de vez en cuando (por ejemplo, al final de cada mes). También sirve para pasarlo todo a un teléfono nuevo.",
+guardar_copia:"Guardar copia",repor_copia:"Restaurar una copia",folha_csv:"Hoja para Excel (CSV)",
+repor_aviso:"Copia ({quando}): {n} movimientos. Sustituye TODO lo que hay en este dispositivo.",repor:"Restaurar",t_reposta:"Copia restaurada.",
+memoria_tit:"La memoria de la app",memoria_nota:"{app} recuerda todo lo que anotas, mes a mes, y aprende lo que sueles comprar y los gastos que se repiten (alquiler, luz, colegio…), para añadirlo todo con un toque. Se queda solo en este dispositivo y en tu copia de seguridad.",
+esquecer:"Olvidar las sugerencias",t_esquecidas:"Sugerencias olvidadas. Los movimientos se mantienen.",
+apagar_tudo_tit:"Borrar todo en este dispositivo",apagar_tudo:"Borrar todo…",apagar_tudo_aviso:"Borra la familia, el plan y todos los movimientos de este dispositivo. No se puede deshacer sin una copia.",sim_apagar_tudo:"Sí, borrar todo",
+t_copia:"Copia guardada en descargas.",t_folha:"Hoja guardada en descargas.",fich_copia:"mes369-copia",fich_folha:"mes369",
+csv_data:"fecha",csv_tipo:"tipo",csv_quem:"quién",csv_dinheiro:"dinero de",csv_categoria:"categoría",csv_valor:"importe {m}",csv_nota:"nota",csv_gasto:"gasto",csv_entrada:"ingreso",
+pessoa_n:"Persona {n}",t_grande:"Archivo demasiado grande.",data_desconhecida:"fecha desconocida",t_nao_copia:"Este archivo no es una copia de {app}.",
+como_entradas:"ingresos del mes menos lo ya gastado",como_limites:"suma de los límites del Plan menos lo ya gastado",
+ainda_ha_nota:"«Disponible» = {como} ({mes}).",lista_passa:"La lista supera lo disponible: elige qué puede esperar.",
+quanto_podemos:"Cuánto queda por gastar",ainda_ha:"Disponible",lista:"Lista",sobra_depois:"Sobra después",falta:"Falta",
+lista_sem_pg:"Lista de la compra: {v}. Para saber cuánto puedes gastar todavía, anota los ingresos del mes (sueldos) o pon límites en el Plan.",
+t_oque_comprar:"Escribe lo que hay que comprar.",t_preco:"Precio no válido.",t_na_lista:"Añadido a la lista.",t_nome_na_lista:"En la lista: {nome}.",
+juntar_lista:"Añadir a la lista",o_que_e:"Qué",ph_compra:"Ej.: leche, detergente, zapatillas",preco_aprox:"Precio aprox. ({m})",quantos:"Cantidad",mais_juntar:"+ Añadir",
+costumam_comprar:"Lo que sueles comprar",costumam_nota:"Un toque lo añade a la lista, con el último precio.",por_comprar:"Por comprar ({n})",lista_vazia:"La lista está vacía.",
+marcar_comprado:"Marcar como comprado: {nome}",comprado:"Comprado",t_comprado:"Comprado ✔ · toca «{b}» para que cuente en el mes.",posto_por:"añadido por {nome}",
+tirar_da_lista:"Quitar {nome} de la lista",comprados:"Comprados ({n})",comprados_nota:"Para que el gasto cuente en el mes, toca «{b}» y confirma el importe real.",
+registado_mes:"anotado en el mes",ainda_nao_registado:"todavía sin anotar",apagar_nome:"Borrar {nome}",
+hoje:"{p} hoy",amanha:"{p} mañana",atrasado:"{n} d de retraso",
+tarefas_tit:"Tareas de casa ({n})",tarefas_nota:"Cosas que hacer, hoy o dentro de unas semanas: montar la estantería, llevar el coche a la revisión, pedir cita con el dentista…",
+t_tarefa:"Escribe la tarea.",t_tarefa_ok:"Tarea guardada.",ph_tarefa:"¿Qué hay que hacer?",tarefa:"Tarea",quem:"Quién",para_quando:"Para cuándo (opcional)",
+ph_tarefa_nota:"Nota (opcional): medidas, qué comprar, enlace…",nota:"Nota",juntar_tarefa:"+ Añadir tarea",nada_fazer:"Nada pendiente. 🎉",
+marcar_feita:"Marcar «{titulo}» como hecha",feito:"Hecho",t_feito:"Hecho ✓",apagar_tarefa:"Borrar tarea",feita_em:"hecha el {d}",repor_por_fazer:"Marcar como pendiente",feitas_tit:"Hechas (últimas 10)",
+encomendas_tit:"📦 Pedidos en camino ({n})",encomendas_nota:"Lo que has pedido y cuándo llega.",t_encomenda:"Escribe lo que has pedido.",t_encomenda_ok:"Pedido guardado.",
+ph_oque:"Qué (ej.: estantería)",oque:"Qué",ph_loja:"Tienda (opcional)",loja:"Tienda",chega:"Llegada prevista",valor_opc:"Importe {m} (opcional)",
+ph_seguimento:"Enlace de seguimiento (opcional, https://…)",seguimento:"Enlace de seguimiento",juntar_encomenda:"+ Añadir pedido",nenhuma_encomenda:"Ningún pedido en camino.",
+seguir:"seguir envío",chegou_btn:"Recibido ✔",apagar_encomenda:"Borrar pedido",chegou_em:"llegó el {d}",nao_nas_contas:"todavía no está en las cuentas",chegaram_tit:"Recibidos (últimos 8)",
+svg_aria:"Gastos de los últimos 6 meses",max:"máx. {v}",por_mes:"al mes",mes:"Mes",nome_gastou:"Gastos de {nome}",ultimos6:"Últimos 6 meses",
+privacidade_partilha:"🔒 Vuestros números se quedan solo en este dispositivo. Si creáis una familia en Plan, viajan cifrados a los teléfonos de la familia: nadie más puede leerlos, ni siquiera nosotros.",privacidade_familia:"🔒 Compartido con la familia y cifrado en este dispositivo antes de salir. El servidor solo guarda cajas cerradas: nadie puede abrirlas, ni siquiera nosotros.",fam_tit:"Compartir con la familia",fam_breve:"Compartir con la familia llega pronto: cada uno en su teléfono, todos viendo el mismo mes, todo cifrado. De momento, los números se quedan solo en este dispositivo.",fam_nota:"Cada teléfono de la familia ve y cambia el mismo mes. Todo se cifra en este dispositivo antes de salir: el servidor guarda cajas cerradas que nadie puede abrir, ni siquiera nosotros.",fam_criar:"Crear la familia",fam_juntar_codigo:"Unirme con un código",fam_codigo_campo:"Enlace de invitación o código de recuperación",fam_juntar:"Unirme",fam_sinc:"Sincronizado {quando}.",fam_a_sinc:"Sincronizando…",fam_sem_net:"Sin internet: los cambios quedan guardados y se envían después.",fam_erro_srv:"El servidor no respondió. Lo intentamos otra vez en un momento.",fam_mudou:"Esta familia ya no existe en el servidor (alguien renovó la clave). Pide la invitación nueva y sal de esta.",fam_mostrar_link:"Mostrar el enlace de invitación",fam_link_nota:"Envía este enlace solo a quien sea de la familia: quien lo tenga ve y cambia vuestros números.",fam_copiar:"Copiar",fam_mostrar_codigo:"Mostrar el código de recuperación",fam_codigo_nota:"Imprímelo o apúntalo en un papel y guárdalo en casa. Si perdéis todos los teléfonos, es la única forma de recuperar los números: nosotros no podemos abrirlos.",fam_sair:"Salir de la familia",fam_sair_aviso:"Este teléfono deja de enviar y recibir. Los números que ya están aquí se quedan. Para dejar de compartir con quien se va, alguien que se queda renueva la clave.",fam_sim_sair:"Sí, salir",fam_renovar:"Renovar la clave",fam_renovar_aviso:"Para cuando alguien sale de la familia o pierde el teléfono: crea una clave nueva, vuelve a enviarlo todo cifrado y borra la familia antigua del servidor. Después, envía el enlace nuevo solo a quien se queda.",fam_sim_renovar:"Sí, renovar",conv_tit:"Invitación a la familia",conv_txt:"Has abierto una invitación para compartir {app} con la familia. ¿Quieres unirte? Verás y cambiarás los mismos números que los demás.",conv_sim:"Unirme a la familia",conv_nao:"Ahora no",conv_outra:"Este teléfono ya está en otra familia. Sal de ella en Plan antes de usar esta invitación.",t_copiado:"Copiado.",t_criada:"Familia creada. Envía la invitación.",t_juntou:"Ya estás en la familia. Toca tu nombre, arriba.",t_saiu:"Has salido de la familia. Los números se quedan en este dispositivo.",t_renovada:"Clave nueva. Envía el enlace nuevo solo a quien se queda.",t_codigo_mau:"El código está incompleto o tiene un carácter equivocado. Revísalo carácter por carácter.",t_codigo_errado:"Código equivocado, o la familia aún no ha llegado al servidor.",t_sem_net:"Sin internet. Inténtalo de nuevo cuando haya conexión.",t_fam_limite:"Se han creado demasiadas familias desde esta conexión. Inténtalo dentro de una hora.",t_fam_breve:"Compartir con la familia llega pronto.",fam_link:"Enlace de invitación",fam_codigo_rec:"Código de recuperación"
+}};
+</script>
 
 <script>
 /* ---------- base ---------- */
-const CATS={gasto:[["casa","Casa e contas"],["mercado","Supermercado"],["comer","Comer fora"],["transporte","Transportes e carro"],["saude","Saúde"],["educacao","Escola e estudos"],["filhos","Filhos"],["animais","Animais"],["roupa","Roupa e beleza"],["lazer","Lazer e passeios"],["presentes","Presentes"],["viagens","Viagens"],["outros","Outros"]],
-  entrada:[["salario","Salário"],["extra","Extra"],["apoios","Apoios e abonos"],["outras","Outras entradas"]]};
-const MOEDAS=[["EUR","Euro (€)"],["CHF","Franco suíço (CHF)"],["BRL","Real (R$)"],["USD","Dólar dos EUA ($)"],["GBP","Libra (£)"],["CAD","Dólar canadiano"],["AUD","Dólar australiano"],["AOA","Kwanza (Angola)"],["MZN","Metical (Moçambique)"],["CVE","Escudo (Cabo Verde)"],["MXN","Peso mexicano"],["JPY","Iene (¥)"]];
-const REGIAO_MOEDA={CH:"CHF",LI:"CHF",BR:"BRL",US:"USD",GB:"GBP",CA:"CAD",AU:"AUD",AO:"AOA",MZ:"MZN",CV:"CVE",MX:"MXN",JP:"JPY"};
+/* chaves internas (os nomes visíveis estão em TXT: cat_<chave> e moeda_<código>) */
+const CATS={gasto:["casa","mercado","comer","transporte","saude","educacao","filhos","animais","roupa","lazer","presentes","viagens","outros"],
+  entrada:["salario","extra","apoios","outras"]};
+/* moedas: as mais usadas primeiro; os nomes vêm do próprio browser na língua escolhida (Intl.DisplayNames) */
+const MOEDAS_TOPO=["EUR","CHF","BRL","USD","GBP"];
+const MOEDAS=MOEDAS_TOPO.concat(["AED","AOA","ARS","AUD","BOB","CAD","CLP","CNY","COP","CVE","CZK","DKK","DOP","EGP","GHS","HKD","HUF","ILS","INR","JPY","KES","MAD","MXN","MZN","NGN","NOK","NZD","PEN","PLN","PYG","RON","SEK","SGD","TND","TRY","UAH","UYU","XAF","XOF","ZAR"]);
+function moedaNome(k){try{const n=new Intl.DisplayNames([UI],{type:"currency"}).of(k);if(n&&n!==k)return n+" ("+k+")"}catch(e){}const d=tx("moeda_"+k);return d&&d!=="moeda_"+k?d:k}
+function opcoesMoeda(sel){const resto=MOEDAS.slice(MOEDAS_TOPO.length).sort((a,b)=>moedaNome(a).localeCompare(moedaNome(b),UI));
+  return MOEDAS_TOPO.concat(resto).map(k=>{const o=el("option",{value:k},moedaNome(k));if(k===sel)o.selected=true;return o})}
+const REGIAO_MOEDA={CH:"CHF",LI:"CHF",BR:"BRL",US:"USD",GB:"GBP",CA:"CAD",AU:"AUD",AO:"AOA",MZ:"MZN",CV:"CVE",MX:"MXN",JP:"JPY",AR:"ARS",BO:"BOB",CL:"CLP",CO:"COP",DO:"DOP",PE:"PEN",PY:"PYG",UY:"UYU",MA:"MAD",TN:"TND",EG:"EGP",SN:"XOF",CI:"XOF",ML:"XOF",BF:"XOF",TG:"XOF",BJ:"XOF",NE:"XOF",GW:"XOF",CM:"XAF",GA:"XAF",CG:"XAF",TD:"XAF",CF:"XAF",GQ:"XAF",NG:"NGN",GH:"GHS",KE:"KES",ZA:"ZAR",SE:"SEK",NO:"NOK",DK:"DKK",PL:"PLN",CZ:"CZK",HU:"HUF",RO:"RON",TR:"TRY",UA:"UAH",IN:"INR",CN:"CNY",HK:"HKD",SG:"SGD",AE:"AED",IL:"ILS",NZ:"NZD"};
 const MAX_MEMBROS=6;
-const K={cfg:"nm2_cfg",dados:"nm2_dados",eu:"nm2_eu"};
-const UI="pt-PT"; /* língua dos textos e das datas; os números seguem o país do aparelho */
+const K={cfg:"nm2_cfg",dados:"nm2_dados",eu:"nm2_eu",lingua:"nm2_lingua"};
+/* língua dos textos e das datas (escolhida no aparelho ou pelo navegador); os números e a moeda seguem o país do aparelho (LOC) */
+const LOC_LINGUA={pt:"pt-PT",ptbr:"pt-BR",en:"en-GB",fr:"fr-FR",de:"de-DE",it:"it-IT",es:"es-ES"};
+function linguaDoNavegador(){const n=String(navigator.language||"").toLowerCase(),b=n.slice(0,2);
+  if(b==="pt")return n==="pt"||n.startsWith("pt-pt")?"pt":"ptbr";
+  return ["de","fr","it","es"].includes(b)?b:"en"}
+let LG=(()=>{try{const v=localStorage.getItem(K.lingua);if(v&&Object.keys(TXT).includes(v))return v}catch(e){}return linguaDoNavegador()})();
+let UI=LOC_LINGUA[LG];
+function tx(k){const s=(TXT[LG]||{})[k];return s!=null?s:TXT.pt[k]!=null?TXT.pt[k]:k}
+/* t("chave",{n:3}) → texto com {n} trocado; tn() faz o mesmo mas aceita elementos (devolve uma lista para el()) */
+function t(k,v){const s=tx(k);return v?s.replace(/\{(\w+)\}/g,(m,n)=>n in v?String(v[n]):m):s}
+function tn(k,v){return tx(k).split(/(\{\w+\})/).filter(Boolean).map(p=>{const m=/^\{(\w+)\}$/.exec(p);return m&&m[1] in v?v[m[1]]:p})}
 const LOC=(()=>{try{return Intl.NumberFormat(navigator.language).resolvedOptions().locale}catch(e){return "pt-PT"}})();
 function lerJ(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
 function gravaJ(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 function novoId(){try{return crypto.randomUUID()}catch(e){return Date.now().toString(36)+Math.random().toString(36).slice(2)}}
-function vazio(){return {movs:[],compras:[],tarefas:[],encomendas:[]}}
+function vazio(){return {movs:[],compras:[],tarefas:[],encomendas:[],mem:{compras:{},notas:{}}}}
 const S={cfg:lerJ(K.cfg),d:Object.assign(vazio(),lerJ(K.dados)||{}),vista:"mes",mes:hojeMes(),eu:null,form:null,apagar:null,setup:null,repor:null,apagarTudo:false};
 S.eu=(()=>{try{return localStorage.getItem(K.eu)}catch(e){return null}})();
-function guarda(){if(!gravaJ(K.dados,S.d))aviso("Este navegador não está a deixar guardar (modo privado?). O que registar pode perder-se ao fechar.")}
-function guardaCfg(){gravaJ(K.cfg,S.cfg)}
+S.d.mem=Object.assign({compras:{},notas:{}},S.d.mem||{});
+/* memória: a app lembra-se do que a família costuma comprar e registar (chaves com «k:» para nunca colidir com nomes especiais) */
+const chave=s=>"k:"+String(s||"").trim().toLowerCase().slice(0,80);
+function lembra(tipo,k,v){const m=S.d.mem[tipo],a=m[k]||{};m[k]=Object.assign(a,v,{ult:new Date().toISOString(),vezes:(a.vezes||0)+1});
+  const ks=Object.keys(m);if(ks.length>300){ks.sort((x,y)=>(m[x].ult||"").localeCompare(m[y].ult||""));for(const x of ks.slice(0,ks.length-300))delete m[x]}}
+function guarda(){if(!gravaJ(K.dados,S.d))aviso(t("aviso_sem_guardar"));famMarca()}
+function guardaCfg(){gravaJ(K.cfg,S.cfg);famMarca()}
 function hojeMes(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
 function hojeDia(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function moedaDoPais(){try{const r=new Intl.Locale(navigator.language).maximize().region;return REGIAO_MOEDA[r]||"EUR"}catch(e){return "EUR"}}
@@ -130,16 +591,25 @@ function din(v){const m=(S.cfg&&S.cfg.moeda)||"EUR";try{return new Intl.NumberFo
 function dataCurta(s){if(!s)return "";const [a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c).toLocaleDateString(UI,{day:"numeric",month:"short"})}
 function nomeMes(m){const [a,b]=m.split("-").map(Number);const t=new Date(a,b-1,1).toLocaleDateString(UI,{month:"long",year:"numeric"});return t.charAt(0).toUpperCase()+t.slice(1)}
 function mudaMes(m,d){let [a,b]=m.split("-").map(Number);b+=d;if(b<1){b=12;a--}if(b>12){b=1;a++}return a+"-"+String(b).padStart(2,"0")}
-function catNome(t,c){return ((CATS[t]||[]).find(x=>x[0]===c)||["",c])[1]}
+function catNome(tp,c){return (CATS[tp]||[]).includes(c)?t("cat_"+c):c}
 function el(tag,attrs,...kids){const e=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const k of kids.flat()){if(k==null||k===false)continue;e.append(k.nodeType?k:document.createTextNode(String(k)))}return e}
-function toast(t){const e=document.getElementById("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
-function aviso(t){const e=document.getElementById("estado");e.textContent=t||"";e.hidden=!t}
+function toast(msg){const e=document.getElementById("toast");e.textContent=msg;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2400)}
+function aviso(msg){const e=document.getElementById("estado");e.textContent=msg||"";e.hidden=!msg}
+/* textos fora do <main>: título, descrição, botões fixos */
+function aplicaLingua(){UI=LOC_LINGUA[LG];document.documentElement.lang=UI;document.title=t("app");
+  for(const [n,v] of [["description",t("meta_desc")],["apple-mobile-web-app-title",t("app")]]){const m=document.querySelector('meta[name="'+n+'"]');if(m)m.setAttribute("content",v)}
+  document.getElementById("titulo").textContent=t("app");document.getElementById("eu").setAttribute("aria-label",t("quem_usa"));
+  document.getElementById("mAnt").setAttribute("aria-label",t("mes_ant"));document.getElementById("mSeg").setAttribute("aria-label",t("mes_seg"));
+  document.getElementById("fab").textContent=t("fab")}
+function mudaLingua(l){if(!Object.keys(TXT).includes(l))return;LG=l;try{localStorage.setItem(K.lingua,l)}catch(e){}aplicaLingua();desenha()}
+function seletorLingua(){return el("label",{class:"lingua"},"🌐 "+t("lingua"),el("select",{id:"lingua",onchange:e=>mudaLingua(e.target.value)},
+  ...Object.keys(TXT).map(l=>{const o=el("option",{value:l,lang:LOC_LINGUA[l]},TXT[l].lingua_nome);if(l===LG)o.selected=true;return o})))}
 function numero(s){const v=parseFloat(String(s||"").replace(/['\s]/g,"").replace(",","."));return isFinite(v)?v:NaN}
 
 /* ---------- família ---------- */
 function membros(){return (S.cfg&&S.cfg.membros)||[]}
 function membro(id){return membros().find(m=>m.id===id)}
-function nomeDe(id){if(id==="comum")return "Comum";if(id==="todos")return "Todos";const m=membro(id);return m?m.nome:"(saiu da família)"}
+function nomeDe(id){if(id==="comum")return t("comum");if(id==="todos")return t("todos");const m=membro(id);return m?m.nome:t("saiu")}
 function corDe(id){if(id==="comum"||id==="todos")return "var(--comum)";const m=membro(id);return m?"var(--c"+m.cor+")":"var(--muted)"}
 function quemSou(){return membro(S.eu)?S.eu:(membros()[0]||{}).id}
 
@@ -149,36 +619,36 @@ function vistaSetup(){
   const st=S.setup,c=el("section",{class:"card"});
   const frm=el("form",{onsubmit:e=>{e.preventDefault();
     const nomes=st.nomes.map(n=>n.trim().slice(0,30)).filter(Boolean);
-    if(!nomes.length){toast("Escreva pelo menos um nome.");return}
+    if(!nomes.length){toast(t("t_um_nome"));return}
     S.cfg={v:1,membros:nomes.map((n,i)=>({id:novoId(),nome:n,cor:i%6})),moeda:st.moeda,refeicoesFora:0,orcamento:{}};
     guardaCfg();S.eu=S.cfg.membros[0].id;try{localStorage.setItem(K.eu,S.eu)}catch(e){}
-    S.setup=null;S.vista="mes";toast("Pronto. Bom mês!");desenha()}});
-  frm.append(el("div",{class:"chips",role:"group","aria-label":"Para quem"},...[["so","Só eu"],["familia","A dois ou em família"]].map(([k,t])=>el("button",{type:"button",class:"chip"+(st.modo===k?" on":""),"aria-pressed":String(st.modo===k),onclick:()=>{st.modo=k;if(k==="so")st.nomes=[st.nomes[0]||""];else if(st.nomes.length<2)st.nomes.push("");desenha()}},t))));
-  frm.append(el("b",{},st.modo==="so"?"Como se chama?":"Quem faz parte da família?"),el("p",{class:"nota"},st.modo==="so"?"Pode juntar a família mais tarde, no Plano.":"Um casal ou a casa toda, até "+MAX_MEMBROS+" pessoas."));
+    S.setup=null;S.vista="mes";toast(t("t_pronto"));desenha()}});
+  frm.append(el("div",{class:"chips",role:"group","aria-label":t("para_quem")},...[["so","so_eu"],["familia","familia_modo"]].map(([k,tk])=>el("button",{type:"button",class:"chip"+(st.modo===k?" on":""),"aria-pressed":String(st.modo===k),onclick:()=>{st.modo=k;if(k==="so")st.nomes=[st.nomes[0]||""];else if(st.nomes.length<2)st.nomes.push("");desenha()}},t(tk)))));
+  frm.append(el("b",{},st.modo==="so"?t("como_se_chama"):t("quem_familia")),el("p",{class:"nota"},st.modo==="so"?t("nota_so"):t("nota_familia",{n:MAX_MEMBROS})));
   st.nomes.forEach((n,i)=>frm.append(el("div",{class:"membro"},el("span",{class:"dot",style:"background:var(--c"+(i%6)+")"}),
-    el("input",{value:n,maxlength:"30",placeholder:i===0?"O seu nome":"Nome (opcional)","aria-label":"Nome "+(i+1),oninput:e=>{st.nomes[i]=e.target.value}}),
-    st.nomes.length>2?el("button",{type:"button","aria-label":"Tirar esta pessoa",onclick:()=>{st.nomes.splice(i,1);desenha()}},"✕"):null)));
-  if(st.modo==="familia"&&st.nomes.length<MAX_MEMBROS)frm.append(el("button",{type:"button",class:"btn sec",onclick:()=>{st.nomes.push("");desenha()}},"+ Mais uma pessoa"));
-  frm.append(el("label",{class:"f"},"Moeda",el("select",{onchange:e=>{st.moeda=e.target.value}},...MOEDAS.map(([k,t])=>{const o=el("option",{value:k},t);if(k===st.moeda)o.selected=true;return o}))));
-  frm.append(el("button",{type:"submit",class:"btn"},"Começar"));
-  c.append(el("h2",{},"Bem-vindo ao Mês 369"),el("p",{class:"nota"},"As contas da casa, sozinho ou em família: quem gastou o quê, a lista das compras, as tarefas e as encomendas."),frm);
-  return [c,privacidade()]}
-function privacidade(){return el("p",{class:"privado"},"🔒 Os vossos números ficam só neste aparelho. Ninguém os vê, nem nós. Em breve: partilhar com a família, cifrado, para todos verem o mesmo mês em cada telemóvel.")}
+    el("input",{value:n,maxlength:"30",placeholder:i===0?t("ph_seu_nome"):t("ph_nome_opc"),"aria-label":t("nome_n",{n:i+1}),oninput:e=>{st.nomes[i]=e.target.value}}),
+    st.nomes.length>2?el("button",{type:"button","aria-label":t("tirar_pessoa"),onclick:()=>{st.nomes.splice(i,1);desenha()}},"✕"):null)));
+  if(st.modo==="familia"&&st.nomes.length<MAX_MEMBROS)frm.append(el("button",{type:"button",class:"btn sec",onclick:()=>{st.nomes.push("");desenha()}},t("mais_pessoa")));
+  frm.append(el("label",{class:"f"},t("moeda"),el("select",{id:"sMoeda",onchange:e=>{st.moeda=e.target.value}},...opcoesMoeda(st.moeda))));
+  frm.append(el("button",{type:"submit",class:"btn"},t("comecar")));
+  c.append(el("h2",{},t("bem_vindo",{app:t("app")})),el("p",{class:"nota"},t("intro")),frm);
+  return [seletorLingua(),c,privacidade()]}
+function privacidade(){return el("p",{class:"privado"},t(famLigada()?"privacidade_familia":FAM.servidor===true?"privacidade_partilha":"privacidade"))}
 
 /* ---------- cabeçalho ---------- */
 function desenhaTopo(){
   const eu=document.getElementById("eu"),ms=membros();
   eu.replaceChildren(...(ms.length>1?ms.map(m=>el("button",{type:"button",class:"pill cor"+(quemSou()===m.id?" on":""),style:"--cor:var(--c"+m.cor+")","aria-pressed":String(quemSou()===m.id),onclick:()=>{S.eu=m.id;try{localStorage.setItem(K.eu,m.id)}catch(e){}desenha()}},m.nome)):[]));
-  const tabs=S.cfg?[["mes","O mês"],["casa","Casa"],["compras","Compras"],["plano","Plano"],["historico","Mês a mês"]]:[];
-  document.getElementById("tabs").replaceChildren(...tabs.map(([k,t])=>el("button",{type:"button",role:"tab",class:"pill"+(S.vista===k?" on":""),"aria-selected":String(S.vista===k),onclick:()=>{S.vista=k;S.form=null;S.apagarTudo=false;S.repor=null;desenha()}},t)));
+  const tabs=S.cfg?["mes","casa","compras","plano","historico"]:[];
+  document.getElementById("tabs").replaceChildren(...tabs.map(k=>el("button",{type:"button",role:"tab",class:"pill"+(S.vista===k?" on":""),"aria-selected":String(S.vista===k),onclick:()=>{S.vista=k;S.form=null;S.apagarTudo=false;S.repor=null;desenha()}},t("tab_"+k))));
   document.getElementById("mNome").textContent=nomeMes(S.mes)}
 
 /* ---------- contas do mês ---------- */
 function doMes(m){return S.d.movs.filter(x=>x.mes===m)}
 function resumo(m){
-  const r={ent:0,gas:0,por:{},cat:{},comer:0};
-  for(const mb of membros())r.por[mb.id]={gas:0,ent:0,de:{}};
-  for(const x of doMes(m)){const v=+x.valor||0,p=r.por[x.quem]||(r.por[x.quem]={gas:0,ent:0,de:{}});
+  const r={ent:0,gas:0,por:Object.create(null),cat:Object.create(null),comer:0};
+  for(const mb of membros())r.por[mb.id]={gas:0,ent:0,de:Object.create(null)};
+  for(const x of doMes(m)){const v=+x.valor||0,p=r.por[x.quem]||(r.por[x.quem]={gas:0,ent:0,de:Object.create(null)});
     if(x.tipo==="entrada"){r.ent+=v;p.ent+=v}
     else{r.gas+=v;p.gas+=v;r.cat[x.cat]=(r.cat[x.cat]||0)+v;p.de[x.dinheiro]=(p.de[x.dinheiro]||0)+v;if(x.cat==="comer")r.comer++}}
   return r}
@@ -186,236 +656,265 @@ function vistaMes(){
   const r=resumo(S.mes),L=doMes(S.mes).slice().sort((a,b)=>(b.data||"").localeCompare(a.data||"")||(b.criado||"").localeCompare(a.criado||""));
   const sob=r.ent-r.gas,frag=[];
   frag.push(el("section",{class:"card"},el("div",{class:"trio"},
-    el("div",{},el("small",{},"Entradas"),el("b",{class:"num"},din(r.ent))),
-    el("div",{},el("small",{},"Gastos"),el("b",{class:"num"},din(r.gas))),
-    el("div",{},el("small",{},sob>=0?"Sobrou":"Faltou"),el("b",{class:"num",style:"color:"+(sob>=0?"var(--accent)":"var(--danger)")},din(Math.abs(sob)))))));
+    el("div",{},el("small",{},t("entradas")),el("b",{class:"num"},din(r.ent))),
+    el("div",{},el("small",{},t("gastos")),el("b",{class:"num"},din(r.gas))),
+    el("div",{},el("small",{},sob>=0?t("sobrou"):t("faltou")),el("b",{class:"num",style:"color:"+(sob>=0?"var(--accent)":"var(--danger)")},din(Math.abs(sob)))))));
   if(membros().length>1){
-    const pes=el("section",{class:"card"},el("h2",{},"Quem gastou o quê"));
+    const pes=el("section",{class:"card"},el("h2",{},t("quem_gastou_oque")));
     for(const [id,q] of Object.entries(r.por)){
-      const partes=Object.entries(q.de).map(([k,v])=>din(v)+(k==="comum"?" do dinheiro comum":k===id?" do próprio dinheiro":" do dinheiro de "+nomeDe(k)));
+      const partes=Object.entries(q.de).map(([k,v])=>t(k==="comum"?"do_comum":k===id?"do_proprio":"do_de",{v:din(v),nome:nomeDe(k)}));
       pes.append(el("div",{class:"pessoa"},el("span",{class:"dot",style:"background:"+corDe(id)}),el("div",{},
-        el("p",{},el("b",{},nomeDe(id))," gastou ",el("b",{class:"num"},din(q.gas)),q.ent?[" e recebeu ",el("b",{class:"num"},din(q.ent))]:""),
-        el("p",{class:"sub"},q.gas?partes.join(" · "):"Ainda sem gastos este mês."))))}
+        el("p",{},...tn(q.ent?"pessoa_gastou_recebeu":"pessoa_gastou",{nome:el("b",{},nomeDe(id)),gas:el("b",{class:"num"},din(q.gas)),ent:el("b",{class:"num"},din(q.ent))})),
+        el("p",{class:"sub"},q.gas?partes.join(" · "):t("sem_gastos_este")))))}
     frag.push(pes)}
+  if(S.mes===hojeMes()){const fx=fixos();if(fx.length){const lf=el("div",{class:"lista"});
+    for(const x of fx)lf.append(el("div",{class:"mov"},el("span",{class:"dot",style:"background:"+corDe(x.quem)}),
+      el("div",{class:"t"},el("p",{},x.nota),el("p",{class:"sub"},catNome(x.tipo,x.cat)+" · "+t("no_mes_passado",{v:din(+x.valor||0)}))),
+      el("button",{type:"button",class:"ok",onclick:()=>abreForm({tipo:x.tipo,valor:String(x.valor),cat:x.cat,nota:x.nota,quem:membro(x.quem)?x.quem:quemSou(),dinheiro:x.tipo==="gasto"&&(x.dinheiro==="comum"||membro(x.dinheiro))?x.dinheiro:quemSou()})},t("registar_min"))));
+    frag.push(el("section",{class:"card"},el("h2",{},t("repetem_tit")),el("p",{class:"nota"},t("repetem_nota")),lf))}}
   const rf=+S.cfg.refeicoesFora||0;
-  if(rf){const bol=el("div",{class:"bolinhas","aria-label":r.comer+" de "+rf+" refeições fora"});for(let i=0;i<Math.max(rf,r.comer);i++)bol.append(el("span",{class:i<r.comer?(i<rf?"f":"x"):""}));
-    frag.push(el("section",{class:"card"},el("div",{class:"meta"},el("div",{},el("b",{},"Refeições fora"),el("p",{class:"nota"},r.comer+" de "+rf+" combinadas"+(r.comer>rf?" · passou do combinado":""))),bol)))}
+  if(rf){const bol=el("div",{class:"bolinhas","aria-label":t("refeicoes_aria",{n:r.comer,m:rf})});for(let i=0;i<Math.max(rf,r.comer);i++)bol.append(el("span",{class:i<r.comer?(i<rf?"f":"x"):""}));
+    frag.push(el("section",{class:"card"},el("div",{class:"meta"},el("div",{},el("b",{},t("refeicoes_fora")),el("p",{class:"nota"},t("combinadas",{n:r.comer,m:rf})+(r.comer>rf?" · "+t("passou_combinado"):""))),bol)))}
   const cats=Object.entries(r.cat).sort((a,b)=>b[1]-a[1]);
-  const cc=el("section",{class:"card"},el("h2",{},"Para onde foi o dinheiro"));
-  if(!cats.length)cc.append(el("p",{class:"vazio"},"Ainda sem gastos neste mês."));
+  const cc=el("section",{class:"card"},el("h2",{},t("para_onde")));
+  if(!cats.length)cc.append(el("p",{class:"vazio"},t("sem_gastos_neste")));
   for(const [c,v] of cats){const lim=+((S.cfg.orcamento||{})[c]||0),pct=lim?Math.min(100,v/lim*100):Math.min(100,v/(r.gas||1)*100);
-    cc.append(el("div",{class:"cat"},el("div",{class:"l"},el("span",{},catNome("gasto",c)),el("span",{class:"num"},din(v)+(lim?" de "+din(lim):""))),el("div",{class:"bar"},el("i",{class:lim&&v>lim?"over":"",style:"width:"+pct.toFixed(1)+"%"}))))}
+    cc.append(el("div",{class:"cat"},el("div",{class:"l"},el("span",{},catNome("gasto",c)),el("span",{class:"num"},lim?t("v_de_lim",{v:din(v),lim:din(lim)}):din(v))),el("div",{class:"bar"},el("i",{class:lim&&v>lim?"over":"",style:"width:"+pct.toFixed(1)+"%"}))))}
   frag.push(cc);
-  const li=el("section",{class:"card"},el("h2",{},"Registos do mês ("+L.length+")"));
-  if(!L.length)li.append(el("p",{class:"vazio"},"Nada registado neste mês. Toque em «+ Registar» para pôr o primeiro gasto ou entrada."));
+  const li=el("section",{class:"card"},el("h2",{},t("registos_mes",{n:L.length})));
+  if(!L.length)li.append(el("p",{class:"vazio"},t("nada_registado",{b:t("fab")})));
   const lista=el("div",{class:"lista"});
   for(const x of L){const ent=x.tipo==="entrada";
-    const acoes=S.apagar===x.id?el("div",{class:"conf"},el("button",{type:"button",class:"sim",onclick:()=>{S.d.movs=S.d.movs.filter(y=>y.id!==x.id);guarda();S.apagar=null;toast("Apagado.");desenha()}},"Apagar"),el("button",{type:"button",onclick:()=>{S.apagar=null;desenha()}},"Não")):
-      el("button",{type:"button","aria-label":"Apagar registo",onclick:()=>{S.apagar=x.id;desenha()}},"✕");
+    const acoes=S.apagar===x.id?el("div",{class:"conf"},el("button",{type:"button",class:"sim",onclick:()=>{S.d.movs=S.d.movs.filter(y=>y.id!==x.id);guarda();S.apagar=null;toast(t("t_apagado"));desenha()}},t("apagar")),el("button",{type:"button",onclick:()=>{S.apagar=null;desenha()}},t("nao"))):
+      el("button",{type:"button","aria-label":t("apagar_registo"),onclick:()=>{S.apagar=x.id;desenha()}},"✕");
     lista.append(el("div",{class:"mov"},el("span",{class:"dot",style:"background:"+corDe(x.quem)}),
-      el("div",{class:"t"},el("p",{},catNome(x.tipo,x.cat)+(x.nota?" · "+x.nota:"")),el("p",{class:"sub"},dataCurta(x.data)+(membros().length>1?" · "+nomeDe(x.quem)+(ent?"":" · dinheiro "+(x.dinheiro==="comum"?"comum":"de "+nomeDe(x.dinheiro))):""))),
+      el("div",{class:"t"},el("p",{},catNome(x.tipo,x.cat)+(x.nota?" · "+x.nota:"")),el("p",{class:"sub"},dataCurta(x.data)+(membros().length>1?" · "+nomeDe(x.quem)+(ent?"":" · "+(x.dinheiro==="comum"?t("dinheiro_comum"):t("dinheiro_de",{nome:nomeDe(x.dinheiro)}))):""))),
       el("span",{class:"v num"+(ent?" ent":"")},(ent?"+ ":"")+din(+x.valor||0)),acoes))}
   li.append(lista);frag.push(li);
   return frag}
 
+function fixos(){const agora=new Set(doMes(S.mes).map(x=>x.tipo+"|"+x.cat+"|"+chave(x.nota))),cont={};
+  for(const m of [mudaMes(S.mes,-1),mudaMes(S.mes,-2),mudaMes(S.mes,-3)]){const vistos=new Set();
+    for(const x of doMes(m)){if(!x.nota)continue;const k=x.tipo+"|"+x.cat+"|"+chave(x.nota);if(vistos.has(k))continue;vistos.add(k);
+      const o=cont[k]||(cont[k]={n:0,x:null});o.n++;if(!o.x||x.mes>o.x.mes)o.x=x}}
+  return Object.entries(cont).filter(([k,o])=>o.n>=2&&!agora.has(k)).map(([k,o])=>o.x).sort((a,b)=>(b.valor||0)-(a.valor||0)).slice(0,8)}
 /* ---------- registar gasto ou entrada ---------- */
 function abreForm(extra){const eu=quemSou();S.form=Object.assign({tipo:"gasto",valor:"",quem:eu,dinheiro:membros().length>1?"comum":eu,cat:"mercado",data:hojeDia(),nota:""},extra||{});S.vista="form";desenha();setTimeout(()=>document.getElementById("fValor")?.focus(),50)}
 function vistaForm(){
   const f=S.form,c=el("section",{class:"card"}),ms=membros(),varios=ms.length>1;
   const frm=el("form",{onsubmit:e=>{e.preventDefault();guardaMov()}});
-  frm.append(el("div",{class:"chips",role:"group","aria-label":"Tipo"},...[["gasto","Gasto"],["entrada","Entrada"]].map(([k,t])=>el("button",{type:"button",class:"chip"+(f.tipo===k?" on":""),"aria-pressed":String(f.tipo===k),onclick:()=>{f.tipo=k;f.cat=CATS[k][0][0];desenha()}},t))));
-  frm.append(el("label",{class:"f",for:"fValor"},"Valor ("+S.cfg.moeda+")",el("input",{id:"fValor",class:"grande num",inputmode:"decimal",placeholder:"0",value:f.valor,oninput:e=>f.valor=e.target.value})));
+  frm.append(el("div",{class:"chips",role:"group","aria-label":t("tipo")},...["gasto","entrada"].map(k=>el("button",{type:"button",class:"chip"+(f.tipo===k?" on":""),"aria-pressed":String(f.tipo===k),onclick:()=>{f.tipo=k;f.cat=CATS[k][0];desenha()}},t(k)))));
+  frm.append(el("label",{class:"f",for:"fValor"},t("valor_m",{m:S.cfg.moeda}),el("input",{id:"fValor",class:"grande num",inputmode:"decimal",placeholder:"0",value:f.valor,oninput:e=>f.valor=e.target.value})));
   if(varios){
-    frm.append(el("div",{class:"f"},el("b",{},f.tipo==="gasto"?"Quem gastou":"Quem recebeu"),el("div",{class:"chips"},...ms.map(m=>el("button",{type:"button",class:"pill cor"+(f.quem===m.id?" on":""),style:"--cor:var(--c"+m.cor+")",onclick:()=>{f.quem=m.id;desenha()}},m.nome)))));
-    if(f.tipo==="gasto")frm.append(el("div",{class:"f"},el("b",{},"Saiu do dinheiro de quem"),el("div",{class:"chips"},
-      el("button",{type:"button",class:"pill cor"+(f.dinheiro==="comum"?" on":""),style:"--cor:var(--comum)",onclick:()=>{f.dinheiro="comum";desenha()}},"Comum"),
+    frm.append(el("div",{class:"f"},el("b",{},f.tipo==="gasto"?t("quem_gastou"):t("quem_recebeu")),el("div",{class:"chips"},...ms.map(m=>el("button",{type:"button",class:"pill cor"+(f.quem===m.id?" on":""),style:"--cor:var(--c"+m.cor+")",onclick:()=>{f.quem=m.id;desenha()}},m.nome)))));
+    if(f.tipo==="gasto")frm.append(el("div",{class:"f"},el("b",{},t("saiu_de_quem")),el("div",{class:"chips"},
+      el("button",{type:"button",class:"pill cor"+(f.dinheiro==="comum"?" on":""),style:"--cor:var(--comum)",onclick:()=>{f.dinheiro="comum";desenha()}},t("comum")),
       ...ms.map(m=>el("button",{type:"button",class:"pill cor"+(f.dinheiro===m.id?" on":""),style:"--cor:var(--c"+m.cor+")",onclick:()=>{f.dinheiro=m.id;desenha()}},m.nome)))))}
-  frm.append(el("div",{class:"f"},el("b",{},"Categoria"),el("div",{class:"chips"},...CATS[f.tipo].map(([k,t])=>el("button",{type:"button",class:"chip"+(f.cat===k?" on":""),onclick:()=>{f.cat=k;desenha()}},t)))));
-  frm.append(el("div",{class:"row"},el("label",{class:"f",for:"fData"},"Data",el("input",{id:"fData",type:"date",value:f.data,oninput:e=>f.data=e.target.value})),
-    el("label",{class:"f",for:"fNota"},"Nota (opcional)",el("input",{id:"fNota",maxlength:"80",placeholder:"ex.: pizza com amigos",value:f.nota,oninput:e=>f.nota=e.target.value}))));
-  frm.append(el("div",{class:"row"},el("button",{type:"button",class:"btn sec",onclick:()=>{S.form=null;S.vista=f.volta||"mes";desenha()}},"Cancelar"),el("button",{type:"submit",class:"btn"},"Guardar")));
-  c.append(el("h2",{},"Novo registo"),frm);return [c]}
+  frm.append(el("div",{class:"f"},el("b",{},t("categoria")),el("div",{class:"chips"},...CATS[f.tipo].map(k=>el("button",{type:"button",class:"chip"+(f.cat===k?" on":""),onclick:()=>{f.cat=k;desenha()}},catNome(f.tipo,k))))));
+  frm.append(el("div",{class:"row"},el("label",{class:"f",for:"fData"},t("data"),el("input",{id:"fData",type:"date",value:f.data,oninput:e=>f.data=e.target.value})),
+    el("label",{class:"f",for:"fNota"},t("nota_opc"),el("input",{id:"fNota",maxlength:"80",placeholder:t("ph_nota"),list:"sugNotas",autocomplete:"off",value:f.nota,oninput:e=>f.nota=e.target.value,
+      onchange:e=>{const m=S.d.mem.notas[chave(e.target.value)];if(m&&m.tipo===f.tipo){f.nota=e.target.value;f.cat=m.cat;if(!(numero(f.valor)>0))f.valor=String(m.valor);desenha()}}}))),
+    el("datalist",{id:"sugNotas"},...Object.values(S.d.mem.notas).filter(m=>m.tipo===f.tipo).sort((a,b)=>(b.vezes||0)-(a.vezes||0)).slice(0,40).map(m=>el("option",{value:m.nota}))));
+  frm.append(el("div",{class:"row"},el("button",{type:"button",class:"btn sec",onclick:()=>{S.form=null;S.vista=f.volta||"mes";desenha()}},t("cancelar")),el("button",{type:"submit",class:"btn"},t("guardar"))));
+  c.append(el("h2",{},t("novo_registo")),frm);return [c]}
 function guardaMov(){
   const f=S.form,v=numero(f.valor);
-  if(!(v>0)||v>1e9){toast("Escreva um valor maior que zero.");return}
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(f.data)){toast("Escolha a data.");return}
+  if(!(v>0)||v>1e9){toast(t("t_valor"));return}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(f.data)){toast(t("t_data"));return}
   const doc={id:novoId(),tipo:f.tipo,valor:Math.round(v*100)/100,quem:f.quem,dinheiro:f.tipo==="gasto"?f.dinheiro:f.quem,cat:f.cat,data:f.data,mes:f.data.slice(0,7),nota:String(f.nota||"").slice(0,80),criado:new Date().toISOString(),por:quemSou()};
   S.d.movs.push(doc);
+  if(doc.nota)lembra("notas",chave(doc.nota),{nota:doc.nota,cat:doc.cat,tipo:doc.tipo,valor:doc.valor});
   if(f.compraId){const x=S.d.compras.find(y=>y.id===f.compraId);if(x)x.registado=true}
   if(f.encId){const x=S.d.encomendas.find(y=>y.id===f.encId);if(x)x.registado=true}
-  guarda();S.mes=doc.mes;S.form=null;S.vista=f.volta||"mes";toast("Guardado.");desenha()}
+  guarda();S.mes=doc.mes;S.form=null;S.vista=f.volta||"mes";toast(t("t_guardado"));desenha()}
 
 /* ---------- plano, família e cópias ---------- */
 function vistaPlano(){
   const p=S.cfg,frag=[];
-  const c=el("section",{class:"card"},el("h2",{},"O vosso combinado"),el("p",{class:"nota"},"Estas metas valem para todos os meses. Deixe vazio o que não quiser controlar."));
+  const c=el("section",{class:"card"},el("h2",{},t("combinado_tit")),el("p",{class:"nota"},t("combinado_nota")));
   const frm=el("form",{onsubmit:e=>{e.preventDefault();const fd=new FormData(frm),n=k=>{const v=numero(fd.get(k));return v>0?Math.round(v*100)/100:0};
-    const orc={};for(const [k] of CATS.gasto){const v=n("o_"+k);if(v)orc[k]=v}
-    p.refeicoesFora=Math.round(n("rf"));p.orcamento=orc;guardaCfg();toast("Plano guardado.");S.vista="mes";desenha()}});
-  frm.append(el("label",{class:"f",for:"pRF"},"Refeições fora por mês",el("input",{id:"pRF",name:"rf",inputmode:"numeric",placeholder:"sem meta",value:p.refeicoesFora||""})));
-  frm.append(el("b",{},"Limite por categoria ("+p.moeda+" por mês)"));
-  const g=el("div",{class:"row"});for(const [k,t] of CATS.gasto)g.append(el("label",{class:"f",for:"o_"+k},t,el("input",{id:"o_"+k,name:"o_"+k,inputmode:"decimal",placeholder:"sem limite",value:(p.orcamento||{})[k]||""})));
-  frm.append(g,el("button",{type:"submit",class:"btn"},"Guardar o plano"));
-  c.append(frm);frag.push(c);
+    const orc={};for(const k of CATS.gasto){const v=n("o_"+k);if(v)orc[k]=v}
+    p.refeicoesFora=Math.round(n("rf"));p.orcamento=orc;guardaCfg();toast(t("t_plano"));S.vista="mes";desenha()}});
+  frm.append(el("label",{class:"f",for:"pRF"},t("rf_mes"),el("input",{id:"pRF",name:"rf",inputmode:"numeric",placeholder:t("ph_sem_meta"),value:p.refeicoesFora||""})));
+  frm.append(el("b",{},t("limite_cat",{m:p.moeda})));
+  const g=el("div",{class:"row"});for(const k of CATS.gasto)g.append(el("label",{class:"f",for:"o_"+k},catNome("gasto",k),el("input",{id:"o_"+k,name:"o_"+k,inputmode:"decimal",placeholder:t("ph_sem_limite"),value:(p.orcamento||{})[k]||""})));
+  frm.append(g,el("button",{type:"submit",class:"btn"},t("guardar_plano")));
+  c.append(frm);frag.push(el("section",{class:"card"},seletorLingua()),c);
   /* família */
-  const fam=el("section",{class:"card"},el("h2",{},"A família"));
+  const fam=el("section",{class:"card"},el("h2",{},t("familia_tit")));
   const ff=el("form",{onsubmit:e=>{e.preventDefault();const fd=new FormData(ff);
     for(const m of p.membros){const n=String(fd.get("m_"+m.id)||"").trim().slice(0,30);if(n)m.nome=n}
     const novo=String(fd.get("novo")||"").trim().slice(0,30);
     if(novo&&p.membros.length<MAX_MEMBROS){const usadas=p.membros.map(m=>m.cor);let cor=0;while(usadas.includes(cor)&&cor<5)cor++;p.membros.push({id:novoId(),nome:novo,cor})}
-    p.moeda=String(fd.get("moeda")||p.moeda);guardaCfg();toast("Guardado.");desenha()}});
+    p.moeda=String(fd.get("moeda")||p.moeda);guardaCfg();toast(t("t_guardado"));desenha()}});
   for(const m of p.membros){const usado=S.d.movs.some(x=>x.quem===m.id||x.dinheiro===m.id);
-    ff.append(el("div",{class:"membro"},el("span",{class:"dot",style:"background:var(--c"+m.cor+")"}),el("input",{name:"m_"+m.id,value:m.nome,maxlength:"30","aria-label":"Nome"}),
-      p.membros.length>1?el("button",{type:"button","aria-label":"Tirar "+m.nome,title:usado?"Tem registos: fica no histórico":"Tirar",onclick:()=>{if(usado){toast(m.nome+" tem registos. Mude só o nome, para o histórico não se perder.");return}p.membros=p.membros.filter(y=>y.id!==m.id);if(S.eu===m.id)S.eu=null;guardaCfg();desenha()}},"✕"):null))}
-  if(p.membros.length<MAX_MEMBROS)ff.append(el("label",{class:"f"},"Juntar uma pessoa",el("input",{name:"novo",maxlength:"30",placeholder:"Nome (opcional)"})));
-  ff.append(el("label",{class:"f"},"Moeda",el("select",{name:"moeda"},...MOEDAS.map(([k,t])=>{const o=el("option",{value:k},t);if(k===p.moeda)o.selected=true;return o}))),
-    el("p",{class:"nota"},"Mudar a moeda não converte os valores já registados."),
-    el("button",{type:"submit",class:"btn sec"},"Guardar a família"));
-  fam.append(ff);frag.push(fam);
+    ff.append(el("div",{class:"membro"},el("span",{class:"dot",style:"background:var(--c"+m.cor+")"}),el("input",{name:"m_"+m.id,value:m.nome,maxlength:"30","aria-label":t("nome")}),
+      p.membros.length>1?el("button",{type:"button","aria-label":t("tirar_nome",{nome:m.nome}),title:usado?t("tem_registos_tit"):t("tirar"),onclick:()=>{if(usado){toast(t("t_tem_registos",{nome:m.nome}));return}p.membros=p.membros.filter(y=>y.id!==m.id);if(S.eu===m.id)S.eu=null;guardaCfg();desenha()}},"✕"):null))}
+  if(p.membros.length<MAX_MEMBROS)ff.append(el("label",{class:"f"},t("juntar_pessoa"),el("input",{name:"novo",maxlength:"30",placeholder:t("ph_nome_opc")})));
+  ff.append(el("label",{class:"f"},t("moeda"),el("select",{name:"moeda"},...opcoesMoeda(p.moeda))),
+    el("p",{class:"nota"},t("moeda_nota")),
+    el("button",{type:"submit",class:"btn sec"},t("guardar_familia")));
+  fam.append(ff);frag.push(fam,famCartao());
   /* cópias */
-  const cop=el("section",{class:"card"},el("h2",{},"Cópia de segurança"),
-    el("p",{class:"nota"},"Como os números ficam só neste aparelho, guarde uma cópia de vez em quando (por exemplo, no fim de cada mês). Serve também para passar tudo para um telemóvel novo."),
-    el("div",{class:"row"},el("button",{type:"button",class:"btn sec",onclick:copia},"Guardar cópia"),el("button",{type:"button",class:"btn sec",onclick:()=>{const i=document.getElementById("reporIn");i.value="";i.click()}},"Repor uma cópia")),
-    el("button",{type:"button",class:"btn sec",onclick:csv},"Folha para o Excel (CSV)"));
-  if(S.repor)cop.append(el("div",{class:"aviso"},"A cópia de "+S.repor.quando+" tem "+S.repor.dados.movs.length+" registos e substitui TUDO o que está neste aparelho.",
-    el("div",{class:"row",style:"margin-top:8px"},el("button",{type:"button",class:"btn perigo",onclick:()=>{S.cfg=S.repor.cfg;S.d=S.repor.dados;guardaCfg();guarda();S.repor=null;S.eu=null;toast("Cópia reposta.");desenha()}},"Repor"),el("button",{type:"button",class:"btn sec",onclick:()=>{S.repor=null;desenha()}},"Cancelar"))));
+  const cop=el("section",{class:"card"},el("h2",{},t("copia_tit")),
+    el("p",{class:"nota"},t("copia_nota")),
+    el("div",{class:"row"},el("button",{type:"button",class:"btn sec",onclick:copia},t("guardar_copia")),el("button",{type:"button",class:"btn sec",onclick:()=>{const i=document.getElementById("reporIn");i.value="";i.click()}},t("repor_copia"))),
+    el("button",{type:"button",class:"btn sec",onclick:csv},t("folha_csv")));
+  if(S.repor)cop.append(el("div",{class:"aviso"},t("repor_aviso",{quando:S.repor.quando,n:S.repor.dados.movs.length}),
+    el("div",{class:"row",style:"margin-top:8px"},el("button",{type:"button",class:"btn perigo",onclick:()=>{S.cfg=S.repor.cfg;S.d=S.repor.dados;guardaCfg();guarda();S.repor=null;S.eu=null;toast(t("t_reposta"));desenha()}},t("repor")),el("button",{type:"button",class:"btn sec",onclick:()=>{S.repor=null;desenha()}},t("cancelar")))));
   frag.push(cop);
+  frag.push(el("section",{class:"card"},el("h2",{},t("memoria_tit")),
+    el("p",{class:"nota"},t("memoria_nota",{app:t("app")})),
+    el("button",{type:"button",class:"btn sec",onclick:()=>{S.d.mem={compras:{},notas:{}};guarda();toast(t("t_esquecidas"));desenha()}},t("esquecer"))));
   /* apagar */
-  const ap=el("section",{class:"card"},el("h2",{},"Apagar tudo neste aparelho"));
-  if(!S.apagarTudo)ap.append(el("button",{type:"button",class:"btn sec",onclick:()=>{S.apagarTudo=true;desenha()}},"Apagar tudo…"));
-  else ap.append(el("p",{class:"aviso"},"Apaga a família, o plano e todos os registos deste aparelho. Não dá para desfazer sem uma cópia."),
-    el("div",{class:"row"},el("button",{type:"button",class:"btn perigo",onclick:()=>{try{localStorage.removeItem(K.cfg);localStorage.removeItem(K.dados);localStorage.removeItem(K.eu)}catch(e){}S.cfg=null;S.d=vazio();S.eu=null;S.apagarTudo=false;S.vista="mes";toast("Apagado.");desenha()}},"Sim, apagar tudo"),el("button",{type:"button",class:"btn sec",onclick:()=>{S.apagarTudo=false;desenha()}},"Cancelar")));
+  const ap=el("section",{class:"card"},el("h2",{},t("apagar_tudo_tit")));
+  if(!S.apagarTudo)ap.append(el("button",{type:"button",class:"btn sec",onclick:()=>{S.apagarTudo=true;desenha()}},t("apagar_tudo")));
+  else ap.append(el("p",{class:"aviso"},t("apagar_tudo_aviso")),
+    el("div",{class:"row"},el("button",{type:"button",class:"btn perigo",onclick:()=>{famSaiLocal();try{localStorage.removeItem(K.cfg);localStorage.removeItem(K.dados);localStorage.removeItem(K.eu)}catch(e){}S.cfg=null;S.d=vazio();S.eu=null;S.apagarTudo=false;S.vista="mes";toast(t("t_apagado"));desenha()}},t("sim_apagar_tudo")),el("button",{type:"button",class:"btn sec",onclick:()=>{S.apagarTudo=false;desenha()}},t("cancelar"))));
   frag.push(ap,privacidade());
   return frag}
 function descarrega(nome,txt,tipo){const b=new Blob([txt],{type:tipo}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nome;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
-function copia(){descarrega("mes369-copia-"+hojeDia()+".json",JSON.stringify({app:"nossomes",v:1,em:new Date().toISOString(),cfg:S.cfg,dados:S.d}),"application/json");toast("Cópia guardada nas transferências.")}
+function copia(){descarrega(t("fich_copia")+"-"+hojeDia()+".json",JSON.stringify({app:"nossomes",v:1,em:new Date().toISOString(),cfg:S.cfg,dados:S.d}),"application/json");toast(t("t_copia"))}
 function csv(){const q=s=>{let t=String(s??"");if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
-  const linhas=[["data","tipo","quem","dinheiro de","categoria","valor "+S.cfg.moeda,"nota"].join(";")].concat(S.d.movs.slice().sort((a,b)=>(a.data||"").localeCompare(b.data||"")).map(x=>[x.data,x.tipo,q(nomeDe(x.quem)),q(nomeDe(x.dinheiro)),q(catNome(x.tipo,x.cat)),String(x.valor).replace(".",","),q(x.nota)].join(";")));
-  descarrega("mes369-"+hojeDia()+".csv","﻿"+linhas.join("\n"),"text/csv");toast("Folha guardada nas transferências.")}
-/* aceitar só campos com a forma certa (uma cópia pode ter sido mexida) */
+  const linhas=[[t("csv_data"),t("csv_tipo"),t("csv_quem"),t("csv_dinheiro"),t("csv_categoria"),t("csv_valor",{m:S.cfg.moeda}),t("csv_nota")].join(";")].concat(S.d.movs.slice().sort((a,b)=>(a.data||"").localeCompare(b.data||"")).map(x=>[x.data,t("csv_"+x.tipo),q(nomeDe(x.quem)),q(nomeDe(x.dinheiro)),q(catNome(x.tipo,x.cat)),String(x.valor).replace(".",","),q(x.nota)].join(";")));
+  descarrega(t("fich_folha")+"-"+hojeDia()+".csv","﻿"+linhas.join("\n"),"text/csv");toast(t("t_folha"))}
+/* aceitar só campos com a forma certa: uma cópia pode ter sido mexida, e o que chega de outro aparelho da família também se confere */
+const LIMPA=(()=>{
+  const txt=(v,n)=>String(v??"").slice(0,n),ident=v=>{const x=String(v??"");return /^[A-Za-z0-9-]{1,64}$/.test(x)?x:""},dia=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):"",sim=v=>v===true,num=(v,max)=>{const x=+v;return isFinite(x)&&x>=0&&x<=max?Math.round(x*100)/100:0};
+  const obj=x=>!!x&&typeof x==="object";
+  return {ident,
+    cfg(c){if(!obj(c)||!Array.isArray(c.membros))return null;
+      const ms=c.membros.filter(m=>m&&typeof m==="object").slice(0,MAX_MEMBROS).map((m,i)=>({id:ident(m.id)||novoId(),nome:txt(m.nome,30).trim()||t("pessoa_n",{n:i+1}),cor:Number.isInteger(m.cor)&&m.cor>=0&&m.cor<=5?m.cor:i%6}));
+      if(!ms.length)return null;
+      const orc={};for(const k of CATS.gasto){const v=num((c.orcamento||{})[k],1e9);if(v)orc[k]=v}
+      return {v:1,membros:ms,moeda:MOEDAS.includes(c.moeda)?c.moeda:"EUR",refeicoesFora:Math.round(num(c.refeicoesFora,99)),orcamento:orc}},
+    movs:x=>obj(x)&&dia(x.data)&&num(x.valor,1e9)>0&&(x.tipo==="gasto"||x.tipo==="entrada")?{id:ident(x.id)||novoId(),tipo:x.tipo,valor:num(x.valor,1e9),quem:ident(x.quem),dinheiro:ident(x.dinheiro),cat:txt(x.cat,20),data:x.data,mes:x.data.slice(0,7),nota:txt(x.nota,80),criado:txt(x.criado,30),por:ident(x.por)}:null,
+    compras:x=>obj(x)&&txt(x.nome,80).trim()?{id:ident(x.id)||novoId(),nome:txt(x.nome,80),preco:num(x.preco,1e7),qtd:Math.max(1,Math.min(99,Math.round(+x.qtd)||1)),comprado:sim(x.comprado),compradoEm:txt(x.compradoEm,30),registado:sim(x.registado),por:ident(x.por),criado:txt(x.criado,30)}:null,
+    tarefas:x=>obj(x)&&txt(x.titulo,100).trim()?{id:ident(x.id)||novoId(),titulo:txt(x.titulo,100),quem:ident(x.quem)||"todos",quando:dia(x.quando),nota:txt(x.nota,200),feito:sim(x.feito),feitoEm:txt(x.feitoEm,30),feitoPor:ident(x.feitoPor),por:ident(x.por),criado:txt(x.criado,30)}:null,
+    encomendas:x=>obj(x)&&txt(x.oque,100).trim()?{id:ident(x.id)||novoId(),oque:txt(x.oque,100),loja:txt(x.loja,60),chega:dia(x.chega),seguimento:/^https:\/\//.test(String(x.seguimento||""))?txt(x.seguimento,400):"",valor:num(x.valor,1e9),quem:ident(x.quem),chegou:sim(x.chegou),chegouEm:txt(x.chegouEm,30),registado:sim(x.registado),criado:txt(x.criado,30)}:null,
+    mem_compras:(k,v)=>/^k:/.test(k)&&obj(v)&&txt(v.nome,80).trim()?{nome:txt(v.nome,80),preco:num(v.preco,1e7),vezes:Math.round(num(v.vezes,1e6)),ult:txt(v.ult,30)}:null,
+    mem_notas:(k,v)=>/^k:/.test(k)&&obj(v)&&(v.tipo==="gasto"||v.tipo==="entrada")&&txt(v.nota,80).trim()?{nota:txt(v.nota,80),cat:txt(v.cat,20),tipo:v.tipo,valor:num(v.valor,1e9),vezes:Math.round(num(v.vezes,1e6)),ult:txt(v.ult,30)}:null}})();
 function limpaCopia(j){
-  const txt=(v,n)=>String(v??"").slice(0,n),dia=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):"",sim=v=>v===true,num=(v,max)=>{const x=+v;return isFinite(x)&&x>=0&&x<=max?Math.round(x*100)/100:0};
-  const ms=j.cfg.membros.filter(m=>m&&typeof m==="object").slice(0,MAX_MEMBROS).map((m,i)=>({id:txt(m.id,64)||novoId(),nome:txt(m.nome,30).trim()||"Pessoa "+(i+1),cor:Number.isInteger(m.cor)&&m.cor>=0&&m.cor<=5?m.cor:i%6}));
-  if(!ms.length)throw new Error("membros");
-  const orc={};for(const [k] of CATS.gasto){const v=num((j.cfg.orcamento||{})[k],1e9);if(v)orc[k]=v}
-  const cfg={v:1,membros:ms,moeda:MOEDAS.some(x=>x[0]===j.cfg.moeda)?j.cfg.moeda:"EUR",refeicoesFora:Math.round(num(j.cfg.refeicoesFora,99)),orcamento:orc};
+  const cfg=LIMPA.cfg(j.cfg);if(!cfg)throw new Error("membros");
   const L=k=>Array.isArray(j.dados[k])?j.dados[k].filter(x=>x&&typeof x==="object").slice(0,50000):[];
-  const movs=L("movs").filter(x=>dia(x.data)&&num(x.valor,1e9)>0&&(x.tipo==="gasto"||x.tipo==="entrada")).map(x=>({id:txt(x.id,64)||novoId(),tipo:x.tipo,valor:num(x.valor,1e9),quem:txt(x.quem,64),dinheiro:txt(x.dinheiro,64),cat:txt(x.cat,20),data:x.data,mes:x.data.slice(0,7),nota:txt(x.nota,80),criado:txt(x.criado,30),por:txt(x.por,64)}));
-  const compras=L("compras").filter(x=>txt(x.nome,80).trim()).map(x=>({id:txt(x.id,64)||novoId(),nome:txt(x.nome,80),preco:num(x.preco,1e7),qtd:Math.max(1,Math.min(99,Math.round(+x.qtd)||1)),comprado:sim(x.comprado),compradoEm:txt(x.compradoEm,30),registado:sim(x.registado),por:txt(x.por,64),criado:txt(x.criado,30)}));
-  const tarefas=L("tarefas").filter(x=>txt(x.titulo,100).trim()).map(x=>({id:txt(x.id,64)||novoId(),titulo:txt(x.titulo,100),quem:txt(x.quem,64)||"todos",quando:dia(x.quando),nota:txt(x.nota,200),feito:sim(x.feito),feitoEm:txt(x.feitoEm,30),feitoPor:txt(x.feitoPor,64),por:txt(x.por,64),criado:txt(x.criado,30)}));
-  const encomendas=L("encomendas").filter(x=>txt(x.oque,100).trim()).map(x=>({id:txt(x.id,64)||novoId(),oque:txt(x.oque,100),loja:txt(x.loja,60),chega:dia(x.chega),seguimento:/^https:\/\//.test(String(x.seguimento||""))?txt(x.seguimento,400):"",valor:num(x.valor,1e9),quem:txt(x.quem,64),chegou:sim(x.chegou),chegouEm:txt(x.chegouEm,30),registado:sim(x.registado),criado:txt(x.criado,30)}));
-  return {cfg,dados:{movs,compras,tarefas,encomendas}}}
+  const dados={mem:{compras:{},notas:{}}};for(const k of ["movs","compras","tarefas","encomendas"])dados[k]=L(k).map(LIMPA[k]).filter(Boolean);
+  const M=j.dados.mem&&typeof j.dados.mem==="object"?j.dados.mem:{};
+  for(const tp of ["compras","notas"])for(const [k,v] of Object.entries(M[tp]||{}).slice(0,300)){const x=LIMPA["mem_"+tp](k,v);if(x)dados.mem[tp][String(k).slice(0,82)]=x}
+  return {cfg,dados}}
 document.getElementById("reporIn").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
-  if(f.size>20*1048576){toast("Ficheiro grande demais.");return}
-  f.text().then(t=>{const j=JSON.parse(t);
+  if(f.size>20*1048576){toast(t("t_grande"));return}
+  f.text().then(s=>{const j=JSON.parse(s);
     const ok=j&&j.app==="nossomes"&&j.cfg&&Array.isArray(j.cfg.membros)&&j.cfg.membros.length&&j.dados&&["movs","compras","tarefas","encomendas"].every(k=>Array.isArray(j.dados[k]||[]));
     if(!ok)throw new Error("formato");
-    const c=limpaCopia(j);S.repor={cfg:c.cfg,dados:c.dados,quando:dataCurta(String(j.em||"").slice(0,10))||"data desconhecida"};S.vista="plano";desenha()})
-  .catch(()=>toast("Este ficheiro não é uma cópia do Mês 369."))});
+    const c=limpaCopia(j);S.repor={cfg:c.cfg,dados:c.dados,quando:dataCurta(String(j.em||"").slice(0,10))||t("data_desconhecida")};S.vista="plano";desenha()})
+  .catch(()=>toast(t("t_nao_copia",{app:t("app")})))});
 
 /* ---------- compras ---------- */
 function podeGastar(){
   const r=resumo(S.mes),orc=Object.values(S.cfg.orcamento||{}).reduce((a,v)=>a+(+v||0),0);
-  if(r.ent>0)return {v:r.ent-r.gas,como:"entradas do mês menos o que já gastaram"};
-  if(orc>0)return {v:orc-r.gas,como:"soma dos limites do Plano menos o que já gastaram"};
+  if(r.ent>0)return {v:r.ent-r.gas,como:"como_entradas"};
+  if(orc>0)return {v:orc-r.gas,como:"como_limites"};
   return null}
 function vistaCompras(){
   const pend=S.d.compras.filter(x=>!x.comprado).sort((a,b)=>(a.criado||"").localeCompare(b.criado||""));
   const feitas=S.d.compras.filter(x=>x.comprado).sort((a,b)=>(b.compradoEm||"").localeCompare(a.compradoEm||""));
   const tot=pend.reduce((a,x)=>a+(+x.preco||0)*(+x.qtd||1),0),pg=podeGastar(),frag=[];
-  const res=el("section",{class:"card"},el("h2",{},"Quanto ainda podemos gastar"));
+  const res=el("section",{class:"card"},el("h2",{},t("quanto_podemos")));
   if(pg){const depois=pg.v-tot;
     res.append(el("div",{class:"trio"},
-      el("div",{},el("small",{},"Ainda há"),el("b",{class:"num",style:"color:"+(pg.v>=0?"var(--accent)":"var(--danger)")},din(pg.v))),
-      el("div",{},el("small",{},"Lista"),el("b",{class:"num"},din(tot))),
-      el("div",{},el("small",{},depois>=0?"Sobra depois":"Falta"),el("b",{class:"num",style:"color:"+(depois>=0?"var(--accent)":"var(--danger)")},din(Math.abs(depois))))),
-      el("p",{class:"nota"},"«Ainda há» = "+pg.como+" ("+nomeMes(S.mes)+")."+(depois<0?" A lista passa o que há: escolham o que pode esperar.":"")))}
-  else res.append(el("p",{class:"nota"},"Lista por comprar: ",el("b",{class:"num"},din(tot)),". Para saber quanto ainda podem gastar, registem as entradas do mês (salários) ou ponham limites no Plano."));
+      el("div",{},el("small",{},t("ainda_ha")),el("b",{class:"num",style:"color:"+(pg.v>=0?"var(--accent)":"var(--danger)")},din(pg.v))),
+      el("div",{},el("small",{},t("lista")),el("b",{class:"num"},din(tot))),
+      el("div",{},el("small",{},depois>=0?t("sobra_depois"):t("falta")),el("b",{class:"num",style:"color:"+(depois>=0?"var(--accent)":"var(--danger)")},din(Math.abs(depois))))),
+      el("p",{class:"nota"},t("ainda_ha_nota",{como:t(pg.como),mes:nomeMes(S.mes)})+(depois<0?" "+t("lista_passa"):"")))}
+  else res.append(el("p",{class:"nota"},...tn("lista_sem_pg",{v:el("b",{class:"num"},din(tot))})));
   frag.push(res);
   const f=el("form",{class:"card",onsubmit:e=>{e.preventDefault();const fd=new FormData(e.target);
     const nome=String(fd.get("nome")||"").trim().slice(0,80),preco=numero(fd.get("preco")||"0"),qtd=Math.max(1,Math.min(99,parseInt(fd.get("qtd")||"1",10)||1));
-    if(!nome){toast("Escreva o que é preciso comprar.");return}
-    if(!(preco>=0)||preco>1e7){toast("Preço inválido.");return}
-    S.d.compras.push({id:novoId(),nome,preco:Math.round(preco*100)/100,qtd,comprado:false,por:quemSou(),criado:new Date().toISOString()});guarda();toast("Na lista.");desenha();setTimeout(()=>document.getElementById("cNome")?.focus(),30)}},
-    el("h2",{},"Juntar à lista"),
+    if(!nome){toast(t("t_oque_comprar"));return}
+    if(!(preco>=0)||preco>1e7){toast(t("t_preco"));return}
+    S.d.compras.push({id:novoId(),nome,preco:Math.round(preco*100)/100,qtd,comprado:false,por:quemSou(),criado:new Date().toISOString()});lembra("compras",chave(nome),{nome,preco:Math.round(preco*100)/100});guarda();toast(t("t_na_lista"));desenha();setTimeout(()=>document.getElementById("cNome")?.focus(),30)}},
+    el("h2",{},t("juntar_lista")),
     el("div",{class:"row"},
-      el("label",{class:"f",for:"cNome"},"O que é",el("input",{id:"cNome",name:"nome",maxlength:"80",placeholder:"ex.: leite, detergente, ténis",autocomplete:"off"})),
-      el("label",{class:"f",for:"cPreco"},"Preço aprox. ("+S.cfg.moeda+")",el("input",{id:"cPreco",name:"preco",inputmode:"decimal",placeholder:"0"})),
-      el("label",{class:"f",for:"cQtd"},"Quantos",el("input",{id:"cQtd",name:"qtd",inputmode:"numeric",value:"1"}))),
-    el("button",{type:"submit",class:"btn"},"+ Juntar"));
+      el("label",{class:"f",for:"cNome"},t("o_que_e"),el("input",{id:"cNome",name:"nome",maxlength:"80",placeholder:t("ph_compra"),autocomplete:"off"})),
+      el("label",{class:"f",for:"cPreco"},t("preco_aprox",{m:S.cfg.moeda}),el("input",{id:"cPreco",name:"preco",inputmode:"decimal",placeholder:"0"})),
+      el("label",{class:"f",for:"cQtd"},t("quantos"),el("input",{id:"cQtd",name:"qtd",inputmode:"numeric",value:"1"}))),
+    el("button",{type:"submit",class:"btn"},t("mais_juntar")));
   frag.push(f);
-  const lp=el("section",{class:"card"},el("h2",{},"Por comprar ("+pend.length+")"));
-  if(!pend.length)lp.append(el("p",{class:"vazio"},"A lista está vazia."));
+  const naLista=new Set(pend.map(x=>chave(x.nome))),hab=Object.entries(S.d.mem.compras).filter(([k])=>!naLista.has(k)).sort((a,b)=>(b[1].vezes||0)-(a[1].vezes||0)).slice(0,15);
+  if(hab.length)frag.push(el("section",{class:"card"},el("h2",{},t("costumam_comprar")),el("p",{class:"nota"},t("costumam_nota")),
+    el("div",{class:"chips"},...hab.map(([k,m])=>el("button",{type:"button",class:"chip",onclick:()=>{S.d.compras.push({id:novoId(),nome:m.nome,preco:+m.preco||0,qtd:1,comprado:false,por:quemSou(),criado:new Date().toISOString()});lembra("compras",k,{});guarda();toast(t("t_nome_na_lista",{nome:m.nome}));desenha()}},"+ "+m.nome)))));
+  const lp=el("section",{class:"card"},el("h2",{},t("por_comprar",{n:pend.length})));
+  if(!pend.length)lp.append(el("p",{class:"vazio"},t("lista_vazia")));
   const lista=el("div",{class:"lista"});
   for(const x of pend){const sub=(+x.preco||0)*(+x.qtd||1);
     lista.append(el("div",{class:"mov"},
-      el("button",{type:"button","aria-label":"Marcar "+x.nome+" como comprado",title:"Comprado",onclick:()=>{x.comprado=true;x.compradoEm=new Date().toISOString();guarda();toast("Comprado ✔ · toque em «registar» para contar no mês.");desenha()}},"☐"),
-      el("div",{class:"t"},el("p",{},x.nome+((+x.qtd||1)>1?" × "+x.qtd:"")),membros().length>1?el("p",{class:"sub"},"posto por "+nomeDe(x.por)):null),
+      el("button",{type:"button","aria-label":t("marcar_comprado",{nome:x.nome}),title:t("comprado"),onclick:()=>{x.comprado=true;x.compradoEm=new Date().toISOString();guarda();toast(t("t_comprado",{b:t("registar_min")}));desenha()}},"☐"),
+      el("div",{class:"t"},el("p",{},x.nome+((+x.qtd||1)>1?" × "+x.qtd:"")),membros().length>1?el("p",{class:"sub"},t("posto_por",{nome:nomeDe(x.por)})):null),
       el("span",{class:"v num"},din(sub)),
-      el("button",{type:"button","aria-label":"Tirar "+x.nome+" da lista",onclick:()=>{S.d.compras=S.d.compras.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")))}
+      el("button",{type:"button","aria-label":t("tirar_da_lista",{nome:x.nome}),onclick:()=>{S.d.compras=S.d.compras.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")))}
   lp.append(lista);frag.push(lp);
-  if(feitas.length){const lf=el("section",{class:"card"},el("h2",{},"Comprados ("+feitas.length+")"),el("p",{class:"nota"},"Para o gasto contar no mês, toque em «registar» e confirme o valor real."));
+  if(feitas.length){const lf=el("section",{class:"card"},el("h2",{},t("comprados",{n:feitas.length})),el("p",{class:"nota"},t("comprados_nota",{b:t("registar_min")})));
     const l2=el("div",{class:"lista"});
     for(const x of feitas.slice(0,20))l2.append(el("div",{class:"mov"},el("span",{},"✔"),
-      el("div",{class:"t"},el("p",{},x.nome+((+x.qtd||1)>1?" × "+x.qtd:"")),el("p",{class:"sub"},x.registado?"registado no mês":"ainda não registado")),
-      !x.registado?el("button",{type:"button",onclick:()=>abreForm({valor:String(Math.round((+x.preco||0)*(+x.qtd||1)*100)/100),cat:"mercado",nota:x.nome,compraId:x.id,volta:"compras"})},"registar"):null,
-      el("button",{type:"button","aria-label":"Apagar "+x.nome,onclick:()=>{S.d.compras=S.d.compras.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")));
+      el("div",{class:"t"},el("p",{},x.nome+((+x.qtd||1)>1?" × "+x.qtd:"")),el("p",{class:"sub"},x.registado?t("registado_mes"):t("ainda_nao_registado"))),
+      !x.registado?el("button",{type:"button",onclick:()=>abreForm({valor:String(Math.round((+x.preco||0)*(+x.qtd||1)*100)/100),cat:"mercado",nota:x.nome,compraId:x.id,volta:"compras"})},t("registar_min")):null,
+      el("button",{type:"button","aria-label":t("apagar_nome",{nome:x.nome}),onclick:()=>{S.d.compras=S.d.compras.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")));
     lf.append(l2);frag.push(lf)}
   return frag}
 
 /* ---------- casa: tarefas e encomendas ---------- */
 function diasAte(s){const [a,b,c]=s.split("-").map(Number),[x,y,z]=hojeDia().split("-").map(Number);return Math.round((new Date(a,b-1,c)-new Date(x,y-1,z))/864e5)}
 function badgeDia(s,pref){if(!s)return null;const n=diasAte(s);
-  return el("span",{class:"badge"+(n===0?" hoje":n<0?" atraso":"")},n===0?pref+" hoje":n<0?"atrasado "+(-n)+" d":n===1?pref+" amanhã":pref+" "+dataCurta(s))}
+  return el("span",{class:"badge"+(n===0?" hoje":n<0?" atraso":"")},n===0?t("hoje",{p:pref}):n<0?t("atrasado",{n:-n}):n===1?t("amanha",{p:pref}):pref+" "+dataCurta(s))}
 function linkSeguro(u){return typeof u==="string"&&/^https:\/\//.test(u)?u:null}
 function vistaCasa(){
   const frag=[],ms=membros(),varios=ms.length>1;
   const pend=S.d.tarefas.filter(x=>!x.feito).sort((a,b)=>(a.quando||"9").localeCompare(b.quando||"9"));
   const feitas=S.d.tarefas.filter(x=>x.feito).sort((a,b)=>(b.feitoEm||"").localeCompare(a.feitoEm||"")).slice(0,10);
-  const ct=el("section",{class:"card"},el("h2",{},"Tarefas da casa ("+pend.length+")"),el("p",{class:"nota"},"Coisas para fazer, hoje ou daqui a semanas: pôr a prateleira, levar o carro à revisão, marcar o dentista…"));
+  const ct=el("section",{class:"card"},el("h2",{},t("tarefas_tit",{n:pend.length})),el("p",{class:"nota"},t("tarefas_nota")));
   ct.append(el("form",{onsubmit:e=>{e.preventDefault();const fd=new FormData(e.target),titulo=String(fd.get("t")||"").trim().slice(0,100),quando=String(fd.get("d")||"");
-      if(!titulo){toast("Escreva a tarefa.");return}
-      S.d.tarefas.push({id:novoId(),titulo,quem:String(fd.get("q")||"todos"),quando:/^\d{4}-\d{2}-\d{2}$/.test(quando)?quando:"",nota:String(fd.get("n")||"").trim().slice(0,200),feito:false,por:quemSou(),criado:new Date().toISOString()});guarda();toast("Tarefa guardada.");desenha()}},
-    el("input",{name:"t",maxlength:"100",placeholder:"O que é preciso fazer?",autocomplete:"off","aria-label":"Tarefa"}),
-    el("div",{class:"row"},varios?el("label",{class:"f"},"Quem",el("select",{name:"q"},el("option",{value:"todos",selected:true},"Todos"),...ms.map(m=>el("option",{value:m.id},m.nome)))):null,
-      el("label",{class:"f"},"Para quando (opcional)",el("input",{type:"date",name:"d"}))),
-    el("input",{name:"n",maxlength:"200",placeholder:"Nota (opcional): medidas, o que comprar, link…","aria-label":"Nota"}),
-    el("button",{type:"submit",class:"btn"},"+ Juntar tarefa")));
+      if(!titulo){toast(t("t_tarefa"));return}
+      S.d.tarefas.push({id:novoId(),titulo,quem:String(fd.get("q")||"todos"),quando:/^\d{4}-\d{2}-\d{2}$/.test(quando)?quando:"",nota:String(fd.get("n")||"").trim().slice(0,200),feito:false,por:quemSou(),criado:new Date().toISOString()});guarda();toast(t("t_tarefa_ok"));desenha()}},
+    el("input",{name:"t",maxlength:"100",placeholder:t("ph_tarefa"),autocomplete:"off","aria-label":t("tarefa")}),
+    el("div",{class:"row"},varios?el("label",{class:"f"},t("quem"),el("select",{name:"q"},el("option",{value:"todos",selected:true},t("todos")),...ms.map(m=>el("option",{value:m.id},m.nome)))):null,
+      el("label",{class:"f"},t("para_quando"),el("input",{type:"date",name:"d"}))),
+    el("input",{name:"n",maxlength:"200",placeholder:t("ph_tarefa_nota"),"aria-label":t("nota")}),
+    el("button",{type:"submit",class:"btn"},t("juntar_tarefa"))));
   const lt=el("div",{class:"lista"});
-  if(!pend.length)lt.append(el("p",{class:"vazio"},"Nada por fazer. 🎉"));
+  if(!pend.length)lt.append(el("p",{class:"vazio"},t("nada_fazer")));
   for(const x of pend)lt.append(el("div",{class:"mov"},
-    el("button",{type:"button","aria-label":"Marcar «"+x.titulo+"» como feita",title:"Feito",onclick:()=>{x.feito=true;x.feitoEm=new Date().toISOString();x.feitoPor=quemSou();guarda();toast("Feito ✓");desenha()}},"☐"),
+    el("button",{type:"button","aria-label":t("marcar_feita",{titulo:x.titulo}),title:t("feito"),onclick:()=>{x.feito=true;x.feitoEm=new Date().toISOString();x.feitoPor=quemSou();guarda();toast(t("t_feito"));desenha()}},"☐"),
     el("div",{class:"t"},el("p",{},x.titulo," ",badgeDia(x.quando,"📅")),el("p",{class:"sub"},varios?nomeDe(x.quem):"",x.nota?(varios?" · ":"")+x.nota:"")),
-    el("button",{type:"button","aria-label":"Apagar tarefa",onclick:()=>{S.d.tarefas=S.d.tarefas.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")));
+    el("button",{type:"button","aria-label":t("apagar_tarefa"),onclick:()=>{S.d.tarefas=S.d.tarefas.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")));
   ct.append(lt);frag.push(ct);
   if(feitas.length){const lf=el("div",{class:"lista"});
-    for(const x of feitas)lf.append(el("div",{class:"mov"},el("span",{},"✔"),el("div",{class:"t"},el("p",{},x.titulo),el("p",{class:"sub"},"feita "+dataCurta((x.feitoEm||"").slice(0,10))+(varios&&x.feitoPor?" · "+nomeDe(x.feitoPor):""))),
-      el("button",{type:"button","aria-label":"Voltar a pôr por fazer",onclick:()=>{x.feito=false;x.feitoEm=null;guarda();desenha()}},"↺")));
-    frag.push(el("section",{class:"card"},el("h2",{},"Feitas (últimas 10)"),lf))}
+    for(const x of feitas)lf.append(el("div",{class:"mov"},el("span",{},"✔"),el("div",{class:"t"},el("p",{},x.titulo),el("p",{class:"sub"},t("feita_em",{d:dataCurta((x.feitoEm||"").slice(0,10))})+(varios&&x.feitoPor?" · "+nomeDe(x.feitoPor):""))),
+      el("button",{type:"button","aria-label":t("repor_por_fazer"),onclick:()=>{x.feito=false;x.feitoEm=null;guarda();desenha()}},"↺")));
+    frag.push(el("section",{class:"card"},el("h2",{},t("feitas_tit")),lf))}
   const ep=S.d.encomendas.filter(x=>!x.chegou).sort((a,b)=>(a.chega||"9").localeCompare(b.chega||"9"));
   const ef=S.d.encomendas.filter(x=>x.chegou).sort((a,b)=>(b.chegouEm||"").localeCompare(a.chegouEm||"")).slice(0,8);
-  const ce=el("section",{class:"card"},el("h2",{},"📦 Encomendas a caminho ("+ep.length+")"),el("p",{class:"nota"},"O que encomendaram e quando chega."));
+  const ce=el("section",{class:"card"},el("h2",{},t("encomendas_tit",{n:ep.length})),el("p",{class:"nota"},t("encomendas_nota")));
   ce.append(el("form",{onsubmit:e=>{e.preventDefault();const fd=new FormData(e.target),oque=String(fd.get("o")||"").trim().slice(0,100);
-      if(!oque){toast("Escreva o que foi encomendado.");return}
+      if(!oque){toast(t("t_encomenda"));return}
       const valor=numero(fd.get("v")||"0"),seg=String(fd.get("s")||"").trim(),chega=String(fd.get("c")||"");
-      S.d.encomendas.push({id:novoId(),oque,loja:String(fd.get("l")||"").trim().slice(0,60),chega:/^\d{4}-\d{2}-\d{2}$/.test(chega)?chega:"",seguimento:/^https:\/\//.test(seg)?seg.slice(0,400):"",valor:valor>0?Math.round(valor*100)/100:0,quem:quemSou(),chegou:false,criado:new Date().toISOString()});guarda();toast("Encomenda guardada.");desenha()}},
-    el("div",{class:"row"},el("input",{name:"o",maxlength:"100",placeholder:"O quê (ex.: prateleira)",autocomplete:"off","aria-label":"O quê"}),el("input",{name:"l",maxlength:"60",placeholder:"Loja (opcional)","aria-label":"Loja"})),
-    el("div",{class:"row"},el("label",{class:"f"},"Chega (previsto)",el("input",{type:"date",name:"c"})),el("label",{class:"f"},"Valor "+S.cfg.moeda+" (opcional)",el("input",{name:"v",inputmode:"decimal",placeholder:"0"}))),
-    el("input",{name:"s",maxlength:"400",placeholder:"Link de seguimento (opcional, https://…)","aria-label":"Link de seguimento"}),
-    el("button",{type:"submit",class:"btn"},"+ Juntar encomenda")));
+      S.d.encomendas.push({id:novoId(),oque,loja:String(fd.get("l")||"").trim().slice(0,60),chega:/^\d{4}-\d{2}-\d{2}$/.test(chega)?chega:"",seguimento:/^https:\/\//.test(seg)?seg.slice(0,400):"",valor:valor>0?Math.round(valor*100)/100:0,quem:quemSou(),chegou:false,criado:new Date().toISOString()});guarda();toast(t("t_encomenda_ok"));desenha()}},
+    el("div",{class:"row"},el("input",{name:"o",maxlength:"100",placeholder:t("ph_oque"),autocomplete:"off","aria-label":t("oque")}),el("input",{name:"l",maxlength:"60",placeholder:t("ph_loja"),"aria-label":t("loja")})),
+    el("div",{class:"row"},el("label",{class:"f"},t("chega"),el("input",{type:"date",name:"c"})),el("label",{class:"f"},t("valor_opc",{m:S.cfg.moeda}),el("input",{name:"v",inputmode:"decimal",placeholder:"0"}))),
+    el("input",{name:"s",maxlength:"400",placeholder:t("ph_seguimento"),"aria-label":t("seguimento")}),
+    el("button",{type:"submit",class:"btn"},t("juntar_encomenda"))));
   const le=el("div",{class:"lista"});
-  if(!ep.length)le.append(el("p",{class:"vazio"},"Nenhuma encomenda a caminho."));
+  if(!ep.length)le.append(el("p",{class:"vazio"},t("nenhuma_encomenda")));
   for(const x of ep){const sg=linkSeguro(x.seguimento);
     le.append(el("div",{class:"mov"},el("span",{class:"dot",style:"background:"+corDe(x.quem)}),
-      el("div",{class:"t"},el("p",{},x.oque," ",badgeDia(x.chega,"📦")),el("p",{class:"sub"},[x.loja,x.valor?din(x.valor):null].filter(Boolean).join(" · ")||"—"," ",sg?el("a",{href:sg,target:"_blank",rel:"noopener noreferrer"},"seguir"):null)),
-      el("button",{type:"button",class:"ok",onclick:()=>{x.chegou=true;x.chegouEm=new Date().toISOString();guarda();desenha()}},"Chegou ✔"),
-      el("button",{type:"button","aria-label":"Apagar encomenda",onclick:()=>{S.d.encomendas=S.d.encomendas.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")))}
+      el("div",{class:"t"},el("p",{},x.oque," ",badgeDia(x.chega,"📦")),el("p",{class:"sub"},[x.loja,x.valor?din(x.valor):null].filter(Boolean).join(" · ")||"—"," ",sg?el("a",{href:sg,target:"_blank",rel:"noopener noreferrer"},t("seguir")):null)),
+      el("button",{type:"button",class:"ok",onclick:()=>{x.chegou=true;x.chegouEm=new Date().toISOString();guarda();desenha()}},t("chegou_btn")),
+      el("button",{type:"button","aria-label":t("apagar_encomenda"),onclick:()=>{S.d.encomendas=S.d.encomendas.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")))}
   ce.append(le);frag.push(ce);
   if(ef.length){const l2=el("div",{class:"lista"});
-    for(const x of ef)l2.append(el("div",{class:"mov"},el("span",{},"✔"),el("div",{class:"t"},el("p",{},x.oque),el("p",{class:"sub"},"chegou "+dataCurta((x.chegouEm||"").slice(0,10))+(x.valor&&!x.registado?" · ainda não está nas contas":""))),
-      x.valor&&!x.registado?el("button",{type:"button",onclick:()=>abreForm({valor:String(x.valor),cat:"casa",nota:x.oque.slice(0,80),encId:x.id,volta:"casa"})},"registar"):null,
-      el("button",{type:"button","aria-label":"Apagar encomenda",onclick:()=>{S.d.encomendas=S.d.encomendas.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")));
-    frag.push(el("section",{class:"card"},el("h2",{},"Chegaram (últimas 8)"),l2))}
+    for(const x of ef)l2.append(el("div",{class:"mov"},el("span",{},"✔"),el("div",{class:"t"},el("p",{},x.oque),el("p",{class:"sub"},t("chegou_em",{d:dataCurta((x.chegouEm||"").slice(0,10))})+(x.valor&&!x.registado?" · "+t("nao_nas_contas"):""))),
+      x.valor&&!x.registado?el("button",{type:"button",onclick:()=>abreForm({valor:String(x.valor),cat:"casa",nota:x.oque.slice(0,80),encId:x.id,volta:"casa"})},t("registar_min")):null,
+      el("button",{type:"button","aria-label":t("apagar_encomenda"),onclick:()=>{S.d.encomendas=S.d.encomendas.filter(y=>y.id!==x.id);guarda();desenha()}},"✕")));
+    frag.push(el("section",{class:"card"},el("h2",{},t("chegaram_tit")),l2))}
   return frag}
 
 /* ---------- mês a mês ---------- */
@@ -425,32 +924,185 @@ function vistaHistorico(){
   const val=(o,id)=>(o.r.por[id]||{gas:0}).gas;
   const max=Math.max(1,...R.map(o=>Math.max(o.r.ent,o.r.gas,...ms.map(mb=>val(o,mb.id)))));
   const W=340,H=170,pad=24,bw=(W-pad*2)/meses.length,series=ms.length>1?ms.map(mb=>[mb.id,"var(--c"+mb.cor+")"]):[["__tot","var(--accent)"]];
-  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+(H+26));svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label","Gastos dos últimos 6 meses");
+  const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+(H+26));svg.setAttribute("width","100%");svg.setAttribute("role","img");svg.setAttribute("aria-label",t("svg_aria"));
   const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);svg.append(e);return e};
   for(let i=0;i<=4;i++){const y=pad+(H-pad)*i/4;mk("line",{x1:pad,x2:W-6,y1:y,y2:y,stroke:"var(--line)","stroke-width":1})}
   R.forEach((o,i)=>{const w=bw*0.7/series.length,x0=pad+i*bw+bw*0.15;
     series.forEach(([id,cor],j)=>{const v=id==="__tot"?o.r.gas:val(o,id),h=(H-pad)*v/max;mk("rect",{x:x0+j*w,y:H-h,width:Math.max(w-2,1),height:Math.max(h,0),rx:3,fill:cor})});
-    const t=mk("text",{x:pad+i*bw+bw/2,y:H+16,"text-anchor":"middle"});t.textContent=new Date(+o.m.slice(0,4),+o.m.slice(5)-1,1).toLocaleDateString(UI,{month:"short"})});
-  const tl=mk("text",{x:pad,y:12});tl.textContent="máx. "+din(max);
-  const leg=el("p",{class:"nota"},...(ms.length>1?ms.map(mb=>el("span",{style:"color:var(--c"+mb.cor+");font-weight:800;margin-right:8px"},"■ "+mb.nome)):[el("span",{style:"color:var(--accent);font-weight:800"},"■ Gastos")])," · por mês");
-  const cab=["Mês","Entradas",...(ms.length>1?ms.map(mb=>mb.nome+" gastou"):["Gastos"]),"Sobrou"];
+    const lb=mk("text",{x:pad+i*bw+bw/2,y:H+16,"text-anchor":"middle"});lb.textContent=new Date(+o.m.slice(0,4),+o.m.slice(5)-1,1).toLocaleDateString(UI,{month:"short"})});
+  const tl=mk("text",{x:pad,y:12});tl.textContent=t("max",{v:din(max)});
+  const leg=el("p",{class:"nota"},...(ms.length>1?ms.map(mb=>el("span",{style:"color:var(--c"+mb.cor+");font-weight:800;margin-right:8px"},"■ "+mb.nome)):[el("span",{style:"color:var(--accent);font-weight:800"},"■ "+t("gastos"))])," · "+t("por_mes"));
+  const cab=[t("mes"),t("entradas"),...(ms.length>1?ms.map(mb=>t("nome_gastou",{nome:mb.nome})):[t("gastos")]),t("sobrou")];
   const tb=el("table",{},el("thead",{},el("tr",{},...cab.map(h=>el("th",{},h)))),
     el("tbody",{},...R.slice().reverse().map(o=>el("tr",{},el("td",{},nomeMes(o.m)),el("td",{class:"num"},din(o.r.ent)),
       ...(ms.length>1?ms.map(mb=>el("td",{class:"num"},din(val(o,mb.id)))):[el("td",{class:"num"},din(o.r.gas))]),
       el("td",{class:"num",style:"color:"+(o.r.ent-o.r.gas>=0?"var(--accent)":"var(--danger)")},din(o.r.ent-o.r.gas))))));
-  return [el("section",{class:"card"},el("h2",{},"Últimos 6 meses"),svg,leg),el("section",{class:"card"},el("div",{class:"tabela"},tb))]}
+  return [el("section",{class:"card"},el("h2",{},t("ultimos6")),svg,leg),el("section",{class:"card"},el("div",{class:"tabela"},tb))]}
+
+/* ---------- família: partilha cifrada ponta a ponta (/familia369/familia369.js) ----------
+   São registos da Família369: cada gasto/entrada, compra, tarefa e encomenda (col = nome da lista), a configuração
+   (col "cfg": membros, moeda, plano) e cada sugestão da memória (col "mem_compras" / "mem_notas").
+   «nm2_sinc» guarda, por registo, [impressão digital da última versão, upd, apagado?]. Depois de cada gravação a app
+   compara e envia só o que mudou; o que desapareceu vai como marca de apagamento (tombstone). Ganha sempre o upd mais recente. */
+const FAM_APP="experimentar/nossomes/",LISTAS=["movs","compras","tarefas","encomendas"],K_SINC="nm2_sinc";
+const FAM={servidor:undefined,estado:"",quando:0,a:false,denovo:false,timer:0,painel:"",codigo:"",confirma:"",
+  convite:/[#&]familia=/.test(location.hash)?location.href:null};
+let SINC=famLeSinc();
+function famLeSinc(){const o=Object.create(null),j=lerJ(K_SINC);if(j&&typeof j==="object")for(const [k,v] of Object.entries(j))if(Array.isArray(v)&&v.length===3)o[k]=v;return o}
+function famLib(){const F=window.Familia369;if(!F)return null;F.app=FAM_APP;return F}
+function famLigada(){const F=famLib();return !!(F&&F.estado().ligada)}
+function famOcupado(){const a=document.activeElement;return S.vista==="form"||!!(a&&a.closest&&a.closest("#vista input,#vista select,#vista textarea"))}
+/* impressão digital (cyrb53) do registo, sem o «upd» */
+function famFp(d){let s;if(d&&typeof d==="object"&&"upd" in d){const c=Object.assign(Object.create(null),d);delete c.upd;s=JSON.stringify(c)}else s=JSON.stringify(d);
+  let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+  return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function famRegistos(){const out=new Map();
+  if(S.cfg)out.set("cfg\ncfg",{col:"cfg",id:"cfg",dados:S.cfg});
+  for(const c of LISTAS)for(const x of S.d[c])if(x&&LIMPA.ident(x.id))out.set(c+"\n"+x.id,{col:c,id:x.id,dados:x});
+  for(const tp of ["compras","notas"])for(const [k,v] of Object.entries(S.d.mem[tp]||{}))if(/^k:/.test(k)&&k.length<=82)out.set("mem_"+tp+"\n"+k,{col:"mem_"+tp,id:k,dados:v});
+  return out}
+/* depois de cada gravação: o que mudou ganha upd e entra na fila; o que desapareceu vai como apagamento */
+function famMarca(){
+  if(!famLigada())return;
+  const agora=Date.now(),regs=famRegistos(),envio=[];let carimbou=false;
+  for(const [k,r] of regs){const h=famFp(r.dados),s=SINC[k];
+    if(s&&s[0]===h&&!s[2])continue;
+    const upd=Math.max(agora,s?s[1]+1:0);
+    if(LISTAS.includes(r.col)){r.dados.upd=upd;carimbou=true}
+    SINC[k]=[h,upd,0];envio.push({id:r.id,col:r.col,upd,dados:r.dados})}
+  for(const k of Object.keys(SINC)){const s=SINC[k];if(s[2]||regs.has(k))continue;
+    const upd=Math.max(agora,s[1]+1),i=k.indexOf("\n");SINC[k]=[s[0],upd,1];envio.push({col:k.slice(0,i),id:k.slice(i+1),upd,del:true})}
+  if(!envio.length)return;
+  if(carimbou)gravaJ(K.dados,S.d);
+  gravaJ(K_SINC,SINC);
+  famLib().enviar(envio,{soFila:true}).catch(()=>{});  // a fila fica gravada já; o envio vai daqui a uns segundos
+  famAgenda(3000)}
+function famAgenda(ms){clearTimeout(FAM.timer);FAM.timer=setTimeout(famSinc,ms)}
+/* o que chega dos outros aparelhos: confere tudo (ids, pessoas, valores) antes de entrar */
+function famAplica(lista){
+  let mudou=false,cfgMudou=false;
+  for(const r of lista){const k=r.col+"\n"+r.id;let guardado=null;
+    if(r.col==="cfg"&&r.id==="cfg"){if(r.del)continue;const c=LIMPA.cfg(r.dados);if(!c)continue;S.cfg=c;guardado=c;cfgMudou=true}
+    else if(LISTAS.includes(r.col)){if(!LIMPA.ident(r.id))continue;const arr=S.d[r.col],i=arr.findIndex(x=>x.id===r.id);
+      if(r.del){if(i>=0)arr.splice(i,1)}
+      else{const x=r.dados&&typeof r.dados==="object"?LIMPA[r.col](Object.assign(Object.create(null),r.dados,{id:r.id})):null;if(!x)continue;
+        x.upd=r.upd;if(i>=0)arr[i]=x;else arr.push(x);guardado=x}}
+    else if(r.col==="mem_compras"||r.col==="mem_notas"){if(!/^k:/.test(r.id)||r.id.length>82)continue;const m=S.d.mem[r.col.slice(4)];
+      if(r.del)delete m[r.id];else{const v=LIMPA[r.col](r.id,r.dados);if(!v)continue;m[r.id]=v;guardado=v}}
+    else continue;
+    SINC[k]=[guardado?famFp(guardado):(SINC[k]||[""])[0],r.upd,r.del?1:0];mudou=true}
+  if(!mudou)return;
+  if(cfgMudou)gravaJ(K.cfg,S.cfg);
+  gravaJ(K.dados,S.d);gravaJ(K_SINC,SINC);
+  if(!famOcupado())desenha()}
+async function famSinc(){
+  const F=famLib();if(!F||!famLigada()||FAM.servidor===false)return;
+  if(FAM.a){FAM.denovo=true;return}
+  FAM.a=true;clearTimeout(FAM.timer);
+  try{await F.receber(famAplica);FAM.servidor=true;
+    if(F.estado().pendentes)FAM.estado="erro";else{FAM.estado="ok";FAM.quando=Date.now()}}
+  catch(e){FAM.estado=e&&e.codigo==="sem_rede"?"offline":e&&e.codigo==="nao_autorizado"?"mudou":"erro"}
+  finally{FAM.a=false;famMostraEstado();if(FAM.denovo){FAM.denovo=false;famSinc()}}}
+function famTextoEstado(){const e=FAM.estado;
+  if(e==="offline")return t("fam_sem_net");if(e==="mudou")return t("fam_mudou");if(e==="erro")return t("fam_erro_srv");
+  if(e==="ok"&&FAM.quando){const s=Math.round((Date.now()-FAM.quando)/1000);let q="";
+    try{const r=new Intl.RelativeTimeFormat(UI,{numeric:"auto"});q=s<45?r.format(0,"second"):s<3600?r.format(-Math.round(s/60),"minute"):s<86400?r.format(-Math.round(s/3600),"hour"):r.format(-Math.round(s/86400),"day")}catch(x){}
+    return t("fam_sinc",{quando:q})}
+  return t("fam_a_sinc")}
+function famMostraEstado(){const e=document.getElementById("famEstado");if(e)e.textContent=famTextoEstado()}
+function famSaiLocal(){const F=famLib();if(F)F.sair();SINC=Object.create(null);try{localStorage.removeItem(K_SINC)}catch(e){}
+  FAM.estado="";FAM.quando=0;FAM.painel="";FAM.codigo="";FAM.confirma=""}
+function famErro(e){const c=e&&e.codigo;
+  toast(c==="codigo_invalido"?t("t_codigo_mau"):c==="codigo_errado"?t("t_codigo_errado"):c==="ja_em_familia"?t("conv_outra"):c==="sem_rede"?t("t_sem_net"):c==="limite"?t("t_fam_limite"):t("fam_erro_srv"))}
+/* antes de criar ou juntar: o servidor tem de existir e responder (sem isso não se cria nada a meio) */
+async function famServidorPronto(){const F=famLib();if(!F){toast(t("t_fam_breve"));return false}
+  FAM.servidor=await F.disponivel();
+  if(FAM.servidor!==true){toast(FAM.servidor===null?t("t_sem_net"):t("t_fam_breve"));desenha();return false}
+  return true}
+async function famCriar(){
+  if(!await famServidorPronto())return;
+  const F=famLib();SINC=Object.create(null);
+  try{await F.criar(FAM_APP)}catch(e){famErro(e);return}
+  if(!F.estado().registada){F.sair();toast(t("t_sem_net"));return}
+  famMarca();FAM.painel="link";FAM.estado="";toast(t("t_criada"));desenha();famSinc()}
+async function famJuntar(entrada){
+  if(!await famServidorPronto())return false;
+  const F=famLib();let c=String(entrada||"").trim();const i=c.indexOf("familia=");if(i>=0)c=c.slice(i);
+  if(!famLigada())SINC=Object.create(null);
+  try{await F.juntar(c,famAplica)}catch(e){famErro(e);return false}
+  FAM.estado="ok";FAM.quando=Date.now();FAM.painel="";
+  famMarca();  // o que este aparelho já tinha e a família não, segue para os outros
+  if(S.cfg&&S.vista==="plano")S.vista="mes";
+  toast(t("t_juntou"));desenha();return true}
+async function famRenovar(){const F=famLib();if(!F)return;
+  const regs=[];for(const [k,r] of famRegistos())regs.push({id:r.id,col:r.col,upd:(SINC[k]&&SINC[k][1])||Date.now(),dados:r.dados});
+  try{await F.renovar(regs)}catch(e){famErro(e);return}
+  for(const k of Object.keys(SINC))if(SINC[k][2])delete SINC[k];  // as marcas de apagamento eram da família antiga
+  gravaJ(K_SINC,SINC);FAM.confirma="";FAM.painel="link";FAM.estado="ok";FAM.quando=Date.now();toast(t("t_renovada"));desenha()}
+function famCopiar(){const i=document.getElementById("famLink");if(!i)return;const ok=()=>toast(t("t_copiado"));
+  const manual=()=>{i.focus();i.select();try{if(document.execCommand("copy"))ok()}catch(e){}};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(ok,manual);else manual()}
+/* o cartão do Plano */
+function famCartao(){const F=famLib(),c=el("section",{class:"card",id:"famCartao"},el("h2",{},t("fam_tit")));
+  if(!F||FAM.servidor===false){c.append(el("p",{class:"nota"},t("fam_breve")));return c}
+  c.append(el("p",{class:"nota"},t("fam_nota")));
+  if(!famLigada()){
+    c.append(el("button",{type:"button",class:"btn",onclick:famCriar},t("fam_criar")));
+    if(FAM.painel!=="juntar")c.append(el("button",{type:"button",class:"btn sec",onclick:()=>{FAM.painel="juntar";desenha();setTimeout(()=>document.getElementById("famCodigo")?.focus(),30)}},t("fam_juntar_codigo")));
+    else{const f=el("form",{onsubmit:e=>{e.preventDefault();famJuntar(new FormData(f).get("c"))}},
+      el("label",{class:"f",for:"famCodigo"},t("fam_codigo_campo"),el("input",{id:"famCodigo",name:"c",autocomplete:"off",spellcheck:"false"})),
+      el("div",{class:"row"},el("button",{type:"button",class:"btn sec",onclick:()=>{FAM.painel="";desenha()}},t("cancelar")),el("button",{type:"submit",class:"btn"},t("fam_juntar"))));
+      c.append(f)}
+    return c}
+  c.append(el("p",{id:"famEstado",class:"privado",role:"status"},famTextoEstado()),
+    el("div",{class:"row"},
+      el("button",{type:"button",class:"btn sec","aria-expanded":String(FAM.painel==="link"),onclick:()=>{FAM.painel=FAM.painel==="link"?"":"link";desenha()}},t("fam_mostrar_link")),
+      el("button",{type:"button",class:"btn sec","aria-expanded":String(FAM.painel==="codigo"),onclick:async()=>{if(FAM.painel==="codigo"){FAM.painel="";desenha();return}FAM.codigo=await F.codigoRecuperacao();FAM.painel="codigo";desenha()}},t("fam_mostrar_codigo"))));
+  if(FAM.painel==="link")c.append(el("div",{class:"aviso"},el("p",{class:"nota",style:"margin:0 0 8px"},t("fam_link_nota")),
+    el("div",{class:"membro"},el("input",{id:"famLink",readonly:true,value:F.link(),"aria-label":t("fam_link")}),
+      el("button",{type:"button",class:"btn",style:"width:auto;flex:0 0 auto;height:auto",onclick:famCopiar},t("fam_copiar")))));
+  if(FAM.painel==="codigo"&&FAM.codigo)c.append(el("div",{class:"aviso"},el("b",{},t("fam_codigo_rec")),
+    el("p",{id:"famRec",class:"num",style:"font:700 1.02rem/1.7 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;margin:6px 0"},FAM.codigo),
+    el("p",{class:"nota",style:"margin:0"},t("fam_codigo_nota"))));
+  if(FAM.confirma==="renovar")c.append(el("div",{class:"aviso"},t("fam_renovar_aviso"),el("div",{class:"row",style:"margin-top:8px"},
+    el("button",{type:"button",class:"btn sec",onclick:()=>{FAM.confirma="";desenha()}},t("cancelar")),el("button",{type:"button",class:"btn",onclick:famRenovar},t("fam_sim_renovar")))));
+  else if(FAM.confirma==="sair")c.append(el("div",{class:"aviso"},t("fam_sair_aviso"),el("div",{class:"row",style:"margin-top:8px"},
+    el("button",{type:"button",class:"btn sec",onclick:()=>{FAM.confirma="";desenha()}},t("cancelar")),el("button",{type:"button",class:"btn perigo",onclick:()=>{famSaiLocal();toast(t("t_saiu"));desenha()}},t("fam_sim_sair")))));
+  else c.append(el("div",{class:"row"},
+    el("button",{type:"button",class:"btn sec",onclick:()=>{FAM.confirma="renovar";desenha()}},t("fam_renovar")),
+    el("button",{type:"button",class:"btn sec",onclick:()=>{FAM.confirma="sair";desenha()}},t("fam_sair"))));
+  return c}
+/* convite aberto (#familia=…): pergunta dentro da página e só depois limpa o endereço */
+function famFechaConvite(){FAM.convite=null;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function famConvite(){const F=famLib(),c=el("section",{class:"card",id:"famConvite"},el("h2",{},t("conv_tit")));
+  const nao=el("button",{type:"button",class:"btn sec",onclick:()=>{famFechaConvite();desenha()}},t("conv_nao"));
+  if(!F||FAM.servidor===false){c.append(el("p",{class:"nota"},t("fam_breve")),nao);return c}
+  if(famLigada()){c.append(el("p",{class:"aviso"},t("conv_outra")),nao);return c}
+  c.append(el("p",{class:"nota"},t("conv_txt",{app:t("app")})),el("div",{class:"row"},nao,
+    el("button",{type:"button",class:"btn",onclick:async()=>{const conv=FAM.convite;if(await famJuntar(conv)){famFechaConvite();desenha()}}},t("conv_sim"))));
+  return c}
+async function famInicio(){const F=famLib();if(!F)return;
+  if(FAM.convite&&famLigada()){const l=F.link();if(FAM.convite.includes(l.slice(l.indexOf("#")+1)))famFechaConvite()}  // o convite é da família em que já está
+  FAM.servidor=await F.disponivel();
+  if(!famOcupado())desenha();
+  if(famLigada()){famMarca();famSinc()}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")famSinc()});
+window.addEventListener("online",async()=>{const F=famLib();if(F&&FAM.servidor!==true)FAM.servidor=await F.disponivel();famSinc()});
+setInterval(famMostraEstado,30000);
 
 /* ---------- desenhar ---------- */
 function desenha(){desenhaTopo();const v=document.getElementById("vista");
   const partes=!S.cfg?vistaSetup():S.vista==="form"?vistaForm():S.vista==="casa"?vistaCasa():S.vista==="compras"?vistaCompras():S.vista==="plano"?vistaPlano():S.vista==="historico"?vistaHistorico():vistaMes();
-  v.replaceChildren(el("div",{style:"display:flex;flex-direction:column;gap:14px"},...partes));
+  v.replaceChildren(el("div",{style:"display:flex;flex-direction:column;gap:14px"},...(FAM.convite?[famConvite()]:[]),...partes));
   document.getElementById("fab").hidden=!S.cfg||S.vista!=="mes";
   document.querySelector(".mes").hidden=!S.cfg||!["mes","compras","historico"].includes(S.vista)}
 document.getElementById("mAnt").onclick=()=>{S.mes=mudaMes(S.mes,-1);S.apagar=null;desenha()};
 document.getElementById("mSeg").onclick=()=>{S.mes=mudaMes(S.mes,1);S.apagar=null;desenha()};
 document.getElementById("fab").onclick=()=>abreForm();
-try{localStorage.setItem("nm2_t","1");localStorage.removeItem("nm2_t")}catch(e){aviso("Este navegador não está a deixar guardar (modo privado?). O que registar pode perder-se ao fechar.")}
-desenha();
+try{localStorage.setItem("nm2_t","1");localStorage.removeItem("nm2_t")}catch(e){aviso(t("aviso_sem_guardar"))}
+aplicaLingua();desenha();famInicio();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "972980df131245919653605cc031fd6a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

@@ -1,6 +1,7 @@
 # Família369 — partilhar os dados de uma app em família, sem o servidor ver nada
 
-Primeira app a usar: **Mês 369** (`experimentar/nossomes/`). Ainda **não está ligada** à app nem no ar.
+Primeira app a usar: **Mês 369** (`experimentar/nossomes/`). Neste ramo já está **ligada à app** (cartão
+«Partilhar com a família» no separador Plano). **Ainda não está no ar.**
 
 ## Como funciona (em simples)
 
@@ -29,9 +30,11 @@ registo é cada caixa. Os testes confirmam isto procurando «Leite» (e outras p
 |---|---|
 | `familia369/familia369.js` | Biblioteca do navegador (`window.Familia369`), sem dependências |
 | `functions/api/familia/[[rota]].js` | API no Cloudflare Pages Functions, com a base D1 `DB` |
-| `familia369/schema.sql` | Cria as tabelas `familias` e `mudancas` |
+| `familia369/schema.sql` | Cria as tabelas `familias`, `mudancas`, `limites` e `sais` |
+| `api/familia/estado` | Ficheiro estático `{"servidor":false}`: no GitHub Pages a app sabe logo que não há servidor (no Cloudflare a Function responde antes dele) |
 | `wrangler.toml` | Liga a D1 ao site (o `database_id` lá está é **de exemplo**) |
-| `familia369/testes/testar.py` | Testes com Playwright + Chrome contra o wrangler local |
+| `familia369/testes/testar.py` | Testes com Playwright + Chrome contra o wrangler local (biblioteca, servidor e app) |
+| `familia369/testes/testar_nossomes.py` | Os testes de sempre da app Mês 369, contra a cópia deste ramo |
 
 ### A biblioteca, para quem liga a app
 
@@ -42,6 +45,9 @@ await Familia369.enviar([{ id, col, upd, del, dados }])  // → {enviados, pende
 await Familia369.receber(aplicar)                   // → registos que mudaram
 await Familia369.codigoRecuperacao()                // → «ABCDE-FGHJK-…» (16 grupos de 5)
 Familia369.estado()                                 // → {ligada, pendentes, …}
+await Familia369.disponivel()                       // → true / false (sem servidor) / null (sem internet)
+await Familia369.renovar(todosOsRegistos)           // → {link, antigaApagada}: chave nova
+await Familia369.apagarFamilia()                    // apaga a família no servidor e sai
 Familia369.sair()
 ```
 
@@ -56,11 +62,33 @@ Familia369.sair()
 - O código de recuperação aceita minúsculas, espaços e traços, e tem uma verificação:
   uma letra trocada é apanhada logo no telemóvel.
 
+### Como a app Mês 369 a usa
+
+- Cada registo das listas (`movs`, `compras`, `tarefas`, `encomendas`) ganha `upd`. O `cfg`
+  (membros, moeda, plano) vai como um registo só (`cfg`/`cfg`) e a memória da app como um registo
+  por sugestão (`mem_compras`, `mem_notas`).
+- A app guarda em `nm2_sinc` a «impressão digital» da última versão de cada registo; depois de cada
+  gravação compara e envia só o que mudou (apagados vão como lápides `del:true`). A fila fica gravada
+  logo; o envio sai 3 s depois, ao abrir a app e ao voltar a ela (`visibilitychange`, `online`).
+- O que chega de outros telemóveis passa **pelas mesmas verificações da «Repor uma cópia»** (ids e
+  pessoas com `ident()`, números limitados, textos só como texto, mapas `Object.create(null)`).
+  Um teste manda registos maus (`__proto__`, `<img onerror>`, cor e moeda inventadas) e confirma.
+- «Apagar tudo» sai da família **só neste telemóvel** (não apaga nada aos outros).
+  «Repor uma cópia» dentro de uma família envia a cópia para todos (incluindo o que ela apaga).
+- Sem servidor (GitHub Pages) o cartão diz «chega em breve» e a app funciona como antes.
+
 ### Limites do servidor
 
 Caixa até 64 KB · até 500 caixas por pedido · até 50 MB por família · só JSON ·
 CORS só para `algo369.com` e `localhost` (e o próprio endereço, p. ex. pré-visualização do Pages).
 Não há registos (logs) com conteúdo.
+
+**Criar famílias: até 10 por IP e por hora** (muda-se com a variável `LIMITE_CRIAR_HORA`). O IP
+(`CF-Connecting-IP`) **nunca é guardado**: guarda-se só `SHA-256(IP | hora | sal)`, com um sal
+ao acaso por hora (tabela `sais`) que é apagado ao fim de duas horas — depois disso nem nós
+conseguimos ligar a contagem a um IP. Acima do limite: `429 {"erro":"limite"}`.
+
+**Apagar a família**: `DELETE /api/familia/<id>` com o token apaga a família e todas as caixas.
 
 ## O que o Rui tem de fazer para pôr no ar
 
@@ -73,7 +101,7 @@ erro — a app deve tratá-lo como «sem servidor».
    (ou no painel: *Storage & Databases › D1 › Create*, nome `familia369`).
 2. **Copiar o ID** que aparece (`database_id`) para o `wrangler.toml`, no lugar de
    `00000000-0000-0000-0000-000000000000`.
-3. **Criar as tabelas**:
+3. **Criar as tabelas** (as quatro, incluindo `limites` e `sais`):
    `npx wrangler d1 execute familia369 --remote --file=familia369/schema.sql`
 4. **Ligação (binding)**: com o `wrangler.toml` no repositório o Pages usa-o sozinho (nome `DB`).
    Se o painel pedir, em *Pages › algo369 › Definições › Ligações*: D1, nome `DB`, base `familia369`.
@@ -90,22 +118,19 @@ Testar no PC antes: `python familia369/testes/testar.py` (precisa de Node, Pytho
   servidor não ver nada. Por isso: imprimir o código de recuperação e guardá-lo em casa.
 - **Quem sai continua a saber o código.** Uma pessoa que sai da família (separação, telemóvel
   perdido ou roubado) ainda pode ler o que for escrito depois, se ficar com o código antigo.
-  A saída a sério precisa de **chave nova**. Ainda não está automático; na próxima versão:
-  1. um dos que ficam carrega em «Renovar a família»: cria uma família nova (código novo) e
-     envia para lá tudo o que tem;
-  2. o link novo é passado aos que ficam **por fora** (em pessoa ou por mensagem) — nunca pela
-     família antiga, que quem saiu ainda consegue ler;
-  3. os que ficam entram no link novo e a app apaga o código antigo;
-  4. a família antiga é apagada do servidor (falta um pedido «apagar família», com o token).
+  A saída a sério precisa de **chave nova**: botão «Renovar a chave» no cartão.
+  1. cria uma família nova (código novo) e envia para lá tudo o que este telemóvel tem;
+  2. só se tudo chegar ao servidor é que apaga a família antiga (se falhar, fica tudo como estava);
+  3. os outros telemóveis veem «Esta família já não existe no servidor (alguém renovou a chave)» e têm de entrar com o link novo, que
+     tem de lhes chegar **por fora** (em pessoa ou por mensagem) — nunca pela família antiga.
   O que quem saiu já tinha no telemóvel fica com ele: isso nenhuma chave nova desfaz.
-  Hoje, o mesmo resultado faz-se à mão: todos «Sair», um cria família nova, os outros entram.
 - **Os 50 MB enchem devagar mas enchem**: cada mudança fica guardada (o servidor não sabe
   quais são versões antigas do mesmo registo, por isso não as pode limpar). Uma família normal
   leva anos a chegar lá; «Renovar a família» também limpa (só leva o estado atual).
 - **Hora errada no telemóvel**: o «mais recente» usa o relógio de cada aparelho. Um telemóvel
   com a hora muito adiantada ganha os conflitos até a hora real o alcançar.
-- **Criar sem internet**: o link funciona, mas os outros só conseguem entrar depois de o
-  telemóvel que criou a família se ligar à internet uma vez.
-- **Criar famílias não tem limite por pessoa**: alguém pode criar muitas famílias vazias.
-  Se isso acontecer, juntar um limite por IP (como nos gostos da loja) ou o Turnstile.
+- **O limite de criação é por IP**: muitas pessoas atrás do mesmo IP (escola, empresa) partilham as
+  10 por hora; quem tem muitos IPs passa à frente. Se houver abuso a sério, juntar o Turnstile.
+- **Criar e entrar precisam de internet** na app (para não dar um link que ainda não funciona).
+- **Depois de entrar** a app não pergunta «quem és tu?»: fica a primeira pessoa escolhida no topo.
 - O servidor vê o tamanho e a hora das caixas (quanto e quando a família usa a app), não o conteúdo.

@@ -24,3 +24,17 @@ CREATE TABLE IF NOT EXISTS mudancas (
 );
 
 CREATE INDEX IF NOT EXISTS mudancas_fid_seq ON mudancas (fid, seq);
+
+-- Limite de famílias novas por IP e por hora. O IP NUNCA é guardado:
+--   chave = SHA-256(IP + hora + sal da hora); a linha expira no fim da hora.
+CREATE TABLE IF NOT EXISTS limites (
+  chave  TEXT PRIMARY KEY,
+  n      INTEGER NOT NULL,
+  expira INTEGER NOT NULL
+);
+
+-- Um sal aleatório por hora; apaga-se ao fim de 2 horas, e então as chaves antigas já não voltam a dar o IP.
+CREATE TABLE IF NOT EXISTS sais (
+  hora INTEGER PRIMARY KEY,
+  sal  TEXT NOT NULL
+);

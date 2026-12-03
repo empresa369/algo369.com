@@ -15,7 +15,10 @@
      await Familia369.juntar(linkOuCodigo, aplicar)          → entra e recebe o que já existe
      await Familia369.enviar([{id, col, upd, del, dados}])   → {enviados, pendentes, erro?}
      await Familia369.receber(aplicar)                       → lista de registos que ganharam
-     Familia369.codigoRecuperacao()                          → texto para copiar/imprimir
+     Familia369.codigoRecuperacao()                          → texto para copiar/imprimir (Promise)
+     await Familia369.disponivel()                           → o servidor existe? (true / false / null sem rede)
+     await Familia369.renovar(registosTodos)                 → chave nova quando alguém sai; devolve o link novo
+     await Familia369.apagarFamilia()                        → apaga a família no servidor e sai
      Familia369.sair()
    «aplicar(lista)» (opcional) é chamada com os registos vencedores ANTES de a biblioteca dar a receção
    por concluída: se a app falhar a gravar (lançar erro), a mesma receção repete-se da próxima vez. */
@@ -186,7 +189,11 @@
 
   /* ---------- servidor ---------- */
 
+  const semRede = () => typeof navigator !== "undefined" && navigator.onLine === false;
+
   async function pedido(metodo, caminho, corpo, token) {
+    // o navegador já sabe que não há rede: nem tenta (poupa bateria e erros na consola)
+    if (semRede()) throw erro("sem_rede", "Sem ligação ao servidor. Fica guardado e segue quando houver internet.");
     const h = {};
     if (token) h.authorization = "Bearer " + token;
     if (corpo !== undefined) h["content-type"] = "application/json";
@@ -260,10 +267,10 @@
     try { return await emCurso; } finally { emCurso = null; }
   };
 
-  // registos: um ou uma lista de {id, col, upd (ms), del?, dados}
-  F.enviar = async function (registos) {
+  // valida e normaliza {id, col, upd (ms), del?, dados}; lança erro antes de mexer em alguma coisa
+  function preparar(registos) {
     const lista = Array.isArray(registos) ? registos : [registos];
-    const limpos = lista.map((r) => {
+    return lista.map((r) => {
       if (!r || typeof r.id !== "string" || !r.id || typeof r.col !== "string" || !r.col || typeof r.upd !== "number" || !isFinite(r.upd))
         throw erro("registo_invalido", "Cada registo precisa de id e col (texto) e upd (número, em milissegundos).");
       const limpo = { id: r.id, col: r.col, upd: r.upd, del: !!r.del, dados: r.del ? null : (r.dados === undefined ? null : r.dados) };
@@ -272,12 +279,23 @@
       if (tam > LIMITE_BLOB) throw erro("grande_demais", "Este registo é grande demais para sincronizar (máximo 64 KB).");
       return limpo;
     });
-    const e = exigirEstado();
+  }
+
+  function porNaFila(e, limpos) {
     for (const r of limpos) {
       const k = chaveRegisto(r), v = versao(r);
       if (maisNova(v, e.versoes[k])) { e.versoes[k] = v; e.pendentes[k] = r; }
     }
+  }
+
+  // registos: um ou uma lista de {id, col, upd (ms), del?, dados}
+  // opcoes.soFila: só guarda na fila (já fica no aparelho); o envio fica para F.enviarPendentes() / F.receber()
+  F.enviar = async function (registos, opcoes) {
+    const limpos = preparar(registos);
+    const e = exigirEstado();
+    porNaFila(e, limpos);
     gravarEstado(e);
+    if (opcoes && opcoes.soFila) return { enviados: 0, pendentes: Object.keys(e.pendentes).length };
     return F.enviarPendentes();
   };
 
@@ -324,7 +342,9 @@
     if (lerEstado()) throw erro("ja_em_familia", "Este aparelho já está numa família nesta app. Saia primeiro.");
     const bruto = crypto.getRandomValues(new Uint8Array(48)); // familiaId (16) + segredo (32)
     gravarEstado({ v: 1, codigo: b64url(bruto), seq: 0, registada: false, versoes: {}, pendentes: {} });
-    await F.enviarPendentes(); // regista no servidor; sem rede, fica para o próximo envio
+    // regista no servidor; sem rede, fica para o próximo envio; se o servidor recusar (p. ex. limite por hora), desfaz
+    const r = await F.enviarPendentes();
+    if (r.erro && r.erro !== "sem_rede") { F.sair(); throw erro(r.erro, "O servidor recusou criar a família.", 0); }
     return F.link();
   };
 
@@ -368,6 +388,51 @@
       if (x.codigo === "sem_rede") return []; // fica na família; recebe quando houver rede
       throw x;
     }
+  };
+
+  // o servidor desta app existe? true = sim; false = não (p. ex. GitHub Pages); null = sem rede (não se sabe)
+  F.disponivel = async function () {
+    if (semRede()) return null;
+    try {
+      const r = await fetch(F.api + "/estado", { cache: "no-store", credentials: "omit" });
+      if (!r.ok) return false;
+      const j = await r.json();
+      return !!(j && j.servidor === true);
+    } catch (x) {
+      return semRede() ? null : false;
+    }
+  };
+
+  // apaga a família no servidor (todas as caixas) e sai neste aparelho; os dados da app ficam
+  F.apagarFamilia = async function () {
+    const e = exigirEstado();
+    const d = await derivar(e.codigo);
+    await pedido("DELETE", "/" + d.fid, undefined, d.token);
+    F.sair();
+  };
+
+  // chave nova quando alguém sai: família nova com código novo, reenvia tudo cifrado com a chave nova
+  // e apaga a família antiga do servidor. Devolve {link, antigaApagada}. Precisa de internet.
+  // registos = o estado atual completo da app ({id, col, upd, del?, dados}).
+  F.renovar = async function (registos) {
+    const limpos = preparar(registos);
+    const velho = exigirEstado();
+    const bruto = crypto.getRandomValues(new Uint8Array(48));
+    const novo = { v: 1, codigo: b64url(bruto), seq: 0, registada: false, versoes: {}, pendentes: {} };
+    porNaFila(novo, limpos);
+    gravarEstado(novo);
+    const r = await F.enviarPendentes();
+    if (r.erro || r.pendentes) {
+      // não chegou tudo ao servidor: volta à família antiga, para ninguém ficar com metade
+      gravarEstado(velho);
+      throw erro(r.erro || "incompleto", "A renovação não chegou ao servidor. Nada mudou; tente outra vez com internet.");
+    }
+    let antigaApagada = true;
+    try {
+      const dv = await derivar(velho.codigo);
+      await pedido("DELETE", "/" + dv.fid, undefined, dv.token);
+    } catch (x) { antigaApagada = false; }
+    return { link: F.link(), antigaApagada };
   };
 
   F.sair = function () {
