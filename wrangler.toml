@@ -9,4 +9,4 @@ compatibility_date = "2025-11-01"
 binding = "DB"
 database_name = "familia369"
 # ID da base: criar com «npx wrangler d1 create familia369» (ou no painel) e colar aqui o ID, no lugar do exemplo
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "11e2186e-6cc1-4e89-876e-9f5f23b0fb79"
