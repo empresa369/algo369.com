@@ -7,6 +7,6 @@ compatibility_date = "2025-11-01"
 [[kv_namespaces]]
 binding = "GOSTOS"
 # ID do KV: criar no painel (Workers e Pages > KV > criar «GOSTOS») e colar aqui o ID, no lugar do texto entre aspas
-id = "PREENCHER_COM_O_ID_DO_KV"
+id = "965ade48ae1b4f8480f4eb15762eb6c9"
 
 # O secret CHAVE_RELATORIO NÃO vai aqui: cria-se no painel (Pages > algo369 > Definições > Variáveis e secrets).
