@@ -3,8 +3,9 @@
    - Página: primeiro a rede (para ver sempre a versão nova); sem rede, a cópia guardada.
    - Imagens e ficheiros do próprio site: primeiro a cópia guardada; atualiza-se em segundo plano.
    - Pedidos a outros domínios (Gumroad, Amazon, letras do Google): não são tocados.
+   - /api/ (gostos ❤️): nunca é guardado; vai sempre à rede (a regra de caminhos mais abaixo não o inclui e os POST são ignorados).
    Ao mudar a lista abaixo ou a página, sobe a versão para limpar as cópias antigas. */
-var VERSAO = "loja369-v12";
+var VERSAO = "loja369-v13";
 var GUARDAR = [
   "/loja/",
   "/loja/manifest.webmanifest",

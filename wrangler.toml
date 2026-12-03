@@ -1,0 +1,12 @@
+# Cloudflare Pages · algo369.com (site estático na raiz, sem build) + Functions em functions/ (gostos da loja)
+# Com este ficheiro no repositório, o Cloudflare usa ESTAS ligações (bindings) e não as do painel.
+name = "algo369"
+pages_build_output_dir = "."
+compatibility_date = "2025-11-01"
+
+[[kv_namespaces]]
+binding = "GOSTOS"
+# ID do KV: criar no painel (Workers e Pages > KV > criar «GOSTOS») e colar aqui o ID, no lugar do texto entre aspas
+id = "PREENCHER_COM_O_ID_DO_KV"
+
+# O secret CHAVE_RELATORIO NÃO vai aqui: cria-se no painel (Pages > algo369 > Definições > Variáveis e secrets).
