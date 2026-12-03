@@ -1,12 +1,18 @@
-# Cloudflare Pages · algo369.com (site estático na raiz, sem build) + Functions em functions/ (gostos da loja)
+# Cloudflare Pages · algo369.com (site estático na raiz, sem build) + Functions em functions/ (gostos da loja e Família369)
 # Com este ficheiro no repositório, o Cloudflare usa ESTAS ligações (bindings) e não as do painel.
 name = "algo369"
 pages_build_output_dir = "."
 compatibility_date = "2025-11-01"
 
+# Loja 369: gostos (❤️)
 [[kv_namespaces]]
 binding = "GOSTOS"
-# ID do KV: criar no painel (Workers e Pages > KV > criar «GOSTOS») e colar aqui o ID, no lugar do texto entre aspas
 id = "965ade48ae1b4f8480f4eb15762eb6c9"
 
-# O secret CHAVE_RELATORIO NÃO vai aqui: cria-se no painel (Pages > algo369 > Definições > Variáveis e secrets).
+# Família369: base D1 com as mudanças CIFRADAS das famílias (o servidor nunca vê os dados)
+[[d1_databases]]
+binding = "DB"
+database_name = "familia369"
+database_id = "11e2186e-6cc1-4e89-876e-9f5f23b0fb79"
+
+# O secret CHAVE_RELATORIO NÃO vai aqui: está guardado no Cloudflare (pages secret, produção e testes).
