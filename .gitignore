@@ -1,1 +1,3 @@
+# estado local do «wrangler pages dev» (testes das Functions); nunca vai para o site
 .wrangler/
+node_modules/

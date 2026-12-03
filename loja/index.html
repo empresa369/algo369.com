@@ -132,6 +132,8 @@ figure.ia{margin:0}
 .chip:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
 .chip[aria-current="true"]{background:var(--p);border-color:var(--p);color:#fff}
 .chip[aria-current="true"] span{color:#e6defc}
+.chip small{color:var(--mut);font-size:12px}
+.chip[aria-current="true"] small{color:#e6defc}
 .resultado{margin:8px 0 0;font-size:13px;color:var(--mut)}
 
 /* secções */
@@ -298,6 +300,19 @@ h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(
 .vazio button{margin-top:14px;background:none;border:1px solid var(--border);color:var(--tx);border-radius:99px;padding:8px 18px;font:500 14px Inter,system-ui,sans-serif;cursor:pointer}
 .nota{font-size:14px;color:var(--mut);max-width:70ch;margin:0 0 12px}
 
+/* ❤️ gostos: canto de cima de cada cartão de produto; área de toque de 44 px; o total só aparece com 10 ou mais */
+.produto .corpo,.item{position:relative}
+.produto h4{padding-right:48px}
+.gosto{position:absolute;top:10px;right:10px;z-index:3;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;height:44px;padding:0 11px;border-radius:99px;border:1px solid var(--border);background:rgba(6,16,30,.8);color:var(--mut);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .16s,border-color .16s}
+.produto.largo .gosto{top:18px;right:18px}
+.item:has(> .foto) .gosto{top:30px;right:30px}  /* cartões com foto: o ❤️ fica dentro da foto, não a cavalo na borda */
+.gosto svg{width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.gosto:hover{color:var(--tx);border-color:#a64d68}
+.gosto[aria-pressed="true"]{color:#ff5d7d;border-color:#7a2f45}
+.gosto[aria-pressed="true"] svg{fill:currentColor}
+.gosto:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.gosto-n{color:var(--tx)}
+
 footer{padding:44px 0 calc(60px + env(safe-area-inset-bottom));color:var(--mut);font-size:14px;border-top:1px solid var(--border)}
 footer .linhas{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:18px}
 footer a{color:var(--mut)}
@@ -399,7 +414,8 @@ footer .linhas + .linhas{margin-top:-8px}
     <symbol id="i-mais" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
     <symbol id="i-partilhar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></symbol>
-    <symbol id="i-instalar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+    <symbol id="i-coracao" viewBox="0 0 24 24"><path d="M12 20.3s-7.6-4.6-9.4-9.3C1.3 7.6 3.5 4.3 7 4.3c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.5 0 5.7 3.3 4.4 6.7-1.8 4.7-9.4 9.3-9.4 9.3z"/></symbol>
+    <symbol id="i-instalar"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
   </defs>
 </svg>
 
@@ -451,6 +467,7 @@ footer .linhas + .linhas{margin-top:-8px}
     </div>
     <nav class="chips" id="filtros" aria-label="Secções da loja">
       <a class="chip" href="#topo-loja" data-f="tudo" aria-current="true">Tudo</a>
+      <a class="chip" href="#favoritos" data-f="favoritos">❤️ Os meus favoritos <small id="n-fav" hidden></small></a>
       <a class="chip" href="#produtos" data-f="produtos">Os nossos produtos <span>13</span></a>
       <a class="chip" href="#apps" data-f="apps">Apps <span>2</span></a>
       <a class="chip" href="#servicos" data-f="servicos">Serviços <span>4</span></a>
@@ -785,37 +802,37 @@ footer .linhas + .linhas{margin-top:-8px}
     <figure class="ia sec-img"><img src="../img/loja/secao-casa.webp" alt="Uma taça de pipocas e duas canecas de chocolate quente em cima de uma manta de malha, num sofá, à noite" width="752" height="501" loading="lazy" decoding="async"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA, não mostra os produtos à venda</figcaption></figure>
   </div>
   <div class="itens">
-    <article class="item" data-card>
+    <article class="item" data-card="levoit-core-mini">
       <span class="ico" aria-hidden="true"><svg><use href="#i-casa"/></svg></span>
       <h3>Purificador de ar LEVOIT Core Mini</h3>
       <p>Pequeno, para o quarto: um aparelho bom no sítio certo vale mais do que um enorme na sala.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0CCJFDLMP?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="bedsure-manta">
       <img class="foto" src="../img/produtos/bedsure-manta-polar.webp" alt="Manta polar Bedsure cinzenta num sofá" width="640" height="640" loading="lazy" decoding="async"><span class="credito">Foto: Bedsure, com autorização</span>
       <h3>Manta polar BEDSURE, 150 × 200 cm</h3>
       <p>Grande o suficiente para duas pessoas no sofá.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B077D36MPP?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="bodum-pavina">
       <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
       <h3>2 copos de parede dupla Bodum PAVINA, 0,35 L</h3>
       <p>Para o chocolate quente: a parede dupla guarda o calor dentro e o copo aquece menos por fora.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B00076ZD36?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="avental-kami">
       <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
       <h3>Avental de linho Linen &amp; Cotton «Kami»</h3>
       <p>Avental de linho com dois bolsos, para cozinhar e para servir.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B073R19BZX?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="tabua-oliveira">
       <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
       <h3>Tábua de oliveira SOLTAKO, com pega</h3>
       <p>Serve para cortar e para pôr queijo ou pão na mesa.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B08LW4LKWF?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="moinho-cole-mason">
       <span class="ico" aria-hidden="true"><svg><use href="#i-cozinha"/></svg></span>
       <h3>Moinho de pimenta Cole &amp; Mason Derwent</h3>
       <p>Moagem regulável, para ter pimenta acabada de moer à mesa.</p>
@@ -832,13 +849,13 @@ footer .linhas + .linhas{margin-top:-8px}
   <h2 id="t-tec">Tecnologia e casa inteligente</h2>
   <p class="intro">Aparelhos que fazem um trabalho concreto no dia a dia, sem complicar.</p>
   <div class="itens">
-    <article class="item" data-card>
+    <article class="item" data-card="oura-ring-5">
       <span class="ico" aria-hidden="true"><svg><use href="#i-tec"/></svg></span>
       <h3>Oura Ring 5</h3>
       <p>Um anel discreto que regista o sono e a rotina do dia, sem ecrã no pulso (escolhe a cor e o tamanho na página).</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0GRK1N94H?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="philips-lumea">
       <span class="ico" aria-hidden="true"><svg><use href="#i-tec"/></svg></span>
       <h3>Philips Lumea 9000 BRI938/00</h3>
       <p>Para a depilação em casa com luz pulsada (IPL), ao teu ritmo (a página diz para que tons de pele e cores de pelo serve).</p>
@@ -849,7 +866,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="grupo" id="pearl">
     <div class="marca-cab"><h3>PEARL</h3><p>Produtos da PEARL, com as fotos oficiais usadas com autorização da marca.</p></div>
     <div class="itens">
-      <article class="item" data-card>
+      <article class="item" data-card="pipoqueira-rosenstein">
         <img class="foto" src="../img/produtos/rosenstein-pipoqueira.webp" alt="Pipoqueira retro vermelha cheia de pipocas" width="640" height="640" loading="lazy" decoding="async"><span class="credito">Foto: PEARL / Rosenstein &amp; Söhne, com autorização</span>
         <h4>Pipoqueira de ar quente Rosenstein &amp; Söhne XL</h4>
         <p>Pipocas feitas na hora com ar quente, sem óleo.</p>
@@ -877,7 +894,7 @@ footer .linhas + .linhas{margin-top:-8px}
     <figure class="ia sec-img"><img src="../img/loja/secao-viagem.webp" alt="Uma mala aberta em cima de uma cama, com roupa enrolada, chapéu de palha, óculos de sol, um mapa, uma máquina fotográfica e uma carteira" width="752" height="501" loading="lazy" decoding="async"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA, não mostra os produtos à venda</figcaption></figure>
   </div>
   <div class="itens">
-    <article class="item" data-card>
+    <article class="item" data-card="simbye-esim">
       <span class="ico" aria-hidden="true"><svg><use href="#i-viagem"/></svg></span>
       <h3>eSIM Simbye</h3>
       <p>Um eSIM com dados móveis para mais de 190 países: compras na app ou no site, instalas no telemóvel antes de viajar e ficas ligado quando chegas, sem trocar de cartão SIM. Com o código <strong>ALGO15</strong> tens 15&nbsp;% de desconto nos eSIMs (não vale para números de telefone nem carregamentos e não se junta a outros códigos). Confirma antes se o teu telemóvel aceita eSIM.</p>
@@ -899,25 +916,25 @@ footer .linhas + .linhas{margin-top:-8px}
     <figure class="ia sec-img"><img src="../img/loja/secao-familia.webp" alt="Mãos de um adulto e de duas crianças à volta de um jogo de tabuleiro de madeira, com os dados no ar" width="752" height="501" loading="lazy" decoding="async"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA, não mostra os produtos à venda</figcaption></figure>
   </div>
   <div class="itens">
-    <article class="item" data-card>
+    <article class="item" data-card="dobble">
       <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
       <h3>Dobble Classic</h3>
       <p>Rápido, de 2 a 8 jogadores, a partir dos 6 anos, e os miúdos ganham muitas vezes aos adultos.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0CDK1XXV1?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="uno">
       <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
       <h3>UNO</h3>
       <p>O jogo de cartas que toda a família já sabe jogar.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B005I5M2F8?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="qwirkle">
       <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
       <h3>Qwirkle</h3>
       <p>Spiel des Jahres 2011, com peças de madeira e quase sem texto, por isso joga-se em qualquer língua.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B07CLCDJKC?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="ligretto">
       <span class="ico" aria-hidden="true"><svg><use href="#i-jogos"/></svg></span>
       <h3>Ligretto vermelho</h3>
       <p>Todos jogam ao mesmo tempo, durante uns 15 minutos, e juntando caixas de outras cores joga-se até 12.</p>
@@ -939,31 +956,31 @@ footer .linhas + .linhas{margin-top:-8px}
     <figure class="ia sec-img"><img src="../img/loja/secao-foco.webp" alt="Uma secretária calma de manhã, com um caderno aberto com três caixas por assinalar, uma ampulheta, chá e uma planta" width="752" height="501" loading="lazy" decoding="async"><figcaption class="nota-ia">Imagem ilustrativa gerada por IA, não mostra os produtos à venda</figcaption></figure>
   </div>
   <div class="itens">
-    <article class="item" data-card>
+    <article class="item" data-card="time-timer">
       <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
       <h3>Temporizador TIME TIMER Original, 19 × 19 cm</h3>
       <p>Visual e silencioso, com um disco vermelho que vai encolhendo: um bloco de 90 minutos faz-se em 60 + 30.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B08FBJCRMD?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="leuchtturm-a5">
       <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
       <h3>Caderno LEUCHTTURM1917 A5, pontilhado</h3>
       <p>Para o registo do dia e da semana, para quem prefere escrever à mão.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B096WK45W7?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="lamy-safari">
       <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
       <h3>Caneta de tinta permanente LAMY safari</h3>
       <p>Um clássico simples para quem escreve à mão, por exemplo no Diário 369.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B000GPI75O?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="ohropax">
       <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
       <h3>Tampões de cera OHROPAX Classic</h3>
       <p>Silêncio para o bloco de foco, sem pilhas nem app.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B001BWJEXK?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="post-it-cubo">
       <span class="ico" aria-hidden="true"><svg><use href="#i-foco"/></svg></span>
       <h3>Bloco Post-it em cubo, 450 folhas</h3>
       <p>Para a lista das 3 tarefas do dia e para despejar ideias durante o bloco de foco.</p>
@@ -980,19 +997,19 @@ footer .linhas + .linhas{margin-top:-8px}
   <h2 id="t-plantas">Plantas</h2>
   <p class="intro">Ligado aos <a href="../?l=pt#guias">guias</a> da monstera, do aloe vera, da lavanda e da regra do dedo.</p>
   <div class="itens">
-    <article class="item" data-card>
+    <article class="item" data-card="sustee">
       <span class="ico" aria-hidden="true"><svg><use href="#i-plantas"/></svg></span>
       <h3>Indicador de rega Sustee Aquameter</h3>
       <p>A «regra do dedo» num pau: fica no vaso e muda de cor quando a terra está seca.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B0764N9LXZ?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="compo-cactos">
       <span class="ico" aria-hidden="true"><svg><use href="#i-plantas"/></svg></span>
       <h3>Terra para cactos e suculentas COMPO SANA, 5 L</h3>
       <p>Terra que escoa bem, com areia de quartzo, como o aloe vera pede.</p>
       <div class="acao"><a class="botao" href="https://www.amazon.de/dp/B01KZX0AFQ?tag=algo369-21" rel="sponsored noopener" target="_blank">Ver na Amazon<span class="sr"> (abre numa nova janela)</span></a><span class="rotulo">Ligação de afiliado</span></div>
     </article>
-    <article class="item" data-card>
+    <article class="item" data-card="regador-emsa">
       <span class="ico" aria-hidden="true"><svg><use href="#i-plantas"/></svg></span>
       <h3>Regador de interior Emsa, 1,5 L</h3>
       <p>Bico fino para regar bem até sair água pelo fundo, sem molhar a casa.</p>
@@ -1070,11 +1087,13 @@ footer .linhas + .linhas{margin-top:-8px}
   secs.forEach(function(s){var h2=s.querySelector("h2");s.querySelectorAll("[data-card]").forEach(function(c){
     var h=c.querySelector("h3,h4"), f=c.querySelector("p"), g=c.closest(".grupo"), gh=g?g.querySelector("h3"):null;
     c.setAttribute("data-nome",norm((h?h.textContent:"")+" | "+(f?f.textContent:"")+" | "+(gh?gh.textContent:"")+" | "+(g?g.getAttribute("data-busca")||"":"")+" | "+(h2?h2.textContent:"")));});});
+  var vazioTxt=vazio.querySelector("p"), vazioBusca=vazioTxt.textContent;
   function aplicar(){
-    var t=norm(busca.value), total=0;
+    var t=norm(busca.value), total=0, fav=ativo==="favoritos";
     secs.forEach(function(s){
-      var naSec=(ativo==="tudo"||s.getAttribute("data-sec")===ativo), n=0;
-      s.querySelectorAll("[data-card]").forEach(function(c){var ok=naSec&&(!t||c.getAttribute("data-nome").indexOf(t)>-1);c.hidden=!ok;if(ok)n++;});
+      var naSec=(ativo==="tudo"||fav||s.getAttribute("data-sec")===ativo), n=0;
+      /* «Os meus favoritos»: só os cartões com o ❤️ marcado */
+      s.querySelectorAll("[data-card]").forEach(function(c){var ok=naSec&&(!t||c.getAttribute("data-nome").indexOf(t)>-1)&&(!fav||!!c.querySelector('.gosto[aria-pressed="true"]'));c.hidden=!ok;if(ok)n++;});
       s.querySelectorAll(".grupo").forEach(function(g){g.hidden=!g.querySelector("[data-card]:not([hidden])");});
       s.querySelectorAll(".loja-nota").forEach(function(p){p.hidden=!!t;});
       s.hidden=!n; total+=n;
@@ -1082,6 +1101,7 @@ footer .linhas + .linhas{margin-top:-8px}
     /* o aviso completo aparece sempre que há ligações de afiliado à vista, e antes delas */
     aviso.hidden=!secs.some(function(s){return !s.hidden&&s.querySelector('a[rel~="sponsored"]');});
     vazio.hidden=total>0;
+    vazioTxt.textContent=fav&&!t?"Ainda não tens favoritos. Toca no ❤️ de um produto para o guardares aqui.":vazioBusca;
     if(t){res.hidden=false;res.textContent=total===1?"1 produto encontrado":total+" produtos encontrados";}
     else res.hidden=true;
   }
@@ -1091,7 +1111,7 @@ footer .linhas + .linhas{margin-top:-8px}
     chips.forEach(function(c){c.setAttribute("aria-current",c===a?"true":"false");});
     aplicar();
     try{history.replaceState(null,"",ativo==="tudo"?location.pathname+location.search:"#"+ativo);}catch(err){}
-    var alvo=ativo==="tudo"?document.getElementById("topo-loja"):document.getElementById(ativo);
+    var alvo=(ativo==="tudo"||ativo==="favoritos")?document.getElementById("topo-loja"):document.getElementById(ativo);
     var barra=document.querySelector(".ferramentas");
     if(alvo){var y=alvo.getBoundingClientRect().top+window.pageYOffset-(barra?barra.offsetHeight:0)+1;
       if(ativo!=="tudo"||window.pageYOffset>y) window.scrollTo({top:y,behavior:"smooth"});}
@@ -1103,6 +1123,44 @@ footer .linhas + .linhas{margin-top:-8px}
     var alvo=document.getElementById(a.getAttribute("href").slice(1));
     if(alvo&&alvo.closest("[hidden]")){busca.value="";ativo="tudo";chips.forEach(function(c){c.setAttribute("aria-current",c===chips[0]?"true":"false");});aplicar();}
   });});
+})();
+</script>
+<script>
+/* ❤️ gostos: o ❤️ marca e desmarca o produto como favorito; os favoritos ficam só neste browser (localStorage «loja369_gostos»).
+   Com o servidor da loja (Cloudflare Pages), cada ❤️ envia só «+1» ou «-1» neste produto, e o total aparece a partir de 10.
+   Sem servidor (GitHub Pages) a resposta de /api/gostos não traz «X-Gostos» (ou dá 404): ficam só os favoritos, sem erros e sem envios. */
+(function(){
+  var CHAVE="loja369_gostos", favs={}, totais={}, botoes={}, nFav=document.getElementById("n-fav");
+  try{(JSON.parse(localStorage.getItem(CHAVE))||[]).forEach(function(id){favs[id]=1;});}catch(e){}
+  var api=fetch("/api/gostos",{headers:{accept:"application/json"}})
+    .then(function(r){return r.ok&&r.headers.get("X-Gostos")==="1"?r.json():null;})
+    .then(function(t){return t&&typeof t==="object"?t:null;}).catch(function(){return null;});
+  function contar(){var n=Object.keys(botoes).filter(function(id){return favs[id];}).length;nFav.textContent=n;nFav.hidden=!n;}
+  function mostrar(id,n){
+    var b=botoes[id], s=b.querySelector(".gosto-n"); totais[id]=n;
+    if(n>=10){s.innerHTML=n+'<span class="sr"> gostos</span>';s.hidden=false;b.setAttribute("aria-describedby",s.id);}
+    else{s.hidden=true;b.removeAttribute("aria-describedby");}
+  }
+  document.querySelectorAll("main .produto[data-card], main .item[data-card]").forEach(function(c){
+    var id=c.id||c.getAttribute("data-card"), h=c.querySelector("h3,h4"); if(!id||!h) return;
+    var b=document.createElement("button"); b.type="button"; b.className="gosto";
+    b.setAttribute("aria-label","Gostar de "+h.textContent.trim());
+    b.setAttribute("aria-pressed",favs[id]?"true":"false");
+    b.innerHTML='<svg aria-hidden="true"><use href="#i-coracao"/></svg><span class="gosto-n" id="gn-'+id+'" hidden></span>';
+    b.addEventListener("click",function(){
+      var marcar=!favs[id]; if(marcar) favs[id]=1; else delete favs[id];
+      b.setAttribute("aria-pressed",marcar?"true":"false");
+      try{localStorage.setItem(CHAVE,JSON.stringify(Object.keys(favs)));}catch(e){}
+      contar();
+      api.then(function(t){if(!t) return;
+        fetch("/api/gostos",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({produto:id,acao:marcar?"mais":"menos"}),keepalive:true})
+          .then(function(r){if(r.ok) mostrar(id,Math.max(0,(totais[id]||0)+(marcar?1:-1)));}).catch(function(){});
+      });
+    });
+    var dentro=c.querySelector(".corpo")||c; dentro.insertBefore(b,dentro.firstChild); botoes[id]=b;  /* primeiro no cartão: a ordem do Tab segue a do ecrã */
+  });
+  contar();
+  api.then(function(t){if(t) Object.keys(t).forEach(function(id){if(botoes[id]&&typeof t[id]==="number") mostrar(id,t[id]);});});
 })();
 </script>
 <script>
