@@ -4,6 +4,8 @@ name = "algo369"
 pages_build_output_dir = "."
 compatibility_date = "2025-11-01"
 
+# ---------- Produção (ramo main / algo369.com): as ligações do topo ----------
+
 # Loja 369: gostos (❤️)
 [[kv_namespaces]]
 binding = "GOSTOS"
@@ -14,5 +16,18 @@ id = "965ade48ae1b4f8480f4eb15762eb6c9"
 binding = "DB"
 database_name = "familia369"
 database_id = "11e2186e-6cc1-4e89-876e-9f5f23b0fb79"
+
+# ---------- Pré-visualizações: todas as publicações com --branch que não é o de produção ----------
+# As ligações não passam do topo para aqui: o KV e a D1 têm de estar escritos outra vez.
+# A Família369 usa uma base só de testes, para os testes não se misturarem com as famílias reais.
+# O KV dos gostos é o mesmo da produção.
+[[env.preview.kv_namespaces]]
+binding = "GOSTOS"
+id = "965ade48ae1b4f8480f4eb15762eb6c9"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "familia369_testes"
+database_id = "4306181a-07fd-4344-86f6-3cc1ec2cd4eb"
 
 # O secret CHAVE_RELATORIO NÃO vai aqui: está guardado no Cloudflare (pages secret, produção e testes).

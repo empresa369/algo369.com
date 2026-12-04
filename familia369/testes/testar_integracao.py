@@ -1,19 +1,23 @@
-"""Integração do merge: desafios sincronizam na família; a foto do talão fica só no aparelho de quem a tirou."""
+"""Integração do merge: desafios sincronizam na família; a foto do talão fica só no aparelho de quem a tirou.
+Uso: python testar_integracao.py <pasta familia369/testes> [local|https://familia.algo369.pages.dev]"""
 import os, sys, base64, traceback
 os.environ["FAMILIA369_PORTA"] = "8798"
 sys.path.insert(0, sys.argv[1])  # .../site_cf/familia369/testes
 import testar as T
 from playwright.sync_api import sync_playwright
+ALVO = sys.argv[2] if len(sys.argv) > 2 else "local"
+LOCAL = ALVO == "local"
+APP = T.APP_URL if LOCAL else ALVO.rstrip("/") + "/experimentar/nossomes/"
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGP8z0AaYBxVMKpgVAGRCgB2JwEfPpm5gQAAAABJRU5ErkJggg==")
 falhas = []
 def ok(n, c, i=""):
     print(("OK   " if c else "FALHA"), n, i); (None if c else falhas.append(n))
-amb = T.Ambiente()
+amb = T.Ambiente() if LOCAL else None
 try:
-    amb.arrancar()
+    if amb: amb.arrancar()
     with sync_playwright() as p:
         br = p.chromium.launch(channel="chrome", headless=True)
-        ana = T.PessoaApp(br); ana.configurar("Ana", "Bruno"); link = ana.criar_familia()
+        ana = T.PessoaApp(br, APP); ana.configurar("Ana", "Bruno"); link = ana.criar_familia()
         # Ana: gasto com foto + um desafio
         ana.aba("O mês"); ana.page.get_by_role("button", name="+ Registar").click()
         ana.page.locator("#fValor").fill("12"); ana.page.locator("#fFoto").set_input_files(files=[{"name": "t.png", "mimeType": "image/png", "buffer": PNG}])
@@ -25,7 +29,7 @@ try:
         did = ana.dados()["desafios"][0]["id"]
         ok("desafio ganha upd (entra na sincronização)", "upd" in ana.dados()["desafios"][0])
         ana.espera_enviado()
-        bruno = T.PessoaApp(br, T.link_local(link))
+        bruno = T.PessoaApp(br, T.link_local(link) if LOCAL else link)
         bruno.page.get_by_role("button", name="Juntar-me à família").click()
         bruno.page.wait_for_function("() => { const d = JSON.parse(localStorage.getItem('nm2_dados')); return d && d.movs.length === 1 && d.desafios.length === 1 }", timeout=15000)
         d = bruno.dados()
@@ -55,5 +59,5 @@ try:
 except Exception:
     traceback.print_exc(); falhas.append("exceção")
 finally:
-    amb.parar()
+    if amb: amb.parar()
 print("\nFALHAS:", falhas or "nenhuma")
