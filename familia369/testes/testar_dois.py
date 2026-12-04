@@ -9,6 +9,8 @@ from playwright.sync_api import sync_playwright
 ALVO, OUT = sys.argv[2], sys.argv[3]
 os.makedirs(OUT, exist_ok=True)
 LOCAL = ALVO == "local"
+if not LOCAL and not __import__("re").fullmatch(r"https://[a-z0-9-]+\.algo369\.pages\.dev/?", ALVO):
+    sys.exit("Só «local» ou uma pré-visualização https://<ramo>.algo369.pages.dev (usa a D1 de testes). Nunca algo369.com: lá estão as famílias reais.")
 APP = T.APP_URL if LOCAL else ALVO.rstrip("/") + "/experimentar/nossomes/"
 falhas = []
 def ok(n, c, i=""):
