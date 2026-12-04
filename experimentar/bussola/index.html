@@ -455,6 +455,47 @@ body{margin:0}
 .hab-ok input{width:22px;height:22px;margin:0}
 #pct{font-size:1.15rem}
 </style>
+<!--LINGUA369--><style>
+.lg369{position:relative;display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:700;padding:4px 7px;margin-left:-4px;border-radius:999px;background:var(--surface-2);color:var(--ink);white-space:nowrap;flex:none}
+.lg369 select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.top .sync{min-width:0;flex-shrink:1}
+.top #sync-text{overflow:hidden;text-overflow:ellipsis}
+.lg369:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script>
+/* Bússola · seletor de língua (gerado por bussola_i18n/gerar_linguas.py). Todas as línguas usam o mesmo
+   localStorage (mesma origem), por isso trocar de língua mantém os dados. */
+(function(){
+  var L=[{"c": "pt-BR", "f": "index.html", "n": "Português (Brasil)", "s": "BR", "ok": true}, {"c": "pt-PT", "f": "pt-pt.html", "n": "Português (Portugal)", "s": "PT", "ok": true}, {"c": "en", "f": "en.html", "n": "English", "s": "EN", "ok": false}, {"c": "fr", "f": "fr.html", "n": "Français", "s": "FR", "ok": false}, {"c": "de", "f": "de.html", "n": "Deutsch", "s": "DE", "ok": false}, {"c": "it", "f": "it.html", "n": "Italiano", "s": "IT", "ok": false}, {"c": "es", "f": "es.html", "n": "Español", "s": "ES", "ok": false}], K='bussola-lingua', aqui=document.documentElement.lang;
+  var EMBREVE={'pt-BR':'em breve','pt-PT':'em breve','en':'coming soon','fr':'bientôt','de':'bald','it':'presto','es':'pronto'};
+  var ROTULO={'pt-BR':'Idioma','pt-PT':'Língua','en':'Language','fr':'Langue','de':'Sprache','it':'Lingua','es':'Idioma'};
+  function acha(c){for(var i=0;i<L.length;i++)if(L[i].c===c&&L[i].ok)return L[i];return null;}
+  function vai(c){var x=acha(c);if(x&&c!==aqui){location.replace(x.f+location.hash);return true;}return false;}
+  var pref=null,dados=false;
+  try{pref=localStorage.getItem(K);for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('bussola')===0&&k!==K)dados=true;}}catch(e){}
+  if(pref){if(vai(pref))return;}
+  else if(!dados&&/(^|\/)(index\.html)?$/.test(location.pathname)){
+    /* só na morada geral e só para quem ainda não tem dados: escolhe pela língua do telemóvel */
+    var ls=[];try{ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];}catch(e){}
+    for(var j=0;j<ls.length;j++){
+      var t=String(ls[j]||'').toLowerCase(),b=t.split('-')[0],c=null;
+      if(t==='pt-br')c='pt-BR';else if(t==='pt-pt')c='pt-PT';else if(b==='pt')break;
+      else if(acha(b))c=b;
+      if(c){if(vai(c))return;break;}
+    }
+  }
+  function poe(){
+    var top=document.querySelector('header.top .wrap');if(!top||document.getElementById('lg369'))return;
+    var me=acha(aqui)||L[0],lab=document.createElement('label');lab.className='lg369';lab.id='lg369';
+    var sp=document.createElement('span');sp.setAttribute('aria-hidden','true');sp.textContent=me.s+' ▾';lab.appendChild(sp);
+    var s=document.createElement('select');s.setAttribute('aria-label',ROTULO[aqui]||'Língua');
+    L.forEach(function(x){var o=document.createElement('option');o.value=x.c;o.textContent=x.n+(x.ok?'':' · '+(EMBREVE[aqui]||''));if(!x.ok)o.disabled=true;if(x.c===aqui)o.selected=true;s.appendChild(o);});
+    s.addEventListener('change',function(){var x=acha(s.value);if(!x)return;try{localStorage.setItem(K,x.c);}catch(e){}location.href=x.f+location.hash;});
+    lab.appendChild(s);top.appendChild(lab);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poe);else poe();
+})();
+</script><!--/LINGUA369-->
 </head>
 <body>
 
