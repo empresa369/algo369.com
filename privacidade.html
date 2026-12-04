@@ -203,17 +203,18 @@ footer .linhas + .linhas{margin-top:-8px}
 <section id="resumo">
 <div class="env">
   <div class="olho">Em resumo</div>
-  <h2>O essencial em sete linhas</h2>
+  <h2>O essencial em oito linhas</h2>
   <div class="artigos">
     <article class="peca">
       <ul>
         <li><strong>Não usamos cookies</strong>, pixels nem publicidade. O teu browser guarda só a língua que escolheste, na Casa369 o teu projeto e, na loja, os teus favoritos ❤️: fica no teu aparelho e não nos é enviado (do ❤️ só nos chega «+1 neste produto», sem dados pessoais).</li>
-        <li>O site está alojado no <strong>GitHub Pages</strong>. O GitHub regista o teu endereço IP quando visitas uma página.</li>
+        <li>O site está alojado no <strong>Cloudflare Pages</strong>. A Cloudflare recebe o teu endereço IP quando abres uma página.</li>
         <li>Para contar as visitas usamos o <strong>Cloudflare Web Analytics</strong>, sem cookies. A Cloudflare recebe o teu endereço IP, mas declara que o descarta sem o guardar; nós vemos só totais, por exemplo por página e por país.</li>
         <li>Os tipos de letra vêm do <strong>Google Fonts</strong>. Por isso, o teu browser liga-se aos servidores da Google e a Google recebe o teu endereço IP.</li>
         <li>Se nos escreveres para hello@algo369.com, o email passa pelo <strong>Cloudflare</strong> e fica guardado numa caixa <strong>Gmail</strong>.</li>
         <li>Se comprares, a compra e o pagamento são feitos no <strong>Gumroad</strong>, que nos passa os dados da compra. As páginas da loja carregam um pequeno script do Gumroad, para a compra abrir por cima do site: ao abrires essas páginas, o Gumroad recebe o teu endereço IP.</li>
         <li>A <strong>Casa369</strong> vai buscar bibliotecas de programação a dois serviços públicos, <strong>cdnjs</strong> (Cloudflare) e <strong>jsDelivr</strong>, que recebem o teu endereço IP quando a abres.</li>
+        <li>Se partilhares o <strong>Mês 369</strong> com a família, os registos são cifrados no teu aparelho antes de saírem. O nosso servidor guarda os registos em caixas cifradas, que nem nós conseguimos abrir: a chave fica nos aparelhos da família.</li>
       </ul>
     </article>
   </div>
@@ -247,17 +248,17 @@ footer .linhas + .linhas{margin-top:-8px}
 <div class="env">
   <div class="olho">Quando visitas o site</div>
   <h2>O que acontece em cada visita</h2>
-  <p class="intro">O site é um conjunto de páginas estáticas. Não tem contas, formulários nem comentários.</p>
+  <p class="intro">O site é quase todo feito de páginas estáticas. Só o ❤️ da loja e a partilha em família do Mês 369 usam um pequeno programa no servidor. Não tem contas, formulários nem comentários.</p>
   <div class="artigos">
 
     <article class="peca">
-      <h3>Alojamento: GitHub Pages</h3>
-      <p>As páginas são servidas pelo GitHub Pages, um serviço da GitHub, Inc., nos Estados Unidos. Como em qualquer pedido na Internet, o teu browser envia o teu endereço IP, o endereço da página pedida e os cabeçalhos habituais do browser.</p>
-      <p>O GitHub informa que, quando alguém visita um site do GitHub Pages, <strong>regista e guarda o endereço IP do visitante por razões de segurança</strong>, quer o visitante tenha conta no GitHub quer não. Nós não temos acesso a esses registos.</p>
+      <h3>Alojamento: Cloudflare Pages</h3>
+      <p>As páginas são servidas pelo Cloudflare Pages, um serviço da Cloudflare, Inc., nos Estados Unidos, a partir da sua rede de centros de dados. Os pequenos programas do ❤️ e da partilha em família também correm lá. Como em qualquer pedido na Internet, o teu browser envia o teu endereço IP, o endereço da página pedida e os cabeçalhos habituais do browser.</p>
+      <p>A Cloudflare trata estes dados por nossa conta, para entregar as páginas. Segundo a sua política de privacidade, usa-os também para proteger a sua rede, por exemplo, para detetar e bloquear ataques. Nós não guardamos o teu endereço IP; no painel da Cloudflare vemos só totais, como o número de pedidos.</p>
       <ul>
         <li><strong>Para quê:</strong> entregar as páginas e proteger o serviço.</li>
         <li><strong>Fundamento:</strong> o nosso interesse legítimo em ter o site no ar e em segurança (artigo 6.º, n.º 1, alínea f), do RGPD; na nLPD, interesse preponderante, artigo 31.º).</li>
-        <li><strong>Mais informação:</strong> <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">declaração de privacidade do GitHub</a>.</li>
+        <li><strong>Mais informação:</strong> <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">política de privacidade da Cloudflare</a>.</li>
       </ul>
     </article>
 
@@ -339,15 +340,36 @@ footer .linhas + .linhas{margin-top:-8px}
 </div>
 </section>
 
+<section id="familia">
+<div class="env">
+  <div class="olho">Quando partilhas com a família</div>
+  <h2>Partilha em família no Mês 369</h2>
+  <div class="artigos">
+    <article class="peca">
+      <p>A app Mês 369 guarda os teus números só no teu aparelho. Se criares uma família ou entrares numa, a app passa a enviar os registos para o nosso servidor, para chegarem aos outros aparelhos da família.</p>
+      <p><strong>Cifrado de ponta a ponta.</strong> Cada registo é cifrado no teu aparelho (AES-GCM, 256 bits) antes de sair. A chave existe só nos aparelhos da família, no link de convite e no código de recuperação. A parte do link que contém a chave (a que vem depois do «#») não é enviada pelo browser, por isso nunca nos chega. <strong>Nós não conseguimos ler os dados</strong>, e a Cloudflare também não. Quem tiver o link de convite ou o código de recuperação consegue lê-los. Por isso, partilha o link e o código só com quem é da família. A foto do talão nunca sai do aparelho onde a juntaste.</p>
+      <p><strong>O que o servidor guarda</strong>, numa base de dados Cloudflare D1: uma impressão digital (SHA-256) da identificação da família e outra do código de acesso, a data em que a família foi criada e as caixas cifradas, cada uma com a hora a que chegou. Por isso, vemos quantas caixas há, o tamanho de cada uma e quando chegaram, mas não o que contêm: nem nomes, nem valores, nem que tipo de registo é. A família não fica ligada a nenhum nome, email ou endereço IP. No teu aparelho, a app guarda o código da família no armazenamento local do browser.</p>
+      <p><strong>Limite contra abusos.</strong> Cada endereço IP pode criar no máximo 10 famílias por hora. Para as contar, o servidor guarda um código calculado a partir do endereço IP, da hora e de um valor aleatório que muda a cada hora. O endereço IP em si não é guardado. Os códigos só contam durante essa hora. Sempre que alguém cria uma família, o servidor apaga os códigos já expirados e os valores aleatórios com mais de duas horas.</p>
+      <p><strong>Apagar.</strong> Os dados ficam no servidor até a família os apagar. Na app, «Renovar a chave» cria uma família nova, com chave nova, e apaga do servidor a família antiga com todas as suas caixas. «Sair da família» só desliga o teu aparelho: não apaga nada no servidor.</p>
+      <ul>
+        <li><strong>Para quê:</strong> deixar todos os aparelhos da família ver e mudar o mesmo mês.</li>
+        <li><strong>Fundamento:</strong> o teu pedido, ao criares a família ou ao entrares nela (execução do contrato, artigo 6.º, n.º 1, alínea b), do RGPD); no limite por endereço IP, o nosso interesse legítimo em evitar abusos (alínea f)); na nLPD, artigo 31.º.</li>
+        <li><strong>Durante quanto tempo:</strong> até a família apagar os dados. Não há prazo automático.</li>
+      </ul>
+    </article>
+  </div>
+</div>
+</section>
+
 <section id="estrangeiro">
 <div class="env">
   <div class="olho">Para onde vão os dados</div>
   <h2>Destinatários e transferências para o estrangeiro</h2>
   <div class="artigos">
     <article class="peca">
-      <p>Não vendemos nem alugamos dados pessoais. Os únicos destinatários são os fornecedores acima: GitHub, Google, Cloudflare e Gumroad e, só na Casa369, o jsDelivr. A Cloudflare recebe dados em três casos: quando nos escreves, em cada página que abres (para a contagem de visitas) e, na Casa369, através do cdnjs. O GitHub, a Google, a Cloudflare e o Gumroad estão nos <strong>Estados Unidos</strong>.</p>
+      <p>Não vendemos nem alugamos dados pessoais. Os únicos destinatários são os fornecedores acima: Cloudflare, Google e Gumroad e, só na Casa369, o jsDelivr. A Cloudflare recebe dados em vários casos: em cada página que abres (alojamento e contagem de visitas), quando nos escreves, quando usas o ❤️ da loja ou a partilha em família do Mês 369 (aqui, só caixas cifradas) e, na Casa369, através do cdnjs. A Cloudflare, a Google e o Gumroad estão nos <strong>Estados Unidos</strong>.</p>
       <ul>
-        <li><strong>GitHub, Google e Cloudflare</strong> declaram aderir ao Quadro de Privacidade de Dados UE-EUA e ao Quadro de Privacidade de Dados Suíça-EUA (<em>Data Privacy Framework</em>). A Comissão Europeia considera adequada a proteção dada pelas organizações certificadas nesse quadro (Decisão de Execução (UE) 2023/1795). O Conselho Federal suíço faz o mesmo para as organizações certificadas no quadro Suíça-EUA (anexo 1 da Ordenança sobre a Proteção de Dados, OPDo/DSV, RS 235.11).</li>
+        <li><strong>Google e Cloudflare</strong> declaram aderir ao Quadro de Privacidade de Dados UE-EUA e ao Quadro de Privacidade de Dados Suíça-EUA (<em>Data Privacy Framework</em>). A Comissão Europeia considera adequada a proteção dada pelas organizações certificadas nesse quadro (Decisão de Execução (UE) 2023/1795). O Conselho Federal suíço faz o mesmo para as organizações certificadas no quadro Suíça-EUA (anexo 1 da Ordenança sobre a Proteção de Dados, OPDo/DSV, RS 235.11).</li>
         <li><strong>Gumroad</strong> informa que guarda os dados nos Estados Unidos e que, para transferências a partir do Espaço Económico Europeu, usa as cláusulas contratuais-tipo aprovadas pela Comissão Europeia.</li>
       </ul>
     </article>
@@ -384,7 +406,7 @@ footer .linhas + .linhas{margin-top:-8px}
   <div class="artigos">
     <article class="peca">
       <p>Se mudarmos alguma coisa no site que mude o que acontece aos dados, por exemplo passar a alojar os tipos de letra no próprio site ou acrescentar um serviço novo, atualizamos esta página antes ou no mesmo dia.</p>
-      <p class="nota">Última atualização: 29 de novembro de 2026.</p>
+      <p class="nota">Última atualização: 4 de dezembro de 2026.</p>
     </article>
   </div>
 </div>
