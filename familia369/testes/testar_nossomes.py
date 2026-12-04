@@ -218,6 +218,28 @@ with sync_playwright() as p:
     pp.get_by_label("Name 1").fill("Ana"); pp.locator("#lingua").select_option("de")
     ok("seletor no ecrã inicial muda a língua e guarda o que já foi escrito", pp.get_by_role("button", name="Los geht’s").is_visible() and pp.get_by_label("Name 1").input_value() == "Ana")
     cc.close()
+    # mais de 3 desafios no mesmo mês (dois telemóveis da família ao mesmo tempo): contam os 3 escolhidos primeiro, os outros ficam de fora com aviso
+    cc, pp = contexto("pt-PT")
+    pp.get_by_label("Nome 1").fill("Ana"); pp.get_by_label("Nome 2").fill("Bruno"); pp.get_by_role("button", name="Começar").click()
+    pp.evaluate("""() => { const d = JSON.parse(localStorage.getItem('nm2_dados')) || {movs: [], compras: [], tarefas: [], encomendas: [], desafios: [], mem: {compras: {}, notas: {}}}, m = new Date().toISOString().slice(0, 7);
+      const ds = [["e", "semana", "12"], ["b", "comer", "09"], ["d", "poupar", "11"], ["a", "comer", "08"], ["c", "poupar", "10"]];
+      d.desafios = ds.map(([id, tipo, h]) => ({ id: "dz" + id, tipo, mes: m, criado: m + "-01T" + h + ":00:00.000Z", por: "", alvo: tipo === "semana" ? 7 : tipo === "comer" ? 3 + id.charCodeAt(0) - 97 : 100 + id.charCodeAt(0) - 97 }));
+      localStorage.setItem('nm2_dados', JSON.stringify(d)) }""")
+    pp.reload(); pp.get_by_role("tab", name="Desafios").click()
+    contam = pp.locator("section.card").first.locator(".desafio:not(.fora)")
+    ok("5 desafios no mês: só 3 contam", contam.count() == 3, str(contam.count()))
+    ok("contam os 3 escolhidos primeiro", "3 refeições" in contam.nth(0).inner_text() and "4 refeições" in contam.nth(1).inner_text() and "102" in contam.nth(2).inner_text(), " | ".join(contam.all_inner_texts()))
+    ok("aviso com os 2 que ficam de fora", pp.locator("#dFora .desafio.fora").count() == 2 and pp.get_by_text("Contam só os 3 escolhidos primeiro").is_visible())
+    ok("com 3 a contar não se pode escolher mais", pp.get_by_role("button", name="Aceitar").count() == 0)
+    pp.locator("#dFora").get_by_role("button", name="Tirar o desafio").first.click()
+    ok("tirar um dos de fora: fica 1 de fora e os 3 continuam", pp.locator("#dFora .desafio.fora").count() == 1 and contam.count() == 3 and len(pp.evaluate("JSON.parse(localStorage.getItem('nm2_dados')).desafios")) == 4)
+    pp.locator(".desafio:not(.fora)").first.get_by_role("button", name="Tirar o desafio").click()
+    ok("tirar um dos 3: o de fora passa a contar e o aviso sai", pp.locator("#dFora").count() == 0 and contam.count() == 3)
+    pp.evaluate("""() => { const d = JSON.parse(localStorage.getItem('nm2_dados')), m = new Date().toISOString().slice(0, 7);
+      d.desafios.push({ id: "dzf", tipo: "comer", mes: m, criado: m + "-01T13:00:00.000Z", por: "", alvo: 9 }); localStorage.setItem('nm2_dados', JSON.stringify(d)) }""")
+    pp.reload(); pp.get_by_role("tab", name="O mês").click()
+    ok("atalho no mês conta só os 3 (com 4 no mês)", pp.get_by_text("Em curso: 3").count() == 1, pp.locator(".atalho").inner_text().replace(chr(10), " "))
+    cc.close()
     ok("sem erros na consola", not erros, "; ".join(erros[:3]))
     b.close()
 print("\nFALHAS:", falhas or "nenhuma")
