@@ -234,6 +234,7 @@ details.legend ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size
 .qcard h2{font-size:1.2rem}
 .q-img{display:grid;place-items:center;background:var(--surface-2);border-radius:var(--r-lg);padding:16px}
 .q-img .emo{font-size:clamp(70px, 22vw, 104px)}
+.q-gl{margin:10px 0 0;font-size:1.15rem;font-weight:700;text-align:center}
 .q-word{font-family:var(--f-display);font-weight:800;font-size:1.7rem;overflow-wrap:anywhere}
 .q-hint{color:var(--muted)}
 .q-hint b{color:var(--ink)}
@@ -1784,13 +1785,19 @@ function voiceFor(lang){
   return null;
 }
 function canSpeak(){ return !!voiceFor(S.target); }
+/* iPhone/iPad: cancel() mesmo antes de speak() faz o Safari engolir a frase, e algumas vozes da lista não tocam.
+   Lá só cancelamos se já estiver a falar e deixamos o iOS escolher a voz do sistema pela língua (lang). */
+var IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 function speak(text, slow){
-  var v = voiceFor(S.target); if (!v) return;
+  var v = voiceFor(S.target); if (!v || !text) return;
   try {
-    window.speechSynthesis.cancel();
+    var ss = window.speechSynthesis;
+    if (ss.speaking || ss.pending) ss.cancel();
+    if (ss.paused) ss.resume();
     var u = new window.SpeechSynthesisUtterance(text);
-    u.voice = v; u.lang = v.lang; u.rate = slow ? 0.6 : 0.92;
-    window.speechSynthesis.speak(u);
+    if (!IOS) u.voice = v;
+    u.lang = v.lang; u.rate = slow ? 0.6 : 0.92; u.volume = 1;
+    ss.speak(u);
   } catch (e) {}
 }
 var SAY = [];
@@ -1978,7 +1985,8 @@ function makeQuiz(th){
   var k = 0;
   shuffle(items.slice()).forEach(function(it){
     if (qs.length >= 8 || used[it.id]) return;
-    qs.push({type: (k++ % 2 ? 'word2img' : 'img2word'), item:it, options:optionItems(it, items, 3)});
+    var w2i = (k++ % 2) && CLARO[it.id] && claros(items).length >= 4;
+    qs.push(w2i ? {type:'word2img', item:it, options:optionItems(it, claros(items), 3)} : {type:'img2word', item:it, options:optionItems(it, items, 3)});
     used[it.id] = 1;
   });
   return {theme:th.id, qs:shuffle(qs), i:0, answered:false, ok:0, fresh:0, picked:null, lastOk:false, msg:''};
@@ -1999,7 +2007,7 @@ function practiceView(th){
   var q = Q.qs[Q.i], it = q.item, w = tw(it);
   var h = '<div class="quiz"><div class="qbar"><div class="bar"><i style="width:' + Math.round(Q.i / Q.qs.length * 100) + '%"></i></div><span>' + (Q.i + 1) + '/' + Q.qs.length + '</span></div><section class="qcard">';
   if (q.type === 'img2word') {
-    h += '<h2>' + esc(t('qImg2Word')) + '</h2><div class="q-img">' + imgHTML(it.img, '') + '</div><div class="opts">' +
+    h += '<h2>' + esc(t('qImg2Word')) + '</h2><div class="q-img">' + qImg(it) + '</div><div class="opts">' +
       q.options.map(function(o){
         var cls = ''; if (Q.answered) { if (o.id === it.id) cls = ' is-right'; else if (Q.picked === o.id) cls = ' is-wrong'; }
         return '<button class="opt' + cls + '" lang="' + S.target + '" data-act="quiz-opt" data-v="' + o.id + '"' + (Q.answered ? ' disabled' : '') + '>' + esc(tw(o).w) + '</button>';
@@ -2124,7 +2132,15 @@ function adapt(ok){
 /* ----- Perguntas ----- */
 function phrasesOf(items){ return items.filter(isPhrase); }
 function wordsOf(items){ return items.filter(function(x){ return !isPhrase(x); }); }
-function suits(type, it){ return type === 2 ? isPhrase(it) : true; }
+/* Imagens só onde não há dúvida (04/12): um emoji como 😊 ou 🙏 cada pessoa lê de maneira diferente.
+   «Escolher a imagem» usa só estas palavras, também nas opções erradas.
+   As outras palavras passam para «Escolher a palavra», com o significado escrito (visível) por baixo da imagem. */
+var CLARO = {};
+['f1','f2','f3','f4','f5','f6','s1','s2','s7','s8','s9','t1','t2','t4','t5','h2','h4','h5','h8','m1','m5','m6','m9','w8','n1','n2','n3','n4']
+  .forEach(function(id){ CLARO[id] = 1; });
+function claros(items){ return items.filter(function(x){ return CLARO[x.id]; }); }
+function qImg(it){ return imgHTML(it.img, gloss(it)) + (CLARO[it.id] ? '' : '<p class="q-gl">' + esc(gloss(it)) + '</p>'); }
+function suits(type, it){ return type === 0 ? !!CLARO[it.id] : type === 2 ? isPhrase(it) : true; }
 function pickItem(type, prefer, all, used){
   var lists = [prefer.filter(function(x){ return !used[x.id]; }), all.filter(function(x){ return !used[x.id]; }), prefer, all];
   for (var k = 0; k < lists.length; k++) {
@@ -2144,7 +2160,8 @@ function variants(w, noArt){
 }
 function makeQ(type, it, all){
   var q;
-  if (type === 0) q = {type:'img', item:it, options:optionItems(it, all, 3)};
+  if (type === 0 && (!CLARO[it.id] || claros(all).length < 4)) type = 1;
+  if (type === 0) q = {type:'img', item:it, options:optionItems(it, claros(all), 3)};
   else if (type === 1) q = {type:'word', item:it, options:optionItems(it, all, 3)};
   else if (type === 2) q = qBuild(it);
   else {
@@ -2320,7 +2337,7 @@ function runQHTML(R){
     esc((R.shift > 0 ? t('upTo') + ' ↑ · ' : R.shift < 0 ? t('downTo') + ' ↓ · ' : '') + t('types')[q.lv]) + '</span>';
   h += '<section class="qcard">' + tag;
   if (q.type === 'word') {
-    h += '<h2>' + esc(t('qImg2Word')) + '</h2><div class="q-img">' + imgHTML(it.img, '') + '</div><div class="opts">' +
+    h += '<h2>' + esc(t('qImg2Word')) + '</h2><div class="q-img">' + qImg(it) + '</div><div class="opts">' +
       q.options.map(function(o){
         var cls = ''; if (R.answered) { if (o.id === it.id) cls = ' is-right'; else if (R.picked === o.id) cls = ' is-wrong'; }
         return '<button class="opt' + cls + '" lang="' + S.target + '" data-act="run-opt" data-v="' + o.id + '"' + (R.answered ? ' disabled' : '') + '>' + esc(tw(o).w) + '</button>';
