@@ -593,7 +593,7 @@ NAT.en = {
  ui: {
   tagline:'Real-life words for Switzerland, with pictures, sound and translations.',
   welcomeTitle:'Welcome to Línguas 369',
-  welcomeText:'Choose your language and the language you want to learn. Then open a topic: every word comes with a picture, its pronunciation and a translation.',
+  welcomeText:'Choose your language and the language you want to learn. Then open a topic: every word comes with a picture, audio and a translation.',
   welcomeOk:'Start learning',
   nativeL:'My language', targetL:'I want to learn', goalL:'Daily goal', min:'min', soon:'coming soon',
   todayTitle:'Today', goalDone:'Today’s goal done!', goalLeft:'{n} more min to reach your goal.',
@@ -636,7 +636,7 @@ NAT.en = {
   stepDesc:{d:'Words with pictures and sound', u:'Phrases and dialogue', x:'10 questions · pass with 80%', v:'A real-life mission'},
   st:{done:'Done', skip:'Skipped (level test)', open:'Available', locked:'Locked', paid:'Full Path'},
   paywall:'Unlock the full Path (coming soon)', lockedHint:'Finish the previous step to open this one.',
-  dIntro:'Get to know the words in this topic on the cards: picture, pronunciation and translation. Then do a practice round of 8 exercises that adapts to you.',
+  dIntro:'Get to know the words in this topic on the cards: picture, audio and translation. Then do a practice round of 8 exercises that adapts to you.',
   uIntro:'Now the everyday phrases. Listen, read the translation and, if there is one, look at the dialogue. Then do the practice round.',
   xIntro:'10 mixed questions, from easiest to hardest. Get 8 right (80%) to pass and earn the medal.',
   vNone:'The mission for this topic is coming soon. You’ve already got the medal!',
@@ -731,7 +731,7 @@ NAT.fr = {
  ui: {
   tagline:'Les mots de la vie de tous les jours en Suisse, avec image, son et traduction.',
   welcomeTitle:'Bienvenue sur Línguas 369',
-  welcomeText:'Choisis ta langue et la langue que tu veux apprendre. Ensuite, ouvre un thème : chaque mot a une image, sa prononciation et sa traduction.',
+  welcomeText:'Choisis ta langue et la langue que tu veux apprendre. Ensuite, ouvre un thème : chaque mot a une image, le son et sa traduction.',
   welcomeOk:'Commencer',
   nativeL:'Ma langue', targetL:'Je veux apprendre', goalL:'Objectif du jour', min:'min', soon:'bientôt',
   todayTitle:'Aujourd’hui', goalDone:'Objectif du jour atteint !', goalLeft:'Encore {n} min pour atteindre l’objectif.',
@@ -1733,6 +1733,7 @@ function gloss(it){
   var k = S.native.slice(0, 2); return it[k] ? it[k][0] : it.br;
 }
 function lineGloss(ln, dk, i){ if (S.native === 'pt-PT') return ln.pt; if (S.native === 'pt-BR') return ln.br; var nx = NX(); if (nx && nx.dlg[dk].lines) return nx.dlg[dk].lines[i]; var k = S.native.slice(0, 2); return ln[k] || ln.br; }
+function qt(s){ return S.native === 'fr' ? '« ' + s + ' »' : S.native === 'en' ? '“' + s + '”' : '«' + s + '»'; }
 function thName(th){ var nx = NX(); return nx ? nx.themes[th.id] : vr(th.name); }
 function misName(m){ var nx = NX(); return nx ? nx.mis[m.id].name : vr(m.name); }
 function misText(m){ var nx = NX(); return nx ? nx.mis[m.id].text.replace('{lang}', t('langsIn')[S.target]) : vr(m.text).replace('{lang}', langName(S.target).toLowerCase()); }
@@ -1868,7 +1869,7 @@ function renderHome(){
     if (medals.length) h += '<div class="medals">' + medals.map(function(x){ return '<button class="mchip" data-act="open-medal" data-id="' + x.id + '">🏅 ' + esc(thName(x)) + '</button>'; }).join('') + '</div>';
     h += '<div class="row"><button class="btn btn-ghost sm" data-act="place-start">' + esc(tr.place ? t('placeAgain') : t('placeGo')) + '</button></div>';
   }
-  if (!PAGO && !DEMO_TUDO) h += '<p class="hint">' + esc(t('freeNote', {list:FREE_THEMES.map(function(id){ return '«' + thName(themeById(id)) + '»'; }).join(', ')})) + '</p>';
+  if (!PAGO && !DEMO_TUDO) h += '<p class="hint">' + esc(t('freeNote', {list:FREE_THEMES.map(function(id){ return qt(thName(themeById(id))); }).join(', ')})) + '</p>';
   h += '</section><section class="panel trail-panel"><h2>' + esc(t('missionsTitle')) + '</h2><p>' + esc(t('missionsIntro')) + '</p><div class="mis">' + missionRows() + '</div></section>';
   h += '<h2 class="sec-title">' + esc(t('themes')) + '</h2><div class="theme-grid">';
   var box = S.leitner[S.target] || {};
@@ -2015,14 +2016,14 @@ function practiceView(th){
       var c = core(tk), lead = tk.slice(0, tk.indexOf(c)), tail = tk.slice(tk.indexOf(c) + c.length);
       return esc(lead) + '<span class="blank">' + (Q.answered ? esc(q.answer) : '&nbsp;') + '</span>' + esc(tail);
     }).join(' ');
-    h += '<h2>' + esc(t('qCloze')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p><p class="sentence" lang="' + S.target + '">' + sent + '</p><div class="opts">' +
+    h += '<h2>' + esc(t('qCloze')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + (S.native === 'fr' ? ' : ' : ': ') + '<b>' + esc(gloss(it)) + '</b></p><p class="sentence" lang="' + S.target + '">' + sent + '</p><div class="opts">' +
       q.options.map(function(o, i){
         var cls = ''; if (Q.answered) { if (o === q.answer) cls = ' is-right'; else if (Q.picked === i) cls = ' is-wrong'; }
         return '<button class="opt' + cls + '" lang="' + S.target + '" data-act="quiz-opt" data-v="' + i + '"' + (Q.answered ? ' disabled' : '') + '>' + esc(o) + '</button>';
       }).join('') + '</div>';
   } else {
     var usedIdx = {}; q.built.forEach(function(i){ usedIdx[i] = 1; });
-    h += '<h2>' + esc(t('qBuild')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p>' +
+    h += '<h2>' + esc(t('qBuild')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + (S.native === 'fr' ? ' : ' : ': ') + '<b>' + esc(gloss(it)) + '</b></p>' +
       '<div class="built' + (Q.answered ? (Q.lastOk ? ' ok' : ' bad') : '') + '" lang="' + S.target + '">' +
       q.built.map(function(ti, k){ return '<button class="blk" data-act="quiz-unbuild" data-i="' + k + '"' + (Q.answered ? ' disabled' : '') + '>' + esc(q.tokens[ti]) + '</button>'; }).join('') + '</div>';
     if (!Q.answered) {
@@ -2332,7 +2333,7 @@ function runQHTML(R){
       }).join('') + '</div>';
   } else if (q.type === 'build') {
     var usedIdx = {}; q.built.forEach(function(i){ usedIdx[i] = 1; });
-    h += '<h2>' + esc(t('qBuild')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p>' +
+    h += '<h2>' + esc(t('qBuild')) + '</h2><p class="q-hint">' + esc(nativeLabel()) + (S.native === 'fr' ? ' : ' : ': ') + '<b>' + esc(gloss(it)) + '</b></p>' +
       '<div class="built' + (R.answered ? (R.lastOk ? ' ok' : ' bad') : '') + '" lang="' + S.target + '">' +
       q.built.map(function(ti, k){ return '<button class="blk" data-act="run-unbuild" data-i="' + k + '"' + (R.answered ? ' disabled' : '') + '>' + esc(q.tokens[ti]) + '</button>'; }).join('') + '</div>';
     if (!R.answered) {
@@ -2346,7 +2347,7 @@ function runQHTML(R){
     h += '<h2>' + esc(dict ? (q.phrase ? t('qDictBlank') : t('qDict')) : (q.phrase ? t('qWriteBlank') : t('qWrite'))) + '</h2>';
     if (dict) h += sayBtns(w.w);
     else if (!q.phrase) h += '<div class="q-img">' + imgHTML(it.img, '') + '</div>';
-    if (!dict || R.answered || q.phrase) h += '<p class="q-hint">' + esc(nativeLabel()) + ': <b>' + esc(gloss(it)) + '</b></p>';
+    if (!dict || R.answered || q.phrase) h += '<p class="q-hint">' + esc(nativeLabel()) + (S.native === 'fr' ? ' : ' : ': ') + '<b>' + esc(gloss(it)) + '</b></p>';
     if (q.phrase) {
       h += '<p class="sentence" lang="' + S.target + '">' + q.tokens.map(function(tk, i){
         if (i !== q.bi) return esc(tk);
