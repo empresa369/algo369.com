@@ -31,7 +31,9 @@
   const LIMITE_BLOB = 64 * 1024;      // igual ao do servidor
   const LOTE = 500;                   // blobs por pedido, igual ao do servidor
   const PREFIXO = "familia369:";      // chave no localStorage: familia369:<caminho da app>
-  const SITE = "https://algo369.com/";
+  // o convite aponta para o algo369.com; numa pré-visualização do Cloudflare Pages (*.algo369.pages.dev) aponta para ela,
+  // para a família de teste ficar toda no mesmo sítio (e na mesma base de dados)
+  const SITE = location.protocol === "https:" && /(^|\.)algo369\.pages\.dev$/.test(location.hostname) ? location.origin + "/" : "https://algo369.com/";
   const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // Crockford: sem I, L, O, U (não se confundem a ler)
 
   const F = {};

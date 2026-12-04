@@ -30,7 +30,10 @@ function origemPermitida(origem) {
 }
 
 function respostaJson(dados, estado, origem) {
-  const h = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "vary": "Origin" };
+  // o _headers do Pages não chega às Functions: os cabeçalhos de segurança vão aqui
+  const h = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "vary": "Origin",
+    "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; frame-ancestors 'none'",
+    "referrer-policy": "no-referrer", "cross-origin-resource-policy": "same-site" };
   if (origem && origemPermitida(origem)) h["access-control-allow-origin"] = origem;
   return new Response(JSON.stringify(dados), { status: estado, headers: h });
 }
