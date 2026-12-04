@@ -1071,7 +1071,7 @@ function limpaCopia(j){
   const L=k=>Array.isArray(j.dados[k])?j.dados[k].filter(x=>x&&typeof x==="object").slice(0,50000):[];
   const dados={};for(const k of ["movs","compras","tarefas","encomendas"])dados[k]=L(k).map(LIMPA[k]).filter(Boolean);
   {const vistos=new Set();for(const x of dados.movs){if(vistos.has(x.id)){x.id=novoId();delete x.foto}vistos.add(x.id)}}
-  dados.desafios=L("desafios").filter(x=>D_TIPOS.includes(x.tipo)&&/^\d{4}-\d{2}$/.test(String(x.mes))).slice(0,600).map(LIMPA.desafios).filter(Boolean).filter((d,i,arr)=>arr.slice(0,i).filter(y=>y.mes===d.mes).length<D_MAX);
+  dados.desafios=L("desafios").filter(x=>D_TIPOS.includes(x.tipo)&&/^\d{4}-\d{2}$/.test(String(x.mes))).slice(0,600).map(LIMPA.desafios).filter(Boolean).sort((x,y)=>String(x.criado).localeCompare(String(y.criado))||String(x.id).localeCompare(String(y.id))).filter((d,i,arr)=>arr.slice(0,i).filter(y=>y.mes===d.mes).length<D_MAX);
   dados.mem={compras:{},notas:{}};
   const M=j.dados.mem&&typeof j.dados.mem==="object"?j.dados.mem:{};
   for(const tp of ["compras","notas"])for(const [k,v] of Object.entries(M[tp]||{}).slice(0,300)){const x=LIMPA["mem_"+tp](k,v);if(x)dados.mem[tp][String(k).slice(0,82)]=x}

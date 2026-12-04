@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 # Apps de /experimentar (Mês 369, Línguas 369, Bússola): os dados ficam no aparelho (localStorage, IndexedDB).
-# A CSP só deixa a página falar com o próprio domínio (e com o contador da Cloudflare): um script estranho não consegue mandar os dados para fora.
+# A CSP só deixa a página carregar e enviar pedidos para o próprio domínio (e para o contador da Cloudflare). Não trava saídas por navegação (location, window.open).
 # 'unsafe-inline' fica porque as apps são um só ficheiro HTML com o código dentro (ver «ficou por resolver»).
 /experimentar/*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'
