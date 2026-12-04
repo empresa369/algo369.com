@@ -19,11 +19,11 @@ database_id = "11e2186e-6cc1-4e89-876e-9f5f23b0fb79"
 
 # ---------- Pré-visualizações: todas as publicações com --branch que não é o de produção ----------
 # As ligações não passam do topo para aqui: o KV e a D1 têm de estar escritos outra vez.
-# A Família369 usa uma base só de testes, para os testes não se misturarem com as famílias reais.
-# O KV dos gostos é o mesmo da produção.
+# Os gostos e a Família369 usam um KV e uma base só de testes, para os testes não se misturarem
+# com os gostos e as famílias reais.
 [[env.preview.kv_namespaces]]
 binding = "GOSTOS"
-id = "965ade48ae1b4f8480f4eb15762eb6c9"
+id = "afdcf1af7ceb4c8cbd741cf4385e68c6"   # KV «GOSTOS_TESTES»
 
 [[env.preview.d1_databases]]
 binding = "DB"
