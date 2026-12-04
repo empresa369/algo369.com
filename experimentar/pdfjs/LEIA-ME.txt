@@ -1,0 +1,3 @@
+pdf.js 4.10.38 (pdfjs-dist, build «legacy»), da Mozilla. Licença Apache 2.0: ver LICENSE.txt.
+https://github.com/mozilla/pdf.js
+Usado pelo Mês 369 para ler extratos em PDF dentro do próprio aparelho. Só é carregado quando a pessoa abre um PDF.
